@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Guliwera – struktura strony
  * Description: Struktura guliwera4.pl według strategii (drabina produktów): jedno menu na wszystkich podstronach (Start, Materiały, Kurs, Akademia, O mnie, Kontakt), przycisk „Zacznij za darmo”, Lokalizacja i Usługi B2B połączone z Kontaktem (przekierowania 301). Zostaw włączoną.
- * Version: 2.8
+ * Version: 2.9
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
@@ -30,10 +30,10 @@ function gk_strona_menu() {
 	if ( '//' === $path ) { $path = '/'; }
 	$on = '/';
 	if ( function_exists( 'is_product' ) && ( is_product() || is_cart() || is_checkout() ) ) { $on = '/materialy/'; }
-	foreach ( array( '/materialy/', '/kurs-strategia/', '/aplikacja/', '/blog/', '/o-mnie/', '/kontakt/' ) as $p ) { if ( 0 === strpos( $path, $p ) ) { $on = $p; } }
+	foreach ( array( '/plan-2027/', '/materialy/', '/kurs-strategia/', '/aplikacja/', '/blog/', '/o-mnie/', '/kontakt/' ) as $p ) { if ( 0 === strpos( $path, $p ) ) { $on = $p; } }
 	if ( gk_blog_widok() ) { $on = '/blog/'; }
 	if ( '/' !== $path && '/' === $on && ! ( function_exists( 'is_product' ) && is_product() ) ) { $on = ''; }
-	$items = array( '/' => 'Start', '/materialy/' => 'Materiały', '/kurs-strategia/' => 'Kurs', '/aplikacja/' => 'Akademia' );
+	$items = array( '/' => 'Start', '/plan-2027/' => 'Dla firm', '/materialy/' => 'Materiały', '/aplikacja/' => 'Akademia' );
 	if ( gk_blog_jest() ) { $items['/blog/'] = 'Blog'; }
 	$items += array( '/o-mnie/' => 'O mnie', '/kontakt/' => 'Kontakt' );
 	$h = '<ul class="menu">';
@@ -49,7 +49,7 @@ function gk_strona_filtr( $html ) {
 	// Jedno menu i przycisk w nagłówku.
 	$html = preg_replace_callback( '#(<header class="nav">.*?</header>)#s', function ( $m ) use ( $home ) {
 		$h = preg_replace( '#<ul class="menu">.*?</ul>#s', gk_strona_menu(), $m[1], 1 );
-		$h = preg_replace( '#<a class="btn btn-mala" href="[^"]*">[^<]*</a>#', '<a class="btn btn-mala" href="' . $home . '/aplikacja/">Zacznij za darmo</a>', $h, 1 );
+		$h = preg_replace( '#<a class="btn btn-mala" href="[^"]*">[^<]*</a>#', '<a class="btn btn-mala" href="' . $home . '/plan-2027/#formularz">Umów rozmowę</a>', $h, 1 );
 		return $h;
 	}, $html, 1 );
 	// Pasek nad nagłówkiem: CTA nr 1.
@@ -312,6 +312,13 @@ function gk_strona_pasek() {
 	$home = untrailingslashit( home_url() );
 	if ( gk_strona_bf() ) {
 		return '<div class="pasek">Black Friday bez rabatów: do 30.11 Pakiet Kierunek Zysk + sobotnia sesja Q&amp;A „Plan 2027” w bonusie. <a href="' . $home . '/produkt/kierunek-zysk-pakiet/">Zobacz pakiet →</a></div>';
+	}
+	// Plan 30 dni (od 29.11): pasek prowadzi do darmowej Strategii (gdy zapisy działają) albo do bezpłatnej rozmowy.
+	if ( function_exists( 'gk_nl_aktywny' ) && gk_nl_aktywny() ) {
+		return '<div class="pasek">Plan na 2027 w 30 minut: darmowy szablon „Strategia na 1 stronie”. <a href="' . $home . '/strategia-na-1-stronie-za-darmo/">Pobierz za darmo →</a></div>';
+	}
+	if ( get_page_by_path( 'plan-2027' ) ) {
+		return '<div class="pasek">Plan na 2027 z liczbami: 20 minut bezpłatnej rozmowy o Twojej firmie. <a href="' . $home . '/plan-2027/">Umów się →</a></div>';
 	}
 	$z = (int) get_option( 'gk_zestaw_id' );
 	if ( $z && 'publish' === get_post_status( $z ) && gk_strona_teraz()->format( 'Y-m-d' ) <= '2026-12-31' ) {
@@ -750,3 +757,59 @@ add_action( 'template_redirect', function () {
 	foreach ( (array) ( $w['pliki'] ?? array() ) as $f ) { $pliki[] = array( 'plik' => $f['plik'] ?? '', 'wynik' => $f['wynik'] ?? '' ); }
 	wp_send_json( array( 'status' => empty( $w['bledy'] ) && $pliki ? 'OK' : 'BŁĄD', 'sprawdzono' => $w['sprawdzono'] ?? null, 'ostatni_start' => get_option( 'gk_test_pobrania_start' ), 'pliki' => $pliki, 'bledy' => $w['bledy'] ?? array() ) );
 }, 0 );
+
+/* Wersja 2.9 (29.11): plan 30 dni – strona „Plan 2027 dla firm” (/plan-2027/) i darmowa Strategia na 1 stronie za e-mail. */
+function gk_strona_wgraj_strone( $slug, $tytul, $plik, $seo_t, $seo_d ) {
+	global $wpdb;
+	$html = (string) @file_get_contents( __DIR__ . '/strony/' . $plik );
+	if ( '' === $html ) { return 0; }
+	$p  = get_page_by_path( $slug, OBJECT, 'page' );
+	$id = $p ? (int) $p->ID : (int) wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $tytul, 'post_name' => $slug, 'post_content' => '' ) );
+	if ( ! $id ) { return 0; }
+	$wpdb->update( $wpdb->posts, array( 'post_content' => $html, 'post_title' => $tytul, 'post_status' => 'publish', 'post_modified' => current_time( 'mysql' ), 'post_modified_gmt' => current_time( 'mysql', 1 ) ), array( 'ID' => $id ) );
+	update_post_meta( $id, '_wp_page_template', 'elementor_canvas' );
+	update_post_meta( $id, '_yoast_wpseo_title', $seo_t );
+	update_post_meta( $id, '_yoast_wpseo_metadesc', $seo_d );
+	clean_post_cache( $id );
+	return $id;
+}
+function gk_strona_darmowy_plik() {
+	$up  = wp_upload_dir();
+	$dir = trailingslashit( $up['basedir'] ) . 'gk-darmowe';
+	$cel = $dir . '/Strategia-na-1-stronie-Guliwera4.pdf';
+	if ( ! file_exists( $cel ) && function_exists( 'wc_get_product' ) && ( $pr = wc_get_product( 69 ) ) ) {
+		foreach ( $pr->get_downloads() as $d ) {
+			$f = $d->get_file();
+			$src = 0 === strpos( $f, $up['baseurl'] ) ? $up['basedir'] . substr( $f, strlen( $up['baseurl'] ) ) : $f;
+			if ( is_file( $src ) && 0 === strpos( (string) @file_get_contents( $src, false, null, 0, 5 ), '%PDF' ) ) {
+				wp_mkdir_p( $dir );
+				@file_put_contents( $dir . '/index.html', '' );
+				@copy( $src, $cel );
+				break;
+			}
+		}
+	}
+	return file_exists( $cel ) ? trailingslashit( $up['baseurl'] ) . 'gk-darmowe/Strategia-na-1-stronie-Guliwera4.pdf' : '';
+}
+add_action( 'init', function () {
+	if ( '2.9' === get_option( 'gk_strona_ver29' ) ) { return; }
+	update_option( 'gk_strona_ver29', '2.9' );
+	gk_strona_wgraj_strone( 'plan-2027', 'Plan 2027 dla firm', 'plan-2027.html', 'Plan na 2027 dla małej firmy: sesja i warsztat strategiczny %%sep%% %%sitename%%', 'Warsztat strategiczny dla małych firm: w jeden dzień plan na 2027 z liczbami, strategia na 1 stronie i plan na 90 dni. Lublin i online. Bezpłatna rozmowa 20 min.' );
+	gk_strona_wgraj_strone( 'strategia-na-1-stronie-za-darmo', 'Strategia na 1 stronie za darmo', 'strategia-za-darmo.html', 'Strategia na 1 stronie: darmowy szablon planu na 2027 %%sep%% %%sitename%%', 'Darmowy szablon „Strategia na 1 stronie” z przykładem: plan na 2027 dla małej firmy w 30 minut. Cel, 3 wybory i 3 liczby na jednej kartce.' );
+	$url = gk_strona_darmowy_plik();
+	$o = (array) get_option( 'gk_nl_opcje', array() );
+	if ( $url && empty( $o['plik_s1s'] ) ) { $o['plik_s1s'] = $url; }
+	if ( empty( $o['url_s1s'] ) ) { $o['url_s1s'] = home_url( '/strategia-na-1-stronie-za-darmo/' ); }
+	if ( empty( $o['url_sesja'] ) ) { $o['url_sesja'] = home_url( '/plan-2027/#formularz' ); }
+	update_option( 'gk_nl_opcje', $o );
+	gk_strona_wyczysc_cache();
+}, 33 );
+/* Gdy zapisy działają: Strategia na 1 stronie jest darmowa – strona produktu i dodanie do koszyka prowadzą do zapisu. */
+add_action( 'wp_loaded', function () {
+	if ( ! function_exists( 'gk_nl_aktywny' ) || ! gk_nl_aktywny() ) { return; }
+	if ( isset( $_GET['add-to-cart'] ) && 69 === (int) $_GET['add-to-cart'] ) { wp_safe_redirect( home_url( '/strategia-na-1-stronie-za-darmo/' ), 302 ); exit; } // phpcs:ignore
+}, 1 );
+add_action( 'template_redirect', function () {
+	if ( ! function_exists( 'gk_nl_aktywny' ) || ! gk_nl_aktywny() ) { return; }
+	if ( function_exists( 'is_product' ) && is_product() && 69 === (int) get_queried_object_id() ) { wp_safe_redirect( home_url( '/strategia-na-1-stronie-za-darmo/' ), 302 ); exit; }
+}, 1 );

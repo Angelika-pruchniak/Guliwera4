@@ -1,0 +1,141 @@
+<!-- wp:html -->
+<style>@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Caveat:wght@500;600&display=swap');
+:root{--krem:#FFF6EE;--koral:#FF6B3D;--koral-ciemny:#E8512A;--roz:#F4799F;--roz-jasny:#FFD9E4;--liliowy:#B9A5E3;--liliowy-jasny:#EDE5FB;--zolty:#FFC84A;--zolty-jasny:#FFEFC7;--brzoskwinia:#FFD8C2;--atrament:#3A2340;--atrament-60:#7A6580;--granat:#1E2A4A}
+html,body{overflow-x:hidden}body{background:var(--krem)}
+.gk{width:100vw;max-width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);position:relative;background:var(--krem);color:var(--atrament);font-family:"DM Sans",system-ui,sans-serif;font-size:18px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.gk *{box-sizing:border-box}.gk h1,.gk h2,.gk h3,.gk h4{font-family:"Fraunces",Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.015em;margin:0;color:var(--atrament)}.gk p{margin:0 0 1em}.gk a{color:inherit}.gk ul{margin:0}
+.gk .wrap{max-width:1180px;margin:0 auto;padding-left:clamp(16px,5vw,60px);padding-right:clamp(16px,5vw,60px)}.gk .sekcja{padding:clamp(56px,7vw,100px) 0}.gk .biala{background:#fff}
+.gk .pisane{font-family:"Caveat",cursive;font-weight:600;font-size:clamp(24px,3vw,34px);color:var(--koral-ciemny);line-height:1.2;display:block}
+.gk .zakres{position:relative;display:inline-block;z-index:1}.gk .zakres::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.06em;height:.32em;background:var(--zolty);z-index:-1;border-radius:40% 60% 55% 45%/60% 50% 50% 40%}
+.gk .pasek{background:var(--koral);color:var(--atrament);font-size:15px;padding:11px 16px;font-weight:500;text-align:center}.gk .pasek a{font-weight:700;text-underline-offset:3px}
+.gk .nav{position:sticky;top:0;z-index:60;background:rgba(255,246,238,.94);backdrop-filter:blur(10px)}.gk .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:16px;padding-bottom:16px}
+.gk .nav a.znak{display:flex;align-items:center;gap:12px;text-decoration:none;white-space:nowrap}.gk .nav a.znak img{width:44px;height:44px;flex:none;display:block}.gk .znak .zn-t{display:block;font-family:"Fraunces",serif;font-weight:700;font-size:19px;color:var(--atrament);line-height:1.05}.gk .znak .zn-t span{display:block;font-family:"DM Sans",sans-serif;font-weight:400;font-size:12px;color:var(--atrament-60);letter-spacing:.04em}
+.gk .menu{display:flex;gap:18px;list-style:none;padding:0;font-size:15.5px;font-weight:500}.gk .menu a{text-decoration:none;padding-bottom:3px;border-bottom:2.5px solid transparent;white-space:nowrap}.gk .menu a:hover,.gk .menu a.on{border-bottom-color:var(--roz)}
+@media(max-width:1040px){.gk .nav .wrap{flex-wrap:wrap;row-gap:10px;padding-bottom:10px}.gk .menu{order:3;width:100%;overflow-x:auto;white-space:nowrap;padding-bottom:4px;scrollbar-width:none}.gk .menu::-webkit-scrollbar{display:none}}@media(min-width:1041px) and (max-width:1400px){.gk .nav .btn{display:none}}@media(max-width:420px){.gk .znak .zn-t{font-size:17px}}
+.gk .btn{display:inline-block;font-family:"DM Sans",sans-serif;font-size:19px;font-weight:700;padding:15px 28px;border-radius:999px;text-decoration:none;border:2.5px solid var(--koral);background:var(--koral);color:var(--atrament)!important;transition:transform .14s,filter .14s;line-height:1.2;text-align:center}.gk .btn:hover{filter:brightness(.94);transform:translateY(-2px)}
+.gk .btn-mala{padding:11px 20px;font-size:16px}.gk .btn-obrys{background:transparent;color:var(--koral-ciemny)!important}.gk .btn-obrys:hover{background:var(--brzoskwinia);filter:none}
+.gk .v{font-weight:700;color:var(--atrament);text-decoration:underline;text-decoration-color:var(--koral);text-decoration-thickness:2px;text-underline-offset:5px}.gk .v:hover{text-decoration-color:var(--atrament)}
+.gk .hero{padding:clamp(36px,6vw,80px) 0 clamp(40px,5vw,70px);position:relative;overflow:hidden}.gk .hero::before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;background:var(--roz-jasny);right:-180px;top:-160px}.gk .hero .wrap{position:relative;z-index:2}
+.gk .hero-siatka{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,5vw,70px);align-items:center}@media(max-width:880px){.gk .hero-siatka{grid-template-columns:1fr}}
+.gk .hero h1{font-size:clamp(38px,5.6vw,66px);margin-top:10px;max-width:16ch}.gk .hero-lead{font-size:clamp(18px,2vw,21px);max-width:52ch;margin-top:22px;color:var(--atrament-60);line-height:1.6}.gk .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.gk .hero-pod{font-size:15px;color:var(--atrament-60);margin-top:14px}
+.gk .portret{position:relative;aspect-ratio:4/5;border-radius:999px 999px 24px 24px;overflow:hidden;background:linear-gradient(165deg,var(--brzoskwinia),var(--roz-jasny) 60%,var(--liliowy-jasny));margin:0;box-shadow:0 24px 50px rgba(58,35,64,.15)}.gk .portret img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}@media(max-width:880px){.gk .portret{max-width:320px;margin:0 auto}}
+.gk .dowody{padding-top:34px;text-align:center;font-size:15.5px;font-weight:500;color:var(--atrament-60)}
+.gk .naglowek{max-width:46ch;margin-bottom:40px}.gk .naglowek h2{font-size:clamp(30px,4.6vw,50px);margin-top:8px}.gk .naglowek p{margin-top:16px;color:var(--atrament-60)}.gk .srodek{margin-left:auto;margin-right:auto;text-align:center}
+.gk .bolaczki{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}@media(max-width:960px){.gk .bolaczki{grid-template-columns:1fr 1fr}}@media(max-width:560px){.gk .bolaczki{grid-template-columns:1fr}}
+.gk .bolaczki div{background:var(--krem);border-radius:24px;padding:24px}.gk .bolaczki b{display:block;font-family:"Fraunces",serif;font-weight:600;font-size:21px;line-height:1.15;margin-bottom:8px}.gk .bolaczki span{font-size:16px;color:var(--atrament-60)}
+.gk .karty{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(18px,2.6vw,28px)}@media(max-width:860px){.gk .karty{grid-template-columns:1fr}}
+.gk .karta{background:#fff;border-radius:28px;padding:clamp(24px,3vw,34px);display:flex;flex-direction:column;gap:10px;box-shadow:0 14px 36px rgba(58,35,64,.06)}.gk .karta.lil{background:var(--liliowy-jasny);box-shadow:none}.gk .karta.zol{background:var(--zolty-jasny);box-shadow:none}
+.gk .etykieta{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--atrament)}.gk .karta h3{font-size:clamp(24px,2.6vw,30px);line-height:1.15}.gk .karta p{font-size:16.5px;color:var(--atrament);margin:0}
+.gk .cena{font-family:"Fraunces",serif;font-weight:700;font-size:34px;line-height:1;margin-top:4px}.gk .cena small{display:block;font-family:"DM Sans",sans-serif;font-weight:500;font-size:15px;color:var(--atrament-60);margin-top:8px;line-height:1.4}
+.gk .tagi{display:flex;flex-wrap:wrap;gap:8px}.gk .tagi span{font-size:14px;font-weight:700;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.75)}.gk .karta .v{margin-top:auto;padding-top:8px;font-size:17px}
+.gk .proces{counter-reset:krok;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,32px)}@media(max-width:760px){.gk .proces{grid-template-columns:1fr}}
+.gk .krok::before{counter-increment:krok;content:counter(krok);display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--koral);color:var(--atrament);font-weight:700;font-size:19px;margin-bottom:14px}.gk .krok:nth-child(2)::before{background:var(--roz-jasny)}.gk .krok:nth-child(3)::before{background:var(--zolty)}.gk .krok h3{font-size:22px;margin-bottom:8px}.gk .krok p{font-size:16.5px;color:var(--atrament-60);margin:0}
+.gk .lokal{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(20px,3vw,30px);align-items:stretch}@media(max-width:880px){.gk .lokal{grid-template-columns:1fr}}
+.gk .lokal-info{background:var(--brzoskwinia);color:var(--granat);border-radius:28px;padding:clamp(26px,3.4vw,40px);display:flex;flex-direction:column;justify-content:space-between;gap:20px}.gk .lokal-info h3{color:var(--granat);font-size:clamp(24px,2.8vw,30px)}.gk .lokal-info .adr{font-family:"Fraunces",serif;font-weight:600;font-size:26px;line-height:1.2;margin:14px 0 12px}.gk .lokal-info p{font-size:16.5px;margin:0}.gk .lokal-info .online{background:#fff;border-radius:18px;padding:14px 18px;font-weight:500;font-size:16px;color:var(--atrament)}
+.gk .mapa{border-radius:28px;overflow:hidden;min-height:360px;box-shadow:0 14px 36px rgba(58,35,64,.06);background:#fff}.gk .mapa iframe{width:100%;height:100%;min-height:360px;border:0;display:block}
+.gk .obszar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:24px;font-size:16px}.gk .obszar b{margin-right:4px}.gk .obszar span{background:#fff;border-radius:999px;padding:7px 15px;font-size:15px;font-weight:500}
+.gk .faq{max-width:820px;margin:0 auto;display:grid;gap:12px}.gk .faq details{background:var(--krem);border-radius:22px;padding:18px 24px}.gk .faq summary{cursor:pointer;font-family:"Fraunces",serif;font-weight:600;font-size:20px;line-height:1.25;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}.gk .faq summary::-webkit-details-marker{display:none}.gk .faq summary::after{content:"+";font-family:"DM Sans",sans-serif;font-weight:700;font-size:26px;color:var(--koral);line-height:1}.gk .faq details[open] summary::after{content:"−"}.gk .faq details p{margin:12px 0 0;font-size:16.5px;color:var(--atrament)}
+.gk .cta{background:var(--liliowy);position:relative;overflow:hidden}.gk .cta::before{content:"";position:absolute;width:460px;height:460px;border-radius:50%;background:rgba(255,255,255,.16);right:-170px;top:-150px}.gk .cta .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}.gk .cta .pisane{color:var(--atrament)}.gk .cta h2{font-size:clamp(30px,4.4vw,48px);max-width:18ch;margin-top:8px}.gk .cta p{max-width:48ch;margin-top:14px}.gk .cta .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}.gk .cta .btn-obrys{border-color:var(--atrament);color:var(--atrament)!important}.gk .cta .btn-obrys:hover{background:rgba(255,255,255,.35)}@media(max-width:820px){.gk .cta .wrap{grid-template-columns:1fr}.gk .cta .ctas{justify-content:flex-start}}
+.gk .stopka{padding:clamp(50px,6vw,70px) 0 28px}.gk .stopka-siatka{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:36px;margin-bottom:40px}@media(max-width:780px){.gk .stopka-siatka{grid-template-columns:1fr}}.gk .stopka .znak{font-family:"Fraunces",serif;font-weight:700;font-size:22px;line-height:1.05;margin:0}.gk .stopka .znak span{display:block;font-family:"DM Sans",sans-serif;font-weight:400;font-size:12px;color:var(--atrament-60);letter-spacing:.04em}.gk .stopka h4{font-family:"DM Sans",sans-serif;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--atrament-60);margin-bottom:14px}.gk .stopka ul{list-style:none;padding:0;font-size:16.5px}.gk .stopka li{margin-bottom:10px}.gk .stopka a{text-decoration:none}.gk .stopka a:hover{text-decoration:underline;text-decoration-color:var(--koral);text-underline-offset:4px}
+.gk .stopka-dol{border-top:1px solid rgba(58,35,64,.12);padding-top:20px;font-size:13.5px;color:var(--atrament-60);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}.gk .stopka-dol a{text-decoration:none}.gk .stopka-dol a:hover{text-decoration:underline}
+#lokalizacja{scroll-margin-top:100px}@media (prefers-reduced-motion:reduce){.gk *{transition:none!important}}
+
+.gk .ofer{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,26px)}@media(max-width:960px){.gk .ofer{grid-template-columns:1fr}}
+.gk .ofer .karta ul{padding-left:20px;margin:6px 0 0;font-size:16px}.gk .ofer .karta li{margin-bottom:6px}
+.gk .karta.wyr{background:var(--granat);color:#fff;box-shadow:0 18px 44px rgba(30,42,74,.25)}.gk .karta.wyr h3,.gk .karta.wyr p,.gk .karta.wyr li,.gk .karta.wyr .etykieta,.gk .karta.wyr .cena{color:#fff!important}.gk .karta.wyr .cena small{color:rgba(255,255,255,.8)}
+.gk .pilot{background:var(--zolty-jasny);border-radius:28px;padding:clamp(24px,3.4vw,40px);display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:center}@media(max-width:820px){.gk .pilot{grid-template-columns:1fr}}.gk .pilot h2{font-size:clamp(26px,3.4vw,38px)}
+.gk .ja{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(24px,4vw,50px);align-items:center}@media(max-width:820px){.gk .ja{grid-template-columns:1fr}}.gk .ja .portret{max-width:340px}
+.gk .lista-ok{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}.gk .lista-ok li{padding-left:34px;position:relative;font-size:17px}.gk .lista-ok li::before{content:"✓";position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--zolty);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+#formularz,#zapis{scroll-margin-top:100px}
+.gk .okl{aspect-ratio:210/297;border-radius:12px;overflow:hidden;position:relative;background:var(--granat);padding:9% 9% 8%;display:flex;flex-direction:column;justify-content:space-between;max-width:330px;margin:0 auto;transform:rotate(-3deg);box-shadow:0 26px 50px rgba(30,42,74,.28)}.gk .okl::before{content:"";position:absolute;width:75%;aspect-ratio:1;border-radius:50%;background:rgba(248,182,140,.18);right:-22%;top:-12%}.gk .okl .m{font-size:12px;font-weight:700;letter-spacing:.14em;color:#fff;position:relative}.gk .okl .m::before{content:"● "}.gk .okl .tag{display:inline-block;background:#F8B68C;color:var(--granat);font-size:11px;font-weight:700;letter-spacing:.08em;padding:5px 12px;border-radius:999px;margin-bottom:12px}.gk .okl b{display:block;font-family:"DM Sans",sans-serif;font-weight:800;color:#fff;font-size:clamp(26px,3vw,34px);line-height:1.05}.gk .okl .d{position:relative;border-top:1px solid rgba(255,255,255,.3);padding-top:8px;font-size:11px;color:#fff;display:flex;justify-content:space-between}
+.gk .zapis-box{background:#fff;border-radius:28px;padding:clamp(22px,3.4vw,36px);box-shadow:0 16px 44px rgba(58,35,64,.08)}
+</style><style>.gk-form,.gk-form *{box-sizing:border-box}.gk-form{background:var(--krem);padding:0 clamp(16px,5vw,60px) clamp(56px,7vw,90px);margin:0 !important;font-family:"DM Sans",system-ui,sans-serif;color:var(--atrament);width:100vw;max-width:100vw;margin-left:calc(50% - 50vw) !important;}.gk-form .box{max-width:760px;margin:0 auto;background:#fff;border-radius:28px;padding:clamp(24px,4vw,40px);box-shadow:0 16px 44px rgba(58,35,64,.08);}.gk-form label{font-size:14px !important;font-weight:700 !important;color:var(--atrament) !important;margin-bottom:6px;display:block;}.gk-form input[type=text],.gk-form input[type=email],.gk-form input[type=tel],.gk-form select,.gk-form textarea{width:100%;border:2px solid var(--roz-jasny) !important;background:var(--krem) !important;border-radius:16px !important;padding:13px 16px !important;font-family:"DM Sans",sans-serif;font-size:16px;color:var(--atrament);}.gk-form input:focus,.gk-form select:focus,.gk-form textarea:focus{outline:3px solid var(--koral);outline-offset:1px;}.gk-form button,.gk-form input[type=submit],.gk-form .wp-block-button__link{background:var(--koral) !important;color:var(--atrament) !important;border:0 !important;border-radius:999px !important;padding:15px 30px !important;font-family:"DM Sans",sans-serif;font-size:17px;font-weight:700;cursor:pointer;}</style>
+<div class="gk">
+<div class="pasek">Plan na 2027 z liczbami. <a href="https://guliwera4.pl/plan-2027/">Sprawdź →</a></div>
+<header class="nav"><div class="wrap">
+  <a class="znak" href="https://guliwera4.pl/"><img decoding="async" src="https://guliwera4.pl/wp-content/uploads/2026/11/guliwera4-ikona.png" alt="" width="44" height="44"><span class="zn-t">Angelika Pruchniak-Gąszczyk<span>strategia, produkty cyfrowe i dobry humor</span></span></a>
+  <ul class="menu">
+    <li><a href="https://guliwera4.pl/">Start</a></li>
+    <li><a href="https://guliwera4.pl/materialy/">Materiały</a></li>
+    <li><a href="https://guliwera4.pl/kurs-strategia/">Kurs</a></li>
+    <li><a href="https://guliwera4.pl/aplikacja/">Akademia</a></li>
+    <li><a href="https://guliwera4.pl/blog/">Blog</a></li>
+    <li><a href="https://guliwera4.pl/o-mnie/">O mnie</a></li>
+    <li><a href="https://guliwera4.pl/kontakt/">Kontakt</a></li>
+  </ul>
+  <a class="btn btn-mala" href="https://guliwera4.pl/aplikacja/">Zacznij za darmo</a>
+</div></header>
+<section class="hero"><div class="wrap"><div class="hero-siatka">
+  <div>
+    <span class="pisane">za darmo, na maila</span>
+    <h1>Strategia na 1 stronie: <span class="zakres">plan na 2027</span> w 30 minut</h1>
+    <p class="hero-lead">Szablon, którego używam z firmami na warsztatach. Na jednej kartce spiszesz cel na rok, 3 wybory, z czego rezygnujesz i 3 liczby, które sprawdzasz co tydzień.</p>
+    <ul class="lista-ok">
+      <li>kanwa do wypełnienia (PDF, do druku i na tablet)</li>
+      <li>wypełniony przykład małej firmy</li>
+      <li>5 krótkich maili: jak ją wypełnić i najczęstsze błędy</li>
+    </ul>
+    <div class="hero-cta"><a class="btn" href="#zapis">Chcę szablon</a></div>
+  </div>
+  <div><div class="okl" aria-hidden="true"><span class="m">KIERUNEK ZYSK</span><div><span class="tag">KANWA + PRZYKŁAD</span><b>Strategia na 1 stronie</b></div><div class="d"><span>guliwera4.pl</span><span>plan na 2027</span></div></div></div>
+</div></div></section>
+
+<section class="sekcja biala" id="zapis"><div class="wrap" style="max-width:760px">
+  <div class="naglowek srodek" style="margin-bottom:24px"><span class="pisane">wyślę od razu</span><h2>Gdzie wysłać szablon?</h2><p>Po zapisie dostaniesz maila z linkiem potwierdzającym. Szablon przyjdzie zaraz po kliknięciu.</p></div>
+  <div class="zapis-box">[gk_newsletter zrodlo="strategia"]</div>
+</div></section>
+
+<section class="sekcja"><div class="wrap"><div class="ja">
+  <figure class="portret"><img src="https://guliwera4.pl/wp-content/uploads/2026/11/angelika-pruchniak-gaszczyk-jasny-garnitur.jpg" alt="Angelika Pruchniak-Gąszczyk"></figure>
+  <div><span class="pisane">kto to przygotował</span><h2 style="font-size:clamp(28px,3.6vw,40px);margin-top:8px">Angelika Pruchniak-Gąszczyk</h2><p style="margin-top:14px">Od ponad 10 lat wprowadzam nowe produkty na rynek w korporacjach i firmach technologicznych. W Guliwera 4 przenoszę to podejście do małych firm: mniej pomysłów, więcej decyzji opartych na liczbach.</p><p><a class="v" href="https://guliwera4.pl/plan-2027/">Wolisz zrobić plan razem ze mną? Zobacz warsztat Plan 2027 →</a></p></div>
+</div></div></section>
+</div>
+<!-- /wp:html -->
+<!-- wp:html -->
+<div class="gk">
+
+<footer class="stopka"><div class="wrap">
+  <div class="stopka-siatka">
+    <div>
+      <p class="znak">Angelika Pruchniak-Gąszczyk<span>strategia, produkty cyfrowe i dobry humor</span></p>
+      <p style="margin-top:16px;max-width:38ch;color:var(--atrament-60)">Strategia i liczby dla małych firm i młodych managerów: sesje i warsztaty w Lublinie, darmowa Akademia i gotowe narzędzia.</p>
+    </div>
+    <div><h4>OFERTA</h4><ul><li><a href="https://guliwera4.pl/aplikacja/">Akademia Guliwera (za darmo)</a></li><li><a href="https://guliwera4.pl/materialy/">Materiały do pobrania</a></li><li><a href="https://guliwera4.pl/materialy/#pakiet">Pakiet Kierunek Zysk</a></li><li><a href="https://guliwera4.pl/kurs-strategia/">Kurs Strategia w 6 tygodni</a></li><li><a href="https://guliwera4.pl/kontakt/#dla-firm">Dla firm</a></li></ul></div>
+    <div><h4>KONTAKT</h4><ul><li><a href="mailto:kontakt@guliwera4.pl">kontakt@guliwera4.pl</a></li><li><a href="https://www.linkedin.com/company/guliwera-4/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="#lokalizacja">ul. Guliwera 4, Lublin</a></li></ul></div>
+  </div>
+  <div class="stopka-dol">
+    <span>© 2026 Angelika Pruchniak-Gąszczyk · Guliwera 4 · ul. Guliwera 4, Lublin · NIP 9462713420</span>
+    <span><a href="https://guliwera4.pl/polityka-prywatnosci/">Polityka prywatności i cookies</a> · <a href="https://guliwera4.pl/regulamin/">Regulamin sklepu</a> · <a href="#ustawienia-cookies">Ustawienia cookies</a></span>
+  </div>
+</div></footer>
+</div>
+<!-- /wp:html --><!-- wp:html -->
+<style id="gk-brandbook-poprawki">
+/* Guliwera 4: poprawki kontrastu i kolorów według brandbooka v1.0 (26.11.2026). Ten blok ma być ostatni na stronie. */
+html body .gk div.pasek{background:var(--koral)!important;color:var(--atrament)!important}
+html body .gk div.pasek a{color:var(--atrament)!important}
+.gk .btn{color:var(--atrament)!important}.gk .btn:not(.btn-mala){font-size:19px!important}
+.gk .btn:hover{background:var(--koral)!important;border-color:var(--koral)!important;color:var(--atrament)!important;filter:brightness(.94)}
+.gk .btn.btn-obrys{background:transparent!important;color:var(--koral-ciemny)!important;font-size:19px}
+.gk .btn.btn-obrys:hover{background:var(--brzoskwinia)!important;border-color:var(--koral)!important;color:var(--koral-ciemny)!important;filter:none}
+.gk .btn.btn-biel{background:#fff!important;border-color:#fff!important;color:var(--koral-ciemny)!important;font-size:19px}
+.gk .btn.btn-biel:hover{background:var(--krem)!important;border-color:var(--krem)!important;color:var(--koral-ciemny)!important;filter:none}
+.gk .pisane{color:var(--koral-ciemny)}
+.gk .cta,.gk .cta h2,.gk .cta p,.gk .cta .pisane,.gk .promo,.gk .promo h2,.gk .promo p,.gk .promo .pisane,.gk .pakiet,.gk .pakiet h2,.gk .pakiet h3,.gk .pakiet p,.gk .pakiet .pisane,.gk .pakiet .cena,.gk .pakiet .cena small,.gk .pakiet .lista li,.gk .pakiet .bonus,.gk .lista li::before{color:var(--atrament)!important}
+.gk .cta .btn.btn-obrys,.gk .promo .btn.btn-obrys,.gk .pakiet .btn.btn-obrys{background:transparent!important;border-color:var(--atrament)!important;color:var(--atrament)!important}
+.gk .cta .btn.btn-obrys:hover,.gk .promo .btn.btn-obrys:hover,.gk .pakiet .btn.btn-obrys:hover{background:rgba(255,255,255,.35)!important;color:var(--atrament)!important}
+.gk .pakiet .lista li{border-color:rgba(58,35,64,.2)!important}
+.gk .lokal-info{background:var(--brzoskwinia)!important;color:var(--granat)!important}
+.gk .lokal-info h3,.gk .lokal-info p,.gk .lokal-info .adr{color:var(--granat)!important}
+.gk .lokal-info .online{background:#fff!important;color:var(--atrament)!important}
+.gk .krok::before{color:var(--atrament)!important}
+.gk .stopien .krok,.gk .modul-nr,.gk .firma .nr,.gk .tyg .nr,.gk .produkt .typ,.gk .opinia cite i,.gk .wstazka,.gk .cred .poz span,.gk .opinia p::before{color:var(--atrament)!important}
+.gk .produkt .cena{color:var(--koral-ciemny)!important}
+.gk a.v,.gk a[style*="koral-ciemny"]:not(.btn),.gk .produkt .wiecej:hover{color:var(--atrament)!important;text-decoration:underline!important;text-decoration-color:var(--koral)!important;text-decoration-thickness:2px!important;text-underline-offset:5px}
+.gk .stopka a:hover,.gk .stopka-dol a:hover{color:inherit!important;text-decoration:underline;text-decoration-color:var(--koral);text-underline-offset:4px}
+.gk .okl b{font-family:"DM Sans",sans-serif!important;font-weight:800}
+.gk .dowody h3{text-transform:lowercase;letter-spacing:0;font-size:15.5px;font-weight:500}.gk .dowody h3::first-letter{text-transform:uppercase}
+.gk-form button,.gk-form input[type=submit],.gk-form .wp-block-button__link{color:var(--atrament)!important}
+.gk-form button:hover,.gk-form input[type=submit]:hover{background:var(--koral)!important;filter:brightness(.94)}
+</style>
+<!-- /wp:html -->
