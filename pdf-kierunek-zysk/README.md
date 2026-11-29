@@ -26,7 +26,10 @@ Fonty: [Fraunces](https://fonts.google.com/specimen/Fraunces), [DM Sans](https:/
 
 ## Opis zmian
 
-### Przewodnik z ćwiczeniami 2.0 (do akceptacji)
+### Stan prac (29.11.2026)
+Zgodnie z planem STRATEGIA-30-DNI.md: nowe PDF-y są wstrzymane. Dokończona jest tylko **Strategia na 1 stronie 2.0 jako bezpłatny plan za e-mail** (lead magnet): bez odwołań do płatnych materiałów, z licencją do bezpłatnego użytku w firmie i z ostatnią stroną-zaproszeniem na sesję strategiczną 60 min i warsztat dla firmy (guliwera4.pl). Przewodnik 2.0 jest gotowy w wersji roboczej i wstrzymany. Planer, Audyt, Dziennik, Skrypty, Kalkulator i podmiana w sklepie są wstrzymane.
+
+### Przewodnik z ćwiczeniami 2.0 (wersja robocza, wstrzymany)
 - 26 stron w identyfikacji Guliwera 4, klikalny spis treści i zakładki, strona redakcyjna z dopiskiem o AI.
 - Każdy moduł: otwarcie z czasem, arkuszem Kalkulatora i decyzją; ćwiczenia z przykładem Studio Lumen obok pola na własną odpowiedź; „Koniec modułu” z checklistą.
 - Nowe elementy: przykłady tam, gdzie ich brakowało (wycieki zysku, ocena segmentów, karta klienta, mapa zmian, plan podwyżki, lejek, terminy przeglądów), porównanie 12 liczb po 90 dniach, checklista końcowa.
@@ -35,7 +38,7 @@ Fonty: [Fraunces](https://fonts.google.com/specimen/Fraunces), [DM Sans](https:/
 
 ![Okładka przewodnika](podglady/przewodnik-v2-okladka.png)
 
-### Strategia na 1 stronie 2.0 (zaakceptowana 23.11.2026)
+### Strategia na 1 stronie 2.0 (zaakceptowana 23.11.2026; od 29.11 bezpłatny plan za e-mail, 18 stron)
 - 17 stron zamiast 2: okładka, spis treści z linkami, strona redakcyjna, „jak korzystać” (czas, poziom, druk / tablet).
 - Część 1: Business Model Canvas. Objaśnienie 9 pól (co wpisać, pytania pomocnicze, przykład, czego unikać), kolejność wypełniania, przykład wypełniony, pusty szablon, checklista spójności.
 - Część 2: dopasowanie oferty do klienta (na podstawie koncepcji Value Proposition Canvas) z przykładem i szablonem, zdanie wartości.
