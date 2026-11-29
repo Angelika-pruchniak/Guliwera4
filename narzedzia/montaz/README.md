@@ -13,3 +13,8 @@ python3 narzedzia/montaz/montaz.py rolka.mp4 --out wynik --tylko-rolka --tytul "
 Czasy w `--klipy` bierzemy z pliku `_transkrypcja.txt` (oś po wycięciu pauz). `--model medium` = dokładniejsze napisy, wolniej.
 Model mowy pobiera się z huggingface.co (w środowisku Guliwera4 hosty są dopuszczone; ustaw `HF_HUB_DISABLE_XET=1`).
 Font: DM Sans (SIL OFL 1.1), w `fonty/`.
+
+Nowości (29.11): rolki zaczynają się i kończą na granicy zdania (`--dokladnie` = czasy podane ręcznie, bez przesuwania),
+na końcu każdej rolki stała plansza „Więcej pogaduch na Guliwera 4” (2,8 s; `--bez-planszy` wyłącza),
+pionowe nagranie na YouTube ma rozmyte tło po bokach, `--tylko-klipy` używa zapisanej transkrypcji.
+Wskazówka: najlepiej wyznaczać klipy po frazach z transkrypcji (pierwsze i ostatnie słowa), a cięcie robić w połowie pauzy między słowami.

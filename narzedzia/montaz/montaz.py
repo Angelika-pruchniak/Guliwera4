@@ -87,7 +87,7 @@ def przemapuj(slowa, od):
     for a, b in od:
         while i < len(slowa) and slowa[i]['s'] < b:
             w = slowa[i]
-            if w['k'] > a:
+            if min(w['k'], b) - max(w['s'], a) > 0.6 * max(w['k'] - w['s'], 0.01):  # słowo w większości w odcinku
                 wynik.append({'t': w['t'], 's': max(w['s'], a) - a + przes, 'k': min(w['k'], b) - a + przes})
             i += 1
         przes += b - a
@@ -180,8 +180,68 @@ def montuj(wej, od, wyj, W0, H0, pion_wyj, zoom=True, ass=None, rozdz=None):
         sh(['ffmpeg', '-y', '-v', 'error', '-i', sklejone, '-c', 'copy', '-movflags', '+faststart', wyj])
 
 
+KONIEC_ZD = ('.', '?', '!', '…')
+
+
+def do_zdan(nowe, p, q, zapas_konca=8.0, max_cofka=6.0):
+    """Przesuwa klip tak, żeby zaczynał się na początku zdania i kończył na końcu zdania (oś po cięciu)."""
+    if not nowe: return p, q
+    # start: pierwsze słowo >= p, którego poprzednik kończy zdanie; jeśli nie ma blisko, cofamy się do początku zdania
+    idx = next((i for i, w in enumerate(nowe) if w['s'] >= p - 0.05), None)
+    if idx is None: return p, q
+    i = idx
+    while i > 0 and not nowe[i - 1]['t'].endswith(KONIEC_ZD) and p - nowe[i - 1]['s'] <= max_cofka:
+        i -= 1
+    if i > 0 and not nowe[i - 1]['t'].endswith(KONIEC_ZD):
+        i = idx
+        while i < len(nowe) - 1 and not nowe[i - 1]['t'].endswith(KONIEC_ZD) and nowe[i]['s'] - p < 4: i += 1
+    start = max(0.0, nowe[i]['s'] - 0.08)
+    # koniec: ostatnie słowo kończące zdanie w zakresie [q-6, q+zapas]
+    kand = [w for w in nowe if w['k'] > start + 5 and w['t'].endswith(KONIEC_ZD) and q - 6 <= w['k'] <= q + zapas_konca]
+    if kand:
+        lepsze = [w for w in kand if w['k'] >= q - 0.5]
+        w = lepsze[0] if lepsze else kand[-1]
+        koniec = w['k'] + 0.25
+    else:
+        # brak kropki w pobliżu (długie zdanie): kończymy na ostatnim przecinku przed q, nigdy na spójniku
+        przec = [w for w in nowe if w['k'] > start + 5 and w['t'].endswith((',', ';', ':')) and q - 6 <= w['k'] <= q + 0.3]
+        koniec = (przec[-1]['k'] + 0.2) if przec else q
+    return start, koniec
+
+
+def plansza_koncowa(plik, W=1080, H=1920, sek=2.8):
+    """Stała plansza na koniec rolki: ikona G4, „Więcej pogaduch na Guliwera 4”, @angelika.pgaszczyk, CTA."""
+    if os.path.exists(plik): return plik
+    ikona = os.path.join(TU, '..', '..', 'logo', 'ikona-512.png')
+    f8 = os.path.join(FONTY, 'DMSans-800.ttf'); f7 = os.path.join(FONTY, 'DMSans-700.ttf')
+    def txt(t, font, size, y, kolor):
+        t = t.replace(':', '\\:').replace("'", "’")
+        return f"drawtext=fontfile={font}:text='{t}':fontsize={size}:fontcolor={kolor}:x=(w-text_w)/2:y={y}:alpha='min(1,t/0.4)'"
+    vf = (f"[1:v]scale=360:360[ik];[0:v][ik]overlay=(W-w)/2:560:format=auto,"
+          + txt('Więcej pogaduch', f8, 84, 1010, '0x3A2340') + ','
+          + txt('na Guliwera 4', f8, 84, 1110, '0xE8512A') + ','
+          + txt('@angelika.pgaszczyk  ·  guliwera4.pl', f7, 44, 1260, '0x7A6580') + ','
+          + f"drawbox=x=(iw-760)/2:y=1380:w=760:h=110:color=0xFF6B3D@1:t=fill,"
+          + txt('Napisz PLAN w wiadomości', f8, 50, 1408, '0x3A2340')
+          + f",fade=t=in:st=0:d=0.3,format=yuv420p[v]")
+    sh(['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi', '-i', f'color=c=0xFFF6EE:s={W}x{H}:r=30:d={sek}', '-loop', '1', '-t', str(sek), '-i', ikona,
+        '-f', 'lavfi', '-t', str(sek), '-i', 'anullsrc=r=48000:cl=stereo',
+        '-filter_complex', vf, '-map', '[v]', '-map', '2:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-c:a', 'aac', '-b:a', '160k', '-shortest', plik])
+    return plik
+
+
+def dolacz_plansze(rolka, plansza):
+    tmp = rolka + '.tmp.mp4'
+    sh(['ffmpeg', '-y', '-v', 'error', '-i', rolka, '-i', plansza, '-filter_complex',
+        '[0:v]fps=30,format=yuv420p,setsar=1[a];[1:v]fps=30,format=yuv420p,setsar=1[b];[0:a]aresample=48000[x];[1:a]aresample=48000[y];[a][x][b][y]concat=n=2:v=1:a=1[v][au]',
+        '-map', '[v]', '-map', '[au]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', tmp])
+    os.replace(tmp, rolka)
+
+
 def czas(x):
-    p = [float(v) for v in x.strip().split(':')]
+    x = x.strip()
+    if ':' not in x: return float(x)
+    p = [float(v) for v in x.split(':')]
     return p[0] * 60 + p[1] if len(p) == 2 else p[0] * 3600 + p[1] * 60 + p[2] if len(p) == 3 else p[0]
 
 
@@ -194,6 +254,8 @@ def main():
     ap.add_argument('--tytul', default='', help='tytuł na pierwsze 2,5 s rolki')
     ap.add_argument('--pauza', type=float, default=0.55, help='wycinaj pauzy dłuższe niż (s)')
     ap.add_argument('--bez-zoomu', action='store_true')
+    ap.add_argument('--dokladnie', action='store_true', help='nie przesuwaj granic klipów do zdań (czasy podane ręcznie)')
+    ap.add_argument('--bez-planszy', action='store_true', help='bez planszy końcowej „Więcej pogaduch na Guliwera 4”')
     ap.add_argument('--tylko-klipy', action='store_true', help='użyj zapisanej transkrypcji (_dane.json) i zrób tylko rolki z --klipy')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
@@ -227,6 +289,7 @@ def main():
     for n, k in enumerate([k for k in a.klipy.split(';') if k.strip()], 1):
         zakres, _, tyt = k.partition('|')
         p, q = (czas(x) for x in zakres.split('-'))
+        if not a.dokladnie: p, q = do_zdan(nowe, p, q)
         # czasy podane na osi po cięciu -> wybieramy fragmenty oryginału
         od_k, przes = [], 0.0
         for x, y in od:
@@ -236,8 +299,10 @@ def main():
             przes += d
         sl_k = przemapuj(slowa, od_k)
         ass = os.path.join(a.out, f'{nazwa}_rolka_{n:02d}.ass'); zapisz_ass(sl_k, ass, 1080, 1920, True, tyt.strip() or None)
-        montuj(a.wejscie, od_k, os.path.join(a.out, f'{nazwa}_rolka_{n:02d}.mp4'), W0, H0, True, zoom, ass)
-        print('Rolka', n, 'gotowa', flush=True)
+        wyj = os.path.join(a.out, f'{nazwa}_rolka_{n:02d}.mp4')
+        montuj(a.wejscie, od_k, wyj, W0, H0, True, zoom, ass)
+        if not a.bez_planszy: dolacz_plansze(wyj, plansza_koncowa(os.path.join(a.out, '_plansza_koncowa.mp4')))
+        print(f'Rolka {n} gotowa ({p:.1f}–{q:.1f} s): {tyt.strip()}', flush=True)
 
 
 if __name__ == '__main__':
