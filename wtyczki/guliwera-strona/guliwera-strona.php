@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Guliwera – struktura strony
  * Description: Struktura guliwera4.pl według strategii (drabina produktów): jedno menu na wszystkich podstronach (Start, Materiały, Kurs, Akademia, O mnie, Kontakt), przycisk „Zacznij za darmo”, Lokalizacja i Usługi B2B połączone z Kontaktem (przekierowania 301). Zostaw włączoną.
- * Version: 2.7
+ * Version: 2.8
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
@@ -683,6 +683,7 @@ function gk_test_pobrania() {
 add_action( 'shutdown', function () {
 	if ( wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || isset( $_GET['download_file'] ) || get_transient( 'gk_test_pobrania_swiezy' ) ) { return; }
 	set_transient( 'gk_test_pobrania_swiezy', 1, DAY_IN_SECONDS );
+	update_option( 'gk_test_pobrania_start', current_time( 'mysql' ), false );
 	if ( function_exists( 'fastcgi_finish_request' ) ) { fastcgi_finish_request(); } // odwiedzający nie czeka na test
 	$w = gk_test_pobrania();
 	update_option( 'gk_test_pobrania', $w, false );
@@ -724,3 +725,28 @@ add_action( 'init', function () {
 	update_option( 'gk_strona_ver27', '2.7' );
 	gk_strona_wyczysc_cache();
 }, 32 );
+
+/* Wersja 2.8 (29.11): test pobrania PDF na żądanie strażnika: /?gk_test_pdf=1 (najwyżej raz na 6 h, w odpowiedzi tylko wynik, bez linków i danych klienta). */
+function gk_test_pobrania_zapisz( $w ) {
+	update_option( 'gk_test_pobrania', $w, false );
+	$id = (int) get_option( 'gk_kontrola_strona' );
+	if ( $id && get_post( $id ) ) {
+		$tresc = '<!-- wp:html --><pre>' . esc_html( wp_json_encode( array( 'kontrola' => get_option( 'gk_kontrola_sklepu', array() ), 'test_pobrania_pdf' => $w ), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ) ) . '</pre><!-- /wp:html -->';
+		wp_update_post( array( 'ID' => $id, 'post_content' => $tresc ) );
+	}
+	if ( ! empty( $w['bledy'] ) ) { wp_mail( get_option( 'admin_email' ), '[Guliwera 4] BŁĄD pobierania PDF po zakupie', "Test pobrania PDF:\n- " . implode( "\n- ", $w['bledy'] ) ); }
+}
+add_action( 'template_redirect', function () {
+	if ( empty( $_GET['gk_test_pdf'] ) ) { return; }
+	nocache_headers();
+	if ( ! get_transient( 'gk_test_pdf_reczny' ) ) {
+		set_transient( 'gk_test_pdf_reczny', 1, 6 * HOUR_IN_SECONDS );
+		set_transient( 'gk_test_pobrania_swiezy', 1, DAY_IN_SECONDS );
+		update_option( 'gk_test_pobrania_start', current_time( 'mysql' ), false );
+		gk_test_pobrania_zapisz( gk_test_pobrania() );
+	}
+	$w = get_option( 'gk_test_pobrania', array() );
+	$pliki = array();
+	foreach ( (array) ( $w['pliki'] ?? array() ) as $f ) { $pliki[] = array( 'plik' => $f['plik'] ?? '', 'wynik' => $f['wynik'] ?? '' ); }
+	wp_send_json( array( 'status' => empty( $w['bledy'] ) && $pliki ? 'OK' : 'BŁĄD', 'sprawdzono' => $w['sprawdzono'] ?? null, 'ostatni_start' => get_option( 'gk_test_pobrania_start' ), 'pliki' => $pliki, 'bledy' => $w['bledy'] ?? array() ) );
+}, 0 );
