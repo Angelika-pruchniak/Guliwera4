@@ -1,3 +1,5 @@
+> **WSTRZYMANE (29.11):** zastąpione formatem „Pogaduchy na Guliwera 4”, patrz `pogaduchy-kartki.md`. Zostaje jako bank liczb.
+
 # Sesja A (30.11 / 1.12): YT1 i YT2 + 14 wersji krótkich · WERSJA 2 („mniej wykładu, więcej historii”)
 
 Seria „31 dni do planu na 2027”, plan na main: `marketing/PLAN-TRESCI-GRUDZIEN-2026.md` (wersja z 29.11). Status: **do akceptacji**.
