@@ -9,10 +9,10 @@ Daje to 31 rolek i Shortów, 8 karuzel, 16 postów na LinkedIn i 4 newslettery. 
 
 | Długi film (YouTube, niedziela 10:00) | Tydzień | Z niego powstaje |
 |---|---|---|
-| YT1. Na czym naprawdę zarabia Twoja firma? Policz to w 20 minut | 1–7.12 | rolki dni 1–7, 2 karuzele, 4 posty LI, newsletter 3.12 |
-| YT2. Ceny: jak podnieść i nie stracić klientów | 8–14.12 | rolki dni 8–14, 2 karuzele, 4 posty LI, newsletter 10.12 |
-| YT3. Strategia to wybór: z czego zrezygnować w 2027 | 15–21.12 | rolki dni 15–21, 2 karuzele, 4 posty LI, newsletter 17.12 |
-| YT4. Plan na 2027 na żywo: wypełniamy Strategię na 1 stronie | 22–31.12 | rolki dni 22–31, 2 karuzele, 4 posty LI, newsletter 23.12 |
+| YT1. Rozkładam na części paragon: ile naprawdę zarabia kawiarnia, salon i sklep online | 1–7.12 | rolki dni 1–7, 2 karuzele, 4 posty LI, newsletter 3.12 |
+| YT2. Dlaczego Rolex nie robi promocji, a Ty dajesz rabat? Psychologia ceny | 8–14.12 | rolki dni 8–14, 2 karuzele, 4 posty LI, newsletter 10.12 |
+| YT3. Czego nauczyła mnie korporacja o mówieniu „nie”. Strategia dla małej firmy | 15–21.12 | rolki dni 15–21, 2 karuzele, 4 posty LI, newsletter 17.12 |
+| YT4. Robię swój plan na 2027 na żywo. Zrób go ze mną | 22–31.12 | rolki dni 22–31, 2 karuzele, 4 posty LI, newsletter 23.12 |
 
 Publikacja YT: YT1 w niedzielę 6.12, ale jego klipy idą od 1.12 jako zwiastun („cały film w niedzielę”). Dalej co niedziela: 13.12, 20.12, 27.12.
 
@@ -31,39 +31,44 @@ Publikacja YT: YT1 w niedzielę 6.12, ale jego klipy idą od 1.12 jako zwiastun 
 Okładka zawsze taka sama: „Dzień X/31” + 3–4 słowa + Twoja twarz. Napisy wtopione w obraz.
 
 ## 31 dni (rolka IG + Short YT codziennie o 18:30)
-| Dzień | Temat | Hak (pierwsze 2 sekundy) | Źródło |
-|---|---|---|---|
-| 1 | Przychód ≠ zysk | „Masz 50 tys. obrotu. Ile Ci zostaje?” | YT1 |
-| 2 | Marża vs narzut | „Narzut 50% to NIE marża 50%” | YT1 |
-| 3 | Koszty stałe i zmienne | „Ten koszt zjada Ci zysk po cichu” | YT1 |
-| 4 | Próg rentowności | „Ile musisz sprzedać, żeby wyjść na zero?” | YT1 |
-| 5 | 80/20 klientów | „20% klientów daje 80% zysku. A reszta?” | YT1 |
-| 6 | Zysk to nie gotówka | „Zarabiasz, a na koncie pusto. Dlaczego?” | YT1 |
-| 7 | EBITDA po ludzku | „Słowo z zarządu w 30 sekund” | YT1 |
-| 8 | Podwyżka cen | „Bałaś się podnieść ceny? Policzmy” | YT2 |
-| 9 | Ile kosztuje rabat | „Rabat 20% = sprzedaż +67%” | YT2 |
-| 10 | Kotwica cenowa | „Dlaczego warto mieć drogi produkt, którego mało kto kupi” | YT2 |
-| 11 | Drabina produktów | „Od 0 zł do 8 900 zł: jak klient wchodzi po schodach” | YT2 |
-| 12 | Pakiety zamiast rabatów | „Daj więcej, nie taniej” | YT2 |
-| 13 | Jak mówić o cenie | „Nie mów »tylko« 199 zł” | YT2 |
-| 14 | Lekcja z Black Friday | „Co policzyłam po Black Friday” | YT2 |
-| 15 | Strategia = rezygnacja | „Strategia to lista rzeczy, których NIE robisz” | YT3 |
-| 16 | Macierz BCG dla małej firmy | „Gwiazdy, dojne krowy i psy w Twojej ofercie” | YT3 |
-| 17 | MECE | „Jak konsultanci dzielą problem na kawałki” | YT3 |
-| 18 | Piramida Minto | „Zacznij od wniosku. Szef Ci podziękuje” | YT3 |
-| 19 | 3 priorytety | „Masz 10 celów? To nie masz żadnego” | YT3 |
-| 20 | Pilne vs ważne | „Gaszenie pożarów to nie strategia” | YT3 |
-| 21 | Klient idealny | „Komu NIE sprzedawać w 2027” | YT3 |
-| 22 | Cel z liczbą | „»Więcej klientów« to nie cel” | YT4 |
-| 23 | Plan 90 dni | „Rok to za długo. Planuj kwartałami” | YT4 |
-| 24 | Wigilia: wdzięczność za liczby | „Jedna liczba, z której jestem dumna w 2026” | YT4 |
-| 25 | Święta: odpoczynek to strategia | „Odpoczynek wpisz w plan” | YT4 |
-| 26 | Tablica wyników | „3 liczby, które sprawdzasz w każdy poniedziałek” | YT4 |
-| 27 | Rytuał tygodniowy | „15 minut w piątek, które ratują rok” | YT4 |
-| 28 | 5 liczb podsumowania roku | „Zanim zaplanujesz 2027, policz 2026” | YT4 |
-| 29 | Najczęstszy błąd w planie | „Plan bez rezygnacji = lista życzeń” | YT4 |
-| 30 | Strategia na 1 stronie | „Cały plan na jednej kartce” | YT4 |
-| 31 | Finał | „Twój plan na 2027 jest gotowy. Co dalej?” + zaproszenie na sesję/warsztat | YT4 |
+Zasada: każda rolka to historia, porównanie albo kontrowersja, nie wykład. Formaty na zmianę:
+„Policzmy to” (paragon, cennik, liczby znanej marki), „Korpo-tłumacz” (słowo z zarządu po ludzku),
+„Mit czy fakt”, „Niepopularna opinia”, „Moja historia” (korporacja → własna firma, bez nazw pracodawców), „Marka vs marka”.
+Liczby o znanych markach to szacunki z publicznych danych – w nagraniu mówisz „szacunkowo” i podajesz źródło w opisie.
+
+| Dzień | Format | Hak (pierwsze 2 sekundy) | Lekcja pod spodem | Źródło |
+|---|---|---|---|---|
+| 1 | Policzmy to | „Kawa za 18 zł. Ile z tego zostaje kawiarni? Mniej, niż myślisz” | przychód ≠ zysk | YT1 |
+| 2 | Mit czy fakt | „Narzut 100% to marża 100%? Nie. I przez to firmy bankrutują” | marża vs narzut | YT1 |
+| 3 | Policzmy to | „Salon fryzjerski: 40 klientek tygodniowo i dalej brak pieniędzy” | koszty stałe | YT1 |
+| 4 | Korpo-tłumacz | „»Break-even« – słowo z zarządu, które uratuje Twoją firmę” | próg rentowności | YT1 |
+| 5 | Niepopularna opinia | „Zwolnij część klientów. Serio” | 80/20 klientów | YT1 |
+| 6 | Moja historia | „Firma z zyskiem na papierze i pustym kontem. Widziałam to z bliska” | zysk ≠ gotówka | YT1 |
+| 7 | Korpo-tłumacz | „EBITDA: słowo, którym prezesi straszą. Tłumaczę w 30 sekund” | EBITDA | YT1 |
+| 8 | Marka vs marka | „Rolex nie robi Black Friday. Dlaczego?” | wartość zamiast rabatu | YT2 |
+| 9 | Policzmy to | „Dałaś 20% rabatu? Właśnie musisz sprzedać o 67% więcej” | koszt rabatu (przy marży 50%) | YT2 |
+| 10 | Mit czy fakt | „Ludzie kupują najtańsze. Mit” | kotwica cenowa | YT2 |
+| 11 | Marka vs marka | „Jak Apple sprzedaje Ci droższy model, a Ty o tym nie wiesz” | drabina produktów, efekt wabika | YT2 |
+| 12 | Niepopularna opinia | „Podnieś ceny w styczniu. Stracisz klientów, których nie chcesz” | podwyżka cen | YT2 |
+| 13 | Korpo-tłumacz | „Nigdy nie mów »tylko 199 zł«” | jak mówić o cenie | YT2 |
+| 14 | Moja historia | „Policzyłam mój Black Friday bez rabatów. Oto wynik” | wnioski z liczb | YT2 |
+| 15 | Moja historia | „Najważniejsze, czego nauczyła mnie korporacja: mówić »nie«” | strategia = rezygnacja | YT3 |
+| 16 | Policzmy to | „Twoja oferta jako macierz BCG: masz w niej »psa«?” | BCG dla małej firmy | YT3 |
+| 17 | Korpo-tłumacz | „MECE: jak konsultanci rozkładają każdy problem w 5 minut” | MECE | YT3 |
+| 18 | Niepopularna opinia | „Twój mail jest za długi. Zacznij od wniosku” | piramida Minto | YT3 |
+| 19 | Mit czy fakt | „Więcej celów = więcej wyników? Odwrotnie” | 3 priorytety | YT3 |
+| 20 | Moja historia | „Mój najgorszy rok w pracy: wszystko było pilne” | pilne vs ważne | YT3 |
+| 21 | Niepopularna opinia | „Nie każdy powinien być Twoim klientem” | klient idealny | YT3 |
+| 22 | Marka vs marka | „Księżna Kate nigdy nie wygląda »modnie«. I właśnie dlatego to działa” | spójna marka i cel | YT4 |
+| 23 | Policzmy to | „Rok to za długo. Pokazuję mój plan na pierwsze 90 dni” | plan 90 dni | YT4 |
+| 24 | Moja historia | „Jedna liczba z 2026, z której jestem dumna” | wdzięczność za liczby | YT4 |
+| 25 | Niepopularna opinia | „Odpoczynek wpisuję do planu jak spotkanie z klientem” | odpoczynek w strategii | YT4 |
+| 26 | Korpo-tłumacz | „Dashboard prezesa w wersji dla małej firmy: 3 liczby” | tablica wyników | YT4 |
+| 27 | Moja historia | „15 minut w piątek, które ratują mi cały tydzień” | rytuał tygodniowy | YT4 |
+| 28 | Policzmy to | „Zanim zaplanujesz 2027, policz te 5 liczb z 2026” | podsumowanie roku | YT4 |
+| 29 | Mit czy fakt | „Plan na rok = lista celów? Nie. To lista rezygnacji” | błąd w planie | YT4 |
+| 30 | Policzmy to | „Cały mój plan na 2027 na jednej kartce. Pokazuję” | Strategia na 1 stronie | YT4 |
+| 31 | Moja historia | „Sylwester: tak wygląda mój 2027. Chcesz, żebym pomogła z Twoim?” | finał + zaproszenie | YT4 |
 
 ## Pozostałe formaty
 - **Karuzela IG** (wt i czw): najlepsze liczby z filmu tygodnia, 7 plansz, ostatnia z CTA.
