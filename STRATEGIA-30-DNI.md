@@ -22,7 +22,7 @@ Gdzie jest: Instagram (właścicielki małych firm, branże usługowe) i LinkedI
 2. Warsztat dla firmy: 4 900 / 8 900 zł netto. Główny produkt na grudzień i styczeń.
 3. Strategia na 1 stronie: DARMOWA w zamian za e-mail (lead magnet). Seria 5 maili kończy się zaproszeniem na sesję.
 4. Pakiet Kierunek Zysk 297 zł i Zestaw Plan 2027 79 zł: zostają w sklepie, bez promocji.
-Wstrzymane: nowe PDF-y, kurs 697 zł (premiera IV 2027 bez zmian), lookbook, blog modowy, TikTok, Pinterest, kalendarz adwentowy (animacje) i „Seans z kalkulatorem” – zastępuje je seria „31 dni do planu na 2027”.
+Wstrzymane: nowe PDF-y, kurs 697 zł (premiera IV 2027 bez zmian), lookbook, blog modowy, TikTok, Pinterest, kalendarz adwentowy (animacje) i „Seans z kalkulatorem” – zastępują je „Pogaduchy na Guliwera 4”.
 
 ## A. Zero rozpraszaczy (wdrożone 29.11)
 - Wyłączone automaty: blog co tydzień, posty FB/LinkedIn ze starego kalendarza, miniraport kalendarza 6 kanałów.
@@ -30,12 +30,12 @@ Wstrzymane: nowe PDF-y, kurs 697 zł (premiera IV 2027 bez zmian), lookbook, blo
 - Stary kalendarz treści XI 2026 – I 2027: archiwum, nie realizujemy.
 
 ## B. Sprzedaż bezpośrednia: Instagram, YouTube i LinkedIn Angeliki
-Plan treści na grudzień: `marketing/PLAN-TRESCI-GRUDZIEN-2026.md` – seria „31 dni do planu na 2027”: 4 długie filmy YouTube → 31 rolek/Shortów, karuzele, posty LI, newslettery (recykling).
+Plan treści na grudzień: `marketing/PLAN-TRESCI-GRUDZIEN-2026.md` – „Pogaduchy na Guliwera 4”: luźne odcinki YouTube z życia Angeliki → rolki/Shorty, posty LI, newsletter (recykling).
 Twarz i głos Angeliki, nie logo. Treść ma prowadzić do rozmowy (DM), nie do linku.
 
 Instagram @angelika.pgaszczyk (główny kanał do grupy docelowej):
 - Najpierw przebudowa profilu: zdjęcie, bio z obietnicą i jednym CTA, link do darmowej Strategii na 1 stronie, 4 wyróżnione relacje (O mnie, Opinie, Warsztat, Darmowy plan), 9 pierwszych kafelków spójnych wizualnie, 3 przypięte posty (kim jestem, case z liczbami, oferta).
-- Rytm w grudniu: rolka codziennie (seria „31 dni do planu na 2027”), 2 karuzele tygodniowo, relacje codziennie; YouTube: 1 długi film tygodniowo + Shorty z tych samych klipów.
+- Rytm w grudniu: rolka codziennie („Pogaduchy na Guliwera 4”: najlepsze momenty z odcinków), 2 karuzele tygodniowo, relacje codziennie; YouTube: 1 długi film tygodniowo + Shorty z tych samych klipów.
 - CTA w każdym poście: „napisz PLAN w wiadomości” (rozmowa), nie „link w bio”.
 - Codziennie 15 minut: odpowiedzi na DM i komentarze, 10 komentarzy u kont właścicielek firm.
 
