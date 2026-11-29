@@ -1,0 +1,32 @@
+Temat A: Masz 10 celów? To nie masz żadnego
+Temat B: Z czego zrezygnujesz w 2027?
+Preheader: Strategia to lista rzeczy, których nie robisz. Jak wybrać 3 priorytety i z czego zrezygnować.
+
+STRATEGIA TO WYBÓR
+
+*|IF:FNAME|*Cześć, *|FNAME|*!*|ELSE:|*Cześć!*|END:IF|* Trzeci tydzień serii jest o najtrudniejszej części planowania: o rezygnacji. Bez niej plan na 2027 zamienia się w listę życzeń.
+
+
+1 · Film tygodnia: skrót
+Odcinek 3: Strategia to wybór. Z czego zrezygnować w 2027
+Strategia to lista rzeczy, których NIE robisz. Każde „tak” dla nowego projektu to „nie” dla czegoś innego.
+Macierz BCG dla małej firmy: gwiazdy rosną i zarabiają, dojne krowy zarabiają bez wzrostu, psy zabierają czas. Psy warto wygaszać.
+3 priorytety, nie 10. Dziesięć celów oznacza, że żaden nie dostanie Twojego najlepszego czasu.
+Pilne to nie ważne. Gaszenie pożarów wypełnia kalendarz, ale nie posuwa firmy do przodu.
+Odcinek 2 o cenach jest już na YouTube: obejrzyj tutaj.
+Cały odcinek na YouTube, premiera w niedzielę 20.12 o 10:00 →
+2 · Ćwiczenie
+Ćwiczenie na 10 minut: Twoja macierz BCG
+1. Wypisz wszystkie produkty i usługi, które sprzedajesz.
+2. Przy każdym zaznacz: rośnie czy nie rośnie, zarabia czy nie zarabia.
+3. Wybierz jeden „pies” (nie rośnie i nie zarabia), który wygasisz w pierwszym kwartale 2027. Wpisz go w pole „czego NIE robimy” w Strategii na 1 stronie.
+3 · Zaproszenie
+Warsztat strategiczny dla firmy
+Jeśli trudno Ci wybrać, z czego zrezygnować, bo każdy w zespole ma inny pomysł, to jest temat na warsztat: jeden dzień, jeden plan na 2027 i zgoda zespołu. 4 900 lub 8 900 zł netto. Dla jednej osoby: sesja 60 minut, 1 200 zł netto. Terminy na styczeń są jeszcze wolne.
+
+Zobacz warsztat i terminy: https://guliwera4.pl/plan-2027/?utm_source=newsletter&utm_medium=email&utm_campaign=31-dni-yt3-strategia-wybor
+
+--
+Angelika Pruchniak-Gąszczyk, Guliwera 4 · ul. Guliwera 4, Lublin · NIP 9462713420
+kontakt@guliwera4.pl · https://guliwera4.pl/
+Dostajesz tego maila, bo zapisano ten adres na newsletter Guliwera 4. Wypis: *|UNSUB|*

@@ -1,0 +1,31 @@
+Temat A: Masz 50 tys. obrotu. Ile Ci zostaje?
+Temat B: Na czym naprawdę zarabia Twoja firma?
+Preheader: Przychód to nie zysk, a zysk to nie gotówka. 5 liczb na start grudnia.
+
+NA CZYM NAPRAWDĘ ZARABIA TWOJA FIRMA?
+
+*|IF:FNAME|*Cześć, *|FNAME|*!*|ELSE:|*Cześć!*|END:IF|* Startuje seria „31 dni do planu na 2027”: codziennie krótka rolka, w każdą niedzielę cały odcinek na YouTube. Ten tydzień jest o tym, na czym naprawdę zarabiasz. Oto skrót.
+
+
+1 · Film tygodnia: skrót
+Odcinek 1: Na czym naprawdę zarabia Twoja firma?
+Przychód to nie zysk. 50 tys. zł obrotu przy 20% marży i 8 tys. zł kosztów stałych to 2 tys. zł na rękę, a nie 50.
+Narzut 50% to nie marża 50%. Kupujesz za 100, sprzedajesz za 150: marża to 33%.
+20% klientów często daje 80% zysku. Reszta potrafi kosztować więcej czasu, niż zostawia pieniędzy.
+Zysk to nie gotówka. Faktury z terminem 60 dni potrafią opróżnić konto nawet przy dobrym wyniku.
+Cały odcinek (20 min) na YouTube, premiera w niedzielę 6.12 o 10:00 →
+2 · Ćwiczenie
+Ćwiczenie na 10 minut: zysk na godzinę
+1. Wypisz 5 największych klientów albo zleceń z ostatnich 12 miesięcy.
+2. Przy każdym zapisz przychód i szacunkowo, ile godzin zajęła Ci obsługa.
+3. Podziel przychód przez godziny. Porównaj najlepszego i najsłabszego klienta. Różnica bywa kilkukrotna.
+3 · Zaproszenie
+Plan na 2027 z liczbami, w jeden dzień
+Jeśli ćwiczenie pokazało Ci coś, czego się nie spodziewasz, przejdźmy przez liczby razem. Sesja strategiczna 60 minut (1 200 zł netto) albo warsztat dla firmy (4 900 lub 8 900 zł netto, zależnie od zakresu).
+
+Zobacz sesję i warsztat: https://guliwera4.pl/plan-2027/?utm_source=newsletter&utm_medium=email&utm_campaign=31-dni-yt1-zarabianie
+
+--
+Angelika Pruchniak-Gąszczyk, Guliwera 4 · ul. Guliwera 4, Lublin · NIP 9462713420
+kontakt@guliwera4.pl · https://guliwera4.pl/
+Dostajesz tego maila, bo zapisano ten adres na newsletter Guliwera 4. Wypis: *|UNSUB|*

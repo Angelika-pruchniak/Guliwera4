@@ -1,0 +1,32 @@
+Temat A: Twój plan na 2027 na jednej kartce
+Temat B: Zanim zaplanujesz 2027, policz 2026
+Preheader: Cel z liczbą, plan na 90 dni i 3 liczby na poniedziałek. Plus życzenia.
+
+PLAN NA 2027 NA JEDNEJ KARTCE
+
+*|IF:FNAME|*Cześć, *|FNAME|*!*|ELSE:|*Cześć!*|END:IF|* Ostatnie wydanie przed świętami i ostatni tydzień serii. W niedzielę na YouTube wypełniamy razem Strategię na 1 stronie, krok po kroku. Poniżej skrót, a na święta życzę Ci odpoczynku, który też jest częścią strategii.
+
+
+1 · Film tygodnia: skrót
+Odcinek 4: Plan na 2027 na żywo, wypełniamy Strategię na 1 stronie
+Cel z liczbą. „Więcej klientów” to nie cel. „40 klientów po 2 500 zł do czerwca” już tak.
+Planuj kwartałami. Rok jest za długi, żeby go dobrze zaplanować. 90 dni da się zobaczyć w całości.
+3 liczby na poniedziałek. Przychód tygodnia, liczba rozmów sprzedażowych, gotówka na koncie.
+15 minut w piątek. Krótki przegląd tygodnia ratuje więcej planów niż długie spotkania w styczniu.
+Odcinek 3 o tym, z czego zrezygnować, jest już na YouTube: obejrzyj tutaj.
+Cały odcinek na YouTube, premiera w niedzielę 27.12 o 10:00 →
+2 · Ćwiczenie
+Ćwiczenie na 10 minut (między świętami): 5 liczb 2026
+1. Zapisz przychód i marżę z 2026 roku (szacunkowo wystarczy).
+2. Zapisz najlepszego klienta i najlepszy produkt roku.
+3. Zapisz średnią liczbę godzin pracy w tygodniu. Te 5 liczb to punkt startu do Strategii na 1 stronie na 2027.
+3 · Zaproszenie na styczeń
+Styczeń: plan na 2027 z liczbami
+Jeśli chcesz zacząć rok z planem sprawdzonym przez kogoś z boku: sesja strategiczna 60 minut (1 200 zł netto) albo warsztat dla zespołu (4 900 lub 8 900 zł netto). Terminy styczniowe na stronie.
+
+Zarezerwuj termin w styczniu: https://guliwera4.pl/plan-2027/?utm_source=newsletter&utm_medium=email&utm_campaign=31-dni-yt4-plan-2027
+
+--
+Angelika Pruchniak-Gąszczyk, Guliwera 4 · ul. Guliwera 4, Lublin · NIP 9462713420
+kontakt@guliwera4.pl · https://guliwera4.pl/
+Dostajesz tego maila, bo zapisano ten adres na newsletter Guliwera 4. Wypis: *|UNSUB|*

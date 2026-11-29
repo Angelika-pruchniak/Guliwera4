@@ -20,18 +20,22 @@ $data = $argv[1] ?? '';
 $wyd  = ( require dirname( __DIR__ ) . '/marketing/newsletter/wydania.php' );
 if ( ! isset( $wyd[ $data ] ) ) { fwrite( STDERR, "Brak wydania $data\n" ); exit( 1 ); }
 $w   = $wyd[ $data ];
+// Linki do filmów: [[YT1]]…[[YT4]] → adresy z '_yt' (puste zostają jako znacznik i dostają ostrzeżenie).
+$yt = array_filter( $wyd['_yt'] ?? array() );
+array_walk_recursive( $w, function ( &$v ) use ( $yt ) { if ( is_string( $v ) ) { foreach ( $yt as $k => $u ) { $v = str_replace( '[[' . $k . ']]', $u, $v ); } } } );
 $utm = function ( $u ) use ( $w ) { return $u . ( strpos( $u, '?' ) === false ? '?' : '&' ) . 'utm_source=newsletter&utm_medium=email&utm_campaign=' . $w['kampania']; };
 $sek = function ( $etyk, $tyt ) { return '<p style="margin:26px 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:#E8512A;">' . $etyk . '</p><h2 style="margin:0 0 12px;font-family:Georgia,\'Times New Roman\',serif;font-size:21px;line-height:1.25;color:#3A2340;">' . gk_ml_esc( $tyt ) . '</h2>'; };
 $p   = function ( $h ) { return '<p style="margin:0 0 14px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#3A2340;">' . $h . '</p>'; };
 
-$po  = $sek( '1 · Wpis tygodnia', $w['wpis']['tytul'] );
+$po  = $sek( $w['et1'] ?? '1 · Wpis tygodnia', $w['wpis']['tytul'] );
 foreach ( $w['wpis']['tresc'] as $t ) { $po .= $p( $t ); }
-if ( $w['produkt']['url'] !== $w['wpis']['url'] ) { $po .= $p( '<a href="' . gk_ml_esc( $utm( $w['wpis']['url'] ) ) . '" style="color:#E8512A;font-weight:bold;">Przeczytaj cały wpis na blogu →</a>' ); }
+if ( ! empty( $w['wpis']['po'] ) ) { $po .= $p( $w['wpis']['po'] ); }
+if ( $w['wpis']['url'] && $w['produkt']['url'] !== $w['wpis']['url'] ) { $po .= $p( '<a href="' . gk_ml_esc( $utm( $w['wpis']['url'] ) ) . '" style="color:#E8512A;font-weight:bold;">' . ( $w['wpis']['link'] ?? 'Przeczytaj cały wpis na blogu' ) . ' →</a>' ); }
 $po .= $sek( '2 · Ćwiczenie', $w['cwiczenie']['tytul'] );
 $c   = '';
 foreach ( $w['cwiczenie']['kroki'] as $i => $k ) { $c .= '<b>' . ( $i + 1 ) . '.</b> ' . $k . '<br>'; }
 $po .= gk_ml_ramka( $c, '#EDE5FB' );
-$po .= $sek( '3 · Produkt tygodnia (oferta)', $w['produkt']['nazwa'] . ' · ' . $w['produkt']['cena'] );
+$po .= $sek( $w['et3'] ?? '3 · Produkt tygodnia (oferta)', $w['produkt']['nazwa'] . ( $w['produkt']['cena'] ? ' · ' . $w['produkt']['cena'] : '' ) );
 $po .= $p( $w['produkt']['opis'] );
 if ( $w['produkt']['url'] === $w['wpis']['url'] ) { $po .= $sek( 'Cały wpis tygodnia', $w['wpis']['tytul'] ); }
 
@@ -57,4 +61,5 @@ $tekst = gk_ml_tekst( array_merge( $a, array( 'tekst_po' => gk_ml_bez_html( str_
 $out = $argv[2] ?? dirname( __DIR__ ) . '/marketing/newsletter';
 file_put_contents( "$out/$data.html", $html );
 file_put_contents( "$out/$data.txt", "Temat A: {$w['temat_a']}\nTemat B: {$w['temat_b']}\nPreheader: {$w['preheader']}\n\n" . $tekst );
+if ( preg_match_all( '/\[\[(YT\d)\]\]/', $html, $mm ) ) { fwrite( STDERR, 'UWAGA: brak linków do filmów: ' . implode( ', ', array_unique( $mm[1] ) ) . " – uzupełnij '_yt' w marketing/newsletter/wydania.php przed wysyłką\n" ); }
 echo "ok: $out/$data.html (temat A " . mb_strlen( $w['temat_a'] ) . " zn., B " . mb_strlen( $w['temat_b'] ) . " zn.)\n";

@@ -1,0 +1,32 @@
+Temat A: Rabat 20% = musisz sprzedać o 67% więcej
+Temat B: Jak podnieść ceny i nie stracić klientów
+Preheader: Policzone: ile kosztuje rabat, ilu klientów możesz stracić po podwyżce i jak mówić o cenie.
+
+CENY: PODNIEŚĆ CZY OBNIŻYĆ?
+
+*|IF:FNAME|*Cześć, *|FNAME|*!*|ELSE:|*Cześć!*|END:IF|* Drugi tydzień serii „31 dni do planu na 2027” jest o cenach. Najczęściej zostawiamy pieniądze na stole nie przez złą sprzedaż, tylko przez za niską cenę.
+
+
+1 · Film tygodnia: skrót
+Odcinek 2: Jak podnieść ceny i nie stracić klientów
+Rabat 20% przy marży 50% wymaga 67% większej sprzedaży, żeby zarobić tyle samo. Z każdych 100 zł zostaje Ci 30 zł zamiast 50.
+Podwyżka 10% przy marży 40% oznacza, że możesz stracić do 20% klientów i dalej zarobić tyle samo, mając mniej pracy.
+Pakiet zamiast rabatu. Daj więcej, nie taniej: bonus kosztuje Cię mniej niż obniżka.
+Nie mów „tylko 199 zł”. „Tylko” mówi klientowi, że nie wierzysz w swoją cenę.
+Odcinek 1 o tym, na czym zarabia firma, jest już na YouTube: obejrzyj tutaj.
+Cały odcinek na YouTube, premiera w niedzielę 13.12 o 10:00 →
+2 · Ćwiczenie
+Ćwiczenie na 10 minut: ile klientów możesz stracić?
+1. Weź swój najczęściej sprzedawany produkt lub usługę i zapisz cenę oraz koszt jednej sztuki.
+2. Policz marżę teraz i po podwyżce o 10%.
+3. Podziel starą marżę przez nową. Wynik to odsetek klientów, który wystarczy zatrzymać, żeby zarobić tyle samo. Przykład: 40 ÷ 50 = 80%.
+3 · Zaproszenie
+Cennik na 2027, policzony
+Na sesji strategicznej (60 minut, 1 200 zł netto) liczymy Twoje ceny i marże i układamy drabinę oferty na 2027. Dla zespołu: warsztat 4 900 lub 8 900 zł netto.
+
+Zobacz sesję i warsztat: https://guliwera4.pl/plan-2027/?utm_source=newsletter&utm_medium=email&utm_campaign=31-dni-yt2-ceny
+
+--
+Angelika Pruchniak-Gąszczyk, Guliwera 4 · ul. Guliwera 4, Lublin · NIP 9462713420
+kontakt@guliwera4.pl · https://guliwera4.pl/
+Dostajesz tego maila, bo zapisano ten adres na newsletter Guliwera 4. Wypis: *|UNSUB|*
