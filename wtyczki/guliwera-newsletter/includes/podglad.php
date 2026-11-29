@@ -22,7 +22,9 @@ function gk_nl_podglad_lista() {
 		$dd = $d;
 		if ( in_array( $kod, array( 'Z1', 'Z1b', 'W7' ), true ) ) { $dd['darmowe_ok'] = true; $dd['lekcje'] = 6; }
 		if ( 'Z2_7' === $kod ) { $dd['seria'] = 7; }
-		$m = gk_nl_zbuduj( $kod, $k, $dd );
+		$kk = $k;
+		if ( 'L' === $kod[0] || 'P0s' === $kod ) { $kk['zrodlo'] = 'strategia_1str'; }
+		$m = gk_nl_zbuduj( 'P0s' === $kod ? 'P0' : $kod, $kk, $dd );
 		if ( $m ) { $l[ $kod ] = array( $opis, $m[0], $m[1], $m[2] ); }
 	}
 	return $l;

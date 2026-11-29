@@ -7,6 +7,7 @@ define( 'ABSPATH', __DIR__ );
 define( 'DAY_IN_SECONDS', 86400 ); define( 'YEAR_IN_SECONDS', 31536000 ); define( 'MINUTE_IN_SECONDS', 60 ); define( 'HOUR_IN_SECONDS', 3600 );
 date_default_timezone_set( 'Europe/Warsaw' );
 define( 'GK_ML_LOGO', 'file://' . dirname( __DIR__ ) . '/logo/ikona-512.png' );
+function get_option( $k, $d = false ) { return $d; } function wp_parse_args( $a, $b ) { return array_merge( $b, (array) $a ); }
 function add_action() {} function add_filter() {} function register_activation_hook() {} function register_deactivation_hook() {} function add_shortcode() {}
 function wp_date( $f, $ts = null ) { return date( $f, $ts ?? time() ); }
 function home_url( $p = '' ) { return 'https://guliwera4.pl' . $p; }

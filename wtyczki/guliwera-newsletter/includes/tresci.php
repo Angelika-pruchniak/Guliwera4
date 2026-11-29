@@ -9,11 +9,24 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-/** Harmonogram serii powitalnej: kod => dzień po potwierdzeniu. */
-function gk_nl_seria() { return array( 'W1' => 0, 'W2' => 1, 'W3' => 3, 'W4' => 6, 'W5' => 8, 'W6' => 10, 'W7' => 14 ); }
+/** Źródło zapisu z darmowej Strategii na 1 stronie (lead magnet, plan 30 dni z 29.11). */
+define( 'GK_NL_ZRODLO_S1S', 'strategia_1str' );
+
+/** Harmonogram serii: kod => dzień po potwierdzeniu. Darmowa Strategia → seria L1–L5, pozostałe zapisy → W1–W7. */
+function gk_nl_seria( $k = null ) {
+	if ( $k && isset( $k['zrodlo'] ) && GK_NL_ZRODLO_S1S === $k['zrodlo'] ) { return array( 'L1' => 0, 'L2' => 2, 'L3' => 4, 'L4' => 7, 'L5' => 10 ); }
+	return array( 'W1' => 0, 'W2' => 1, 'W3' => 3, 'W4' => 6, 'W5' => 8, 'W6' => 10, 'W7' => 14 );
+}
+
+/** Adresy z planu 30 dni (ustawiane w panelu). */
+function gk_nl_url( $klucz ) {
+	$o = function_exists( 'gk_nl_opcje' ) ? gk_nl_opcje() : array();
+	$d = array( 'url_s1s' => home_url( '/strategia-na-1-stronie-za-darmo/' ), 'url_sesja' => home_url( '/kontakt/' ) );
+	return ! empty( $o[ $klucz ] ) ? $o[ $klucz ] : $d[ $klucz ];
+}
 
 /** Maile z ofertą (pomijane przy preferencji „tylko Akademia”). */
-function gk_nl_z_oferta() { return array( 'W2', 'W5', 'Z1', 'Z1b', 'Z5', 'Z6b', 'Z7c' ); }
+function gk_nl_z_oferta() { return array( 'L5', 'W5', 'Z1', 'Z1b', 'Z5', 'Z6b', 'Z7c' ); }
 
 function gk_nl_utm( $url, $kod ) {
 	if ( 0 !== strpos( $url, home_url() ) ) { return $url; }
@@ -41,6 +54,7 @@ function gk_nl_link( $txt, $url ) { return '<a href="' . gk_ml_esc( $url ) . '" 
 function gk_nl_powod( $k ) {
 	$zr = array(
 		'formularz_pakiet'      => 'na stronie Pakietu startowego',
+		'strategia_1str'        => 'przy pobieraniu darmowej Strategii na 1 stronie',
 		'akademia_rejestracja'  => 'przy zakładaniu konta w Akademii Guliwera',
 		'akademia_profil'       => 'w Profilu Akademii Guliwera',
 		'zamowienie'            => 'przy zamówieniu w sklepie',
@@ -64,6 +78,18 @@ function gk_nl_tresc( $kod, array $k, array $d ) {
 
 	switch ( $kod ) {
 		case 'P0':
+			if ( GK_NL_ZRODLO_S1S === $k['zrodlo'] ) {
+				return array( 'Potwierdź i pobierz Strategię na 1 stronie', array(
+					'preheader'   => 'Jedno kliknięcie i szablon jest Twój. Za darmo.',
+					'nadtytul'    => 'Ostatni krok',
+					'tytul'       => 'Potwierdź zapis',
+					'akapity'     => array( gk_nl_cz( $k ) . ' Kliknij przycisk, żeby potwierdzić adres. Zaraz potem wyślę Ci szablon <b>Strategia na 1 stronie</b> i instrukcję, jak wypełnić go w 30 minut.' ),
+					'cta'         => array( 'Potwierdzam i pobieram', $d['url_potwierdz'] ),
+					'uwaga'       => 'Nie zapisujesz się? Zignoruj tę wiadomość. Bez potwierdzenia nie wyślę nic więcej. Link działa przez 7 dni.',
+					'uwaga_ikona' => '🔒',
+					'powod'       => 'Dostajesz tego maila, bo ktoś podał ten adres przy pobieraniu Strategii na 1 stronie z guliwera4.pl.',
+				) );
+			}
 			return array( 'Potwierdź zapis i odbierz pakiet', array(
 				'preheader'   => 'Jedno kliknięcie i Pakiet startowy jest Twój.',
 				'nadtytul'    => 'Ostatni krok',
@@ -115,8 +141,8 @@ function gk_nl_tresc( $kod, array $k, array $d ) {
 					'<b>Po czym poznamy postęp</b>: 3–5 liczb.',
 				),
 				'po'        => gk_nl_p( 'Zajrzyj do przykładu z Pakietu startowego i spróbuj wypełnić tylko jedno pole: „czego nie robimy”. To 10 minut, a porządkuje pół kalendarza.' )
-					. gk_nl_p( 'Jeśli chcesz zrobić to porządnie dla swojej firmy, mam pełny szablon <b>Strategia na 1 stronie</b> z instrukcją. Kosztuje 39 zł.' ),
-				'cta'       => array( 'Zobacz szablon za 39 zł', $sklep( 69 ) ),
+					. gk_nl_p( 'Jeśli chcesz zrobić to porządnie dla swojej firmy, pełny szablon <b>Strategia na 1 stronie</b> z instrukcją możesz pobrać za darmo.' ),
+				'cta'       => array( 'Pobierz darmowy szablon', gk_nl_utm( gk_nl_url( 'url_s1s' ), $kod ) ),
 				'pod'       => gk_nl_ps( 'W Akademii jest lekcja o MECE: jak dzielić problem na części, żeby nic nie zgubić. ' . gk_nl_link( 'Otwórz lekcję', $akad ) ),
 				'tekst_pod' => 'P.S. Lekcja o MECE w Akademii: ' . $akad,
 			);
@@ -206,6 +232,87 @@ function gk_nl_tresc( $kod, array $k, array $d ) {
 				'cta2'      => array( 'Otwórz Akademię', $akad ),
 			);
 			return array( 'Co dalej (i jak często będę pisać)', $a );
+
+		case 'L1':
+			$plik = function_exists( 'gk_nl_opcje' ) && gk_nl_opcje()['plik_s1s'] ? gk_nl_opcje()['plik_s1s'] : add_query_arg( 'gk_nl_pakiet', $k['token'], home_url( '/' ) );
+			$a += array(
+				'preheader' => 'Plik jest pod przyciskiem. Niżej plan na 30 minut, minuta po minucie.',
+				'nadtytul'  => 'Strategia na 1 stronie · 1 z 5',
+				'tytul'     => 'Twoja Strategia na 1 stronie',
+				'akapity'   => array( gk_nl_cz( $k ) . ' Tu Angelika z Guliwera 4. Szablon jest pod przyciskiem. Zanim go otworzysz, zarezerwuj 30 minut i telefon na tryb samolotowy. Tak wypełnisz go za jednym podejściem:' ),
+				'lista'     => array(
+					'<b>Minuty 0–5: cel na 2027, liczbą.</b> Nie „rozwój firmy”, tylko np. „1,2 mln zł przychodu przy 25% marży”.',
+					'<b>Minuty 5–15: gdzie gramy i czym wygrywamy.</b> Dla kogo pracujesz i dlaczego ktoś wybiera Ciebie, a nie konkurencję. Jedno zdanie na pole.',
+					'<b>Minuty 15–20: czego NIE robimy.</b> Wypisz 3 rzeczy, z których rezygnujesz. To pole robi najwięcej porządku w kalendarzu.',
+					'<b>Minuty 20–30: 3 liczby i 3 priorytety.</b> Liczby, które sprawdzasz co miesiąc, i 3 rzeczy na pierwszy kwartał.',
+				),
+				'cta'       => array( 'Pobierz Strategię na 1 stronie', gk_nl_utm( $plik, $kod ) ),
+				'pod'       => gk_nl_p( 'Nie musi być idealnie. Wersja „na brudno” dziś jest więcej warta niż idealna w lutym. Przez najbliższe 10 dni wyślę Ci jeszcze 4 krótkie maile: o jednej liczbie, przykładzie z liczbami i najczęstszym błędzie w planie na rok.', 'color:#7A6580;font-size:15px;' ),
+			);
+			return array( 'Twoja Strategia na 1 stronie (+ plan na 30 min)', $a );
+
+		case 'L2':
+			$a += array(
+				'preheader' => 'Narzut 50% to nie marża 50%. Różnica potrafi zjeść cały zysk.',
+				'nadtytul'  => 'Strategia na 1 stronie · 2 z 5',
+				'tytul'     => 'Jedna liczba, którą większość firm liczy źle',
+				'akapity'   => array(
+					gk_nl_cz( $k ) . ' Najczęściej mylona liczba w małych firmach to <b>marża</b>. Mylimy ją z narzutem.',
+				),
+				'po'        => gk_ml_ramka( '<b>Przykład:</b> kupujesz za 100 zł, sprzedajesz za 150 zł.<br>Narzut: 50 zł ÷ 100 zł = <b>50%</b>.<br>Marża: 50 zł ÷ 150 zł = <b>33%</b>.', '#FFEFC7' )
+					. gk_nl_p( 'Brzmi jak detal, ale ma skutki. Jeśli planujesz „marżę 50%”, a liczysz narzut, Twój plan zakłada o jedną trzecią więcej pieniędzy, niż naprawdę zostaje. A rabat 10% przy marży 33% zabiera prawie jedną trzecią zysku z każdej sprzedaży.' )
+					. gk_nl_p( '<b>Zadanie na dziś (5 minut):</b> wpisz w Strategii na 1 stronie, w polu z liczbami, swoją marżę liczoną od ceny sprzedaży. Jeśli wyjdzie inaczej, niż myślisz, odpisz mi. Chętnie zobaczę (anonimowo).' ),
+			);
+			return array( 'Jedna liczba, którą większość firm liczy źle', $a );
+
+		case 'L3':
+			$a += array(
+				'preheader' => 'Mniej klientów, wyższa cena, więcej zysku. Przykład krok po kroku.',
+				'nadtytul'  => 'Strategia na 1 stronie · 3 z 5',
+				'tytul'     => 'Przykład z liczbami: mniej pracy, więcej zysku',
+				'akapity'   => array( gk_nl_cz( $k ) . ' Pokażę Ci, jak jedna kartka zmienia liczby. To przykład modelowy (firma wymyślona, liczby typowe dla usług), ale dokładnie tak liczymy na sesjach.' ),
+				'po'        => gk_ml_ramka( '<b>Studio szkoleń, 3 osoby.</b> Przychód 60 tys. zł miesięcznie, 40 zleceń po 1 500 zł, marża 20%: zostaje <b>12 tys. zł</b>.', '#EDE5FB' )
+					. gk_nl_p( 'W polu „czego NIE robimy” właścicielka wpisała: małe zlecenia poniżej 1 000 zł, które zajmują tyle samo czasu co duże. Przeszła na pakiety po 2 500 zł i przyjmuje 26 zleceń miesięcznie.' )
+					. gk_ml_ramka( '<b>Po zmianie:</b> 26 × 2 500 zł = 65 tys. zł przychodu, marża 30% (mniej podróży i przygotowań): zostaje <b>19,5 tys. zł</b>. To o 7,5 tys. zł więcej przy 14 zleceniach mniej.', '#FFEFC7' )
+					. gk_nl_p( 'Klucz nie leży w „więcej sprzedawać”, tylko w decyzji, czego nie robić. Ta decyzja mieści się w jednym polu Strategii na 1 stronie.' ),
+				'cta'       => array( 'Wracam do mojej Strategii', gk_nl_utm( function_exists( 'gk_nl_opcje' ) && gk_nl_opcje()['plik_s1s'] ? gk_nl_opcje()['plik_s1s'] : gk_nl_url( 'url_s1s' ), $kod ) ),
+			);
+			return array( 'Przykład z liczbami: 14 zleceń mniej, +7,5 tys. zł', $a );
+
+		case 'L4':
+			$a += array(
+				'preheader' => 'Lista 12 celów to nie plan. Plan to 3 priorytety i 1 rezygnacja.',
+				'nadtytul'  => 'Strategia na 1 stronie · 4 z 5',
+				'tytul'     => 'Najczęstszy błąd w planie na rok',
+				'akapity'   => array(
+					gk_nl_cz( $k ) . ' Najczęstszy błąd, który widzę w planach na nowy rok: <b>plan bez rezygnacji</b>. Dwanaście celów, nowe kanały, nowy produkt, a z niczego nie rezygnujemy. W marcu kalendarz jest pełny, a żaden cel nie idzie do przodu.',
+					'Dobry plan na 2027 ma trzy cechy:',
+				),
+				'lista'     => array(
+					'<b>3 priorytety</b> na kwartał, nie 12 na rok.',
+					'<b>1 rzecz, z której rezygnujesz</b>, żeby zrobić miejsce na priorytety.',
+					'<b>1 liczbę tygodniową</b>, którą sprawdzasz co piątek przez 10 minut.',
+				),
+				'po'        => gk_nl_p( 'Sprawdź swoją Strategię na 1 stronie: czy pole „czego NIE robimy” jest wypełnione? Jeśli jest puste, to najlepsze 10 minut, jakie możesz dziś zainwestować w 2027.' ),
+			);
+			return array( 'Najczęstszy błąd w planie na rok', $a );
+
+		case 'L5':
+			$sesja = gk_nl_utm( gk_nl_url( 'url_sesja' ), $kod );
+			$a += array(
+				'preheader' => 'Sesja 60 minut albo warsztat dla zespołu. Zaczynamy od Twojej kartki.',
+				'nadtytul'  => 'Strategia na 1 stronie · 5 z 5 · oferta',
+				'tytul'     => 'Przejdźmy przez Twój plan razem',
+				'akapity'   => array(
+					gk_nl_cz( $k ) . ' To ostatni mail z tej serii. Jeśli Twoja Strategia na 1 stronie jest wypełniona choć w połowie, możemy w godzinę zamienić ją w plan na 2027 z liczbami: na czym zarabiasz, co zmienić i od czego zacząć w styczniu.',
+				),
+				'po'        => gk_ml_ramka( '<b>Sesja strategiczna 60 minut</b> (online albo w Lublinie): 1 200 zł netto. Dla jednej osoby: właścicielki, właściciela, osoby zarządzającej.<br><br><b>Warsztat dla firmy</b>: 4 900 albo 8 900 zł netto, zależnie od zakresu. Dla zespołu, który ma wyjść z jednym planem na 2027.', '#FFF6EE' )
+					. gk_nl_p( 'Najprościej: <b>odpisz na tego maila słowem PLAN</b> i jednym zdaniem napisz, czego dotyczy Twoja firma. Odpowiem osobiście i zaproponuję termin.' ),
+				'cta'       => array( 'Umów sesję strategiczną', $sesja ),
+				'pod'       => gk_nl_p( 'Wolisz na razie samodzielnie? Od przyszłego czwartku dostaniesz newsletter: jedna lekcja, jedno ćwiczenie, raz w tygodniu.', 'color:#7A6580;font-size:15px;' ),
+				'tekst_po'  => 'Odpisz na tego maila słowem PLAN.',
+			);
+			return array( 'Przejdźmy przez Twój plan na 2027 razem', $a );
 
 		case 'Z1':
 		case 'Z1b':
@@ -348,7 +455,7 @@ function gk_nl_dni( $n ) { return 1 === $n ? 'dzień' : 'dni'; }
 /** Opisy maili do panelu i podglądu. */
 function gk_nl_opisy() {
 	return array(
-		'P0' => 'Potwierdzenie zapisu (double opt-in)', 'W1' => 'Seria · dzień 0: Pakiet startowy', 'W2' => 'Seria · dzień 1: Strategia na 1 stronie (39 zł)',
+		'P0' => 'Potwierdzenie zapisu (double opt-in)', 'P0s' => 'Potwierdzenie zapisu: darmowa Strategia', 'L1' => 'Strategia 1/5 · dzień 0: plik + 30 minut', 'L2' => 'Strategia 2/5 · dzień 2: marża', 'L3' => 'Strategia 3/5 · dzień 4: przykład z liczbami', 'L4' => 'Strategia 4/5 · dzień 7: błąd w planie', 'L5' => 'Strategia 5/5 · dzień 10: sesja i warsztat', 'W1' => 'Seria · dzień 0: Pakiet startowy', 'W2' => 'Seria · dzień 1: Strategia na 1 stronie (darmowa)',
 		'W3' => 'Seria · dzień 3: nawyk i rabat', 'W4' => 'Seria · dzień 6: próg rentowności', 'W5' => 'Seria · dzień 8: Pakiet 297 zł',
 		'W6' => 'Seria · dzień 10: pytanie', 'W7' => 'Seria · dzień 14: co dalej', 'Z1' => 'Darmowe działy ukończone → Akademia Pro', 'Z1b' => 'Akademia Pro: przypomnienie po 3 dniach',
 		'Z2_7' => 'Seria 7 dni', 'Z2_30' => 'Seria 30 dni', 'Z3' => '3 dni bez lekcji (Wafel czeka)', 'Z4' => '7 dni bez lekcji (Wafel śpi)', 'Z5' => 'Kupon wygasa za 2 dni',
