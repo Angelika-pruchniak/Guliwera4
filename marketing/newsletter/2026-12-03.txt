@@ -1,14 +1,14 @@
-Temat A: Masz 50 tys. obrotu. Ile Ci zostaje?
-Temat B: Na czym naprawdę zarabia Twoja firma?
-Preheader: Przychód to nie zysk, a zysk to nie gotówka. 5 liczb na start grudnia.
+Temat A: Kawa za 18 zł. Ile zostaje kawiarni?
+Temat B: Rozkładam paragon na części
+Preheader: Mniej, niż myślisz. Kawiarnia, salon i sklep online pod lupą.
 
-NA CZYM NAPRAWDĘ ZARABIA TWOJA FIRMA?
+KAWA ZA 18 ZŁ. ILE ZOSTAJE KAWIARNI?
 
-*|IF:FNAME|*Cześć, *|FNAME|*!*|ELSE:|*Cześć!*|END:IF|* Startuje seria „31 dni do planu na 2027”: codziennie krótka rolka, w każdą niedzielę cały odcinek na YouTube. Ten tydzień jest o tym, na czym naprawdę zarabiasz. Oto skrót.
+*|IF:FNAME|*Cześć, *|FNAME|*!*|ELSE:|*Cześć!*|END:IF|* Zgadnij: ile kawiarnia zarabia na kawie za 18 zł? Większość osób mówi „z 10 zł”. W pierwszym odcinku serii „31 dni do planu na 2027” rozkładam paragon na części: ziarno, mleko, kubek, czynsz, pensje, prowizja od karty. Liczby to szacunki z publicznych danych, a wynik zaskakuje. To samo robię z salonem fryzjerskim i sklepem online. Oto, czego uczy ten paragon.
 
 
 1 · Film tygodnia: skrót
-Odcinek 1: Na czym naprawdę zarabia Twoja firma?
+Odcinek 1: Rozkładam na części paragon. Kawiarnia, salon i sklep online
 Przychód to nie zysk. 50 tys. zł obrotu przy 20% marży i 8 tys. zł kosztów stałych to 2 tys. zł na rękę, a nie 50.
 Narzut 50% to nie marża 50%. Kupujesz za 100, sprzedajesz za 150: marża to 33%.
 20% klientów często daje 80% zysku. Reszta potrafi kosztować więcej czasu, niż zostawia pieniędzy.

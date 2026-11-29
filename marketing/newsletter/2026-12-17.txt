@@ -1,19 +1,19 @@
-Temat A: Masz 10 celów? To nie masz żadnego
-Temat B: Z czego zrezygnujesz w 2027?
-Preheader: Strategia to lista rzeczy, których nie robisz. Jak wybrać 3 priorytety i z czego zrezygnować.
+Temat A: Najważniejsze, czego nauczyła mnie korporacja
+Temat B: Strategia to umiejętność mówienia „nie”
+Preheader: Nie Excel i nie prezentacje. Jedno słowo, które porządkuje firmę na cały rok.
 
-STRATEGIA TO WYBÓR
+CZEGO NAUCZYŁA MNIE KORPORACJA
 
-*|IF:FNAME|*Cześć, *|FNAME|*!*|ELSE:|*Cześć!*|END:IF|* Trzeci tydzień serii jest o najtrudniejszej części planowania: o rezygnacji. Bez niej plan na 2027 zamienia się w listę życzeń.
+*|IF:FNAME|*Cześć, *|FNAME|*!*|ELSE:|*Cześć!*|END:IF|* Najcenniejsze, czego nauczyłam się w korporacji, to nie Excel ani prezentacje dla zarządu. To mówienie „nie”. Strategia dużej firmy to w praktyce lista rzeczy, których firma nie robi. W małej firmie działa to tak samo, tylko boli bardziej, bo każde „nie” ma twarz konkretnego klienta. O tym jest trzeci odcinek.
 
 
 1 · Film tygodnia: skrót
-Odcinek 3: Strategia to wybór. Z czego zrezygnować w 2027
+Odcinek 3: Czego nauczyła mnie korporacja o mówieniu „nie”
 Strategia to lista rzeczy, których NIE robisz. Każde „tak” dla nowego projektu to „nie” dla czegoś innego.
 Macierz BCG dla małej firmy: gwiazdy rosną i zarabiają, dojne krowy zarabiają bez wzrostu, psy zabierają czas. Psy warto wygaszać.
 3 priorytety, nie 10. Dziesięć celów oznacza, że żaden nie dostanie Twojego najlepszego czasu.
 Pilne to nie ważne. Gaszenie pożarów wypełnia kalendarz, ale nie posuwa firmy do przodu.
-Odcinek 2 o cenach jest już na YouTube: obejrzyj tutaj.
+Odcinek 2 (Rolex i rabaty) jest już na YouTube: obejrzyj tutaj.
 Cały odcinek na YouTube, premiera w niedzielę 20.12 o 10:00 →
 2 · Ćwiczenie
 Ćwiczenie na 10 minut: Twoja macierz BCG

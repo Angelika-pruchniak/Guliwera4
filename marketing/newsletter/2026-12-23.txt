@@ -1,19 +1,19 @@
-Temat A: Twój plan na 2027 na jednej kartce
-Temat B: Zanim zaplanujesz 2027, policz 2026
-Preheader: Cel z liczbą, plan na 90 dni i 3 liczby na poniedziałek. Plus życzenia.
+Temat A: Mój plan na 2027 na jednej kartce
+Temat B: Robię swój plan na 2027 na żywo
+Preheader: Ze skreśleniami i wahaniami. Zrób go ze mną między świętami.
 
-PLAN NA 2027 NA JEDNEJ KARTCE
+MÓJ PLAN NA 2027 NA JEDNEJ KARTCE
 
-*|IF:FNAME|*Cześć, *|FNAME|*!*|ELSE:|*Cześć!*|END:IF|* Ostatnie wydanie przed świętami i ostatni tydzień serii. W niedzielę na YouTube wypełniamy razem Strategię na 1 stronie, krok po kroku. Poniżej skrót, a na święta życzę Ci odpoczynku, który też jest częścią strategii.
+*|IF:FNAME|*Cześć, *|FNAME|*!*|ELSE:|*Cześć!*|END:IF|* W ostatnim odcinku serii robię coś, czego zwykle nie pokazuję: wypełniam na żywo swoją Strategię na 1 stronie na 2027, ze skreśleniami i wahaniami, bo dobre decyzje rzadko przychodzą od razu. Zrób ją ze mną. Poniżej skrót, a na święta życzę Ci odpoczynku, który też jest częścią strategii.
 
 
 1 · Film tygodnia: skrót
-Odcinek 4: Plan na 2027 na żywo, wypełniamy Strategię na 1 stronie
+Odcinek 4: Robię swój plan na 2027 na żywo. Zrób go ze mną
 Cel z liczbą. „Więcej klientów” to nie cel. „40 klientów po 2 500 zł do czerwca” już tak.
 Planuj kwartałami. Rok jest za długi, żeby go dobrze zaplanować. 90 dni da się zobaczyć w całości.
 3 liczby na poniedziałek. Przychód tygodnia, liczba rozmów sprzedażowych, gotówka na koncie.
 15 minut w piątek. Krótki przegląd tygodnia ratuje więcej planów niż długie spotkania w styczniu.
-Odcinek 3 o tym, z czego zrezygnować, jest już na YouTube: obejrzyj tutaj.
+Odcinek 3 (korporacja i mówienie „nie”) jest już na YouTube: obejrzyj tutaj.
 Cały odcinek na YouTube, premiera w niedzielę 27.12 o 10:00 →
 2 · Ćwiczenie
 Ćwiczenie na 10 minut (między świętami): 5 liczb 2026
