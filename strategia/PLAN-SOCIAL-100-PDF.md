@@ -1,5 +1,8 @@
 # Plan dla czatu od postów (social media i grupy): 100 płatnych pobrań PDF do 31.12.2026
 
+> **⚠ Nieaktualne od 29.11.2026.** Obowiązuje wyłącznie plan `STRATEGIA-30-DNI.md` na gałęzi `main` (decyzja Angeliki). Ten plik zostaje jako archiwum i model na 2027.
+
+
 Przygotowany w czacie „Strategia” 16.11.2026. Bez prawdziwych danych sprzedażowych: tylko ruch i założenia.
 
 ## 1. Stan na 16.11 (Jetpack)

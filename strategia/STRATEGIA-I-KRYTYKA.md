@@ -1,5 +1,8 @@
 # Strategia Guliwera 4 v2: produkty cyfrowe jako dźwignia zysku (stan 8.11.2026)
 
+> **⚠ Nieaktualne od 29.11.2026.** Obowiązuje wyłącznie plan `STRATEGIA-30-DNI.md` na gałęzi `main` (decyzja Angeliki). Ten plik zostaje jako archiwum i model na 2027.
+
+
 Repozytorium jest publiczne. Tu są tylko ceny ze strony, wzory i **założenia** z badań rynku.
 Prawdziwe liczby wpisujemy tylko w prywatnej kopii `model-szablon-2027.xlsx` (Google Drive).
 🧾 = potwierdzić z księgową · ❓ = decyzja Angeliki.
