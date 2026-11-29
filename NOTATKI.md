@@ -1,3 +1,5 @@
+> **Od 29.11.2026 obowiązuje WYŁĄCZNIE plan z pliku `STRATEGIA-30-DNI.md`.** Wszystko, czego tam nie ma, jest wstrzymane.
+
 # Guliwera 4: notatki z prac nad stroną guliwera4.pl
 
 Właścicielka: **Angelika Pruchniak-Gąszczyk** (Guliwera 4, ul. Guliwera 4, Lublin, NIP 9462713420)
