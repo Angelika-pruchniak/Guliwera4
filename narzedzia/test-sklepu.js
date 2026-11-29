@@ -11,6 +11,8 @@ const { chromium } = require('playwright');
     if (t.includes('Wielkie rzeczy są na horyzoncie')) blad(u + ' pokazuje stronę „Wkrótce”');
   }
   { const f = await p.evaluate(async () => { const r = await fetch('/favicon.ico?nc=' + Date.now(), { redirect: 'manual' }); return r.status + ' ' + (r.headers.get('content-type') || ''); }); if (!/^200 .*icon/.test(f)) blad('Favikona /favicon.ico: ' + f); }
+  { const t = await p.evaluate(async () => { try { const r = await fetch('/?gk_test_pdf=1&nc=' + Date.now()); return await r.json(); } catch (e) { return { status: 'BŁĄD', bledy: [String(e)] }; } });
+    if (t.status !== 'OK') blad('Pobieranie PDF po zakupie: ' + JSON.stringify(t.bledy || t).slice(0, 200)); }
   await idz('/blog/');
   const bezFot = await p.$$eval('.bl-karta .fot', f => f.filter(x => !x.querySelector('img')).length);
   if (bezFot) blad('Blog: ' + bezFot + ' kart wpisów bez zdjęcia');
