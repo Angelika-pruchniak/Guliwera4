@@ -119,7 +119,7 @@ def zapisz_srt(slowa, plik):
 
 def zapisz_ass(slowa, plik, W, H, pion, tytul=None, tytul_do=2.6):
     rozm = int(H * (0.05 if pion else 0.06))
-    margines = int(H * (0.30 if pion else 0.08))
+    margines = int(H * (0.22 if pion else 0.08))
     nag = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -129,14 +129,14 @@ WrapStyle: 2
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Napis,DM Sans 9pt ExtraBold,{rozm},{BIALY},{BIALY},{ATRAMENT},&H64000000,0,0,0,0,100,100,0,0,1,{max(3, rozm // 12)},{max(2, rozm // 22)},2,60,60,{margines},238
-Style: Tytul,DM Sans 9pt ExtraBold,{int(rozm * 1.05)},{ATRAMENT},{ATRAMENT},{KREM},&H00000000,0,0,0,0,100,100,0,0,3,{int(rozm * 0.35)},0,8,80,80,{int(H * 0.12)},238
+Style: Tytul,DM Sans 9pt ExtraBold,{int(rozm * 0.9)},{ATRAMENT},{ATRAMENT},{KREM},&H00000000,0,0,0,0,100,100,0,0,3,{int(rozm * 0.35)},0,8,80,80,{int(H * 0.12)},238
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     ev = []
     if tytul:
-        ev.append(f"Dialogue: 1,{ts(0)},{ts(tytul_do)},Tytul,,0,0,0,,{{\\fad(150,250)}}{tytul.upper()}")
+        ev.append(f"Dialogue: 1,{ts(0)},{ts(tytul_do)},Tytul,,0,0,0,,{{\\q0\\fad(150,250)}}{tytul.upper()}")
     for g in grupy(slowa):
         for j, w in enumerate(g):
             k = g[j + 1]['s'] if j + 1 < len(g) else w['k'] + 0.15
@@ -156,7 +156,11 @@ def montuj(wej, od, wyj, W0, H0, pion_wyj, zoom=True, ass=None, rozdz=None):
             baza = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}"
     else:
         W, H = rozdz or (1920, 1080)
-        baza = f"scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=0xFFF6EE"
+        if W0 / H0 < 1:  # pionowe nagranie na YouTube 16:9: obraz na środku, rozmyte tło po bokach
+            baza = (f"split=2[t][p];[t]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:3,eq=brightness=-0.05[tl];"
+                    f"[p]scale=-2:{H}[pp];[tl][pp]overlay=(W-w)/2:0")
+        else:
+            baza = f"scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=0xFFF6EE"
     lista = []
     for i, (a, b) in enumerate(od):
         f = baza + (f",scale=iw*1.08:ih*1.08,crop={W}:{H}" if zoom and i % 2 == 1 else '') + ',fps=30,format=yuv420p'
@@ -190,13 +194,19 @@ def main():
     ap.add_argument('--tytul', default='', help='tytuł na pierwsze 2,5 s rolki')
     ap.add_argument('--pauza', type=float, default=0.55, help='wycinaj pauzy dłuższe niż (s)')
     ap.add_argument('--bez-zoomu', action='store_true')
+    ap.add_argument('--tylko-klipy', action='store_true', help='użyj zapisanej transkrypcji (_dane.json) i zrób tylko rolki z --klipy')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     nazwa = os.path.splitext(os.path.basename(a.wejscie))[0]
     W0, H0, dl = info(a.wejscie)
-    print(f'Nagranie {W0}x{H0}, {dl:.0f} s. Transkrypcja…', flush=True)
-    slowa = transkrybuj(a.wejscie, a.model)
-    od = odcinki(slowa, dl, pauza=a.pauza)
+    dane = os.path.join(a.out, nazwa + '_dane.json')
+    if a.tylko_klipy and os.path.exists(dane):
+        j = json.load(open(dane)); slowa = j['slowa']; od = [tuple(x) for x in j['odcinki']]
+        print('Używam zapisanej transkrypcji.', flush=True)
+    else:
+        print(f'Nagranie {W0}x{H0}, {dl:.0f} s. Transkrypcja…', flush=True)
+        slowa = transkrybuj(a.wejscie, a.model)
+        od = odcinki(slowa, dl, pauza=a.pauza)
     nowe = przemapuj(slowa, od)
     po = sum(b - x for x, b in od)
     print(f'Wycięte pauzy: {dl - po:.0f} s ({(dl - po) / dl * 100:.0f}%). Zostaje {po:.0f} s.', flush=True)
@@ -211,7 +221,8 @@ def main():
         ass = os.path.join(a.out, nazwa + '_rolka.ass'); zapisz_ass(nowe, ass, 1080, 1920, True, a.tytul or None)
         montuj(a.wejscie, od, os.path.join(a.out, nazwa + '_rolka.mp4'), W0, H0, True, zoom, ass)
         print('Gotowe:', os.path.join(a.out, nazwa + '_rolka.mp4')); return
-    montuj(a.wejscie, od, os.path.join(a.out, nazwa + '_dlugi.mp4'), W0, H0, False, zoom)
+    if not a.tylko_klipy:
+        montuj(a.wejscie, od, os.path.join(a.out, nazwa + '_dlugi.mp4'), W0, H0, False, zoom)
     print('Gotowe: wersja długa, SRT i transkrypcja.', flush=True)
     for n, k in enumerate([k for k in a.klipy.split(';') if k.strip()], 1):
         zakres, _, tyt = k.partition('|')
