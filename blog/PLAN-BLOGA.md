@@ -1,5 +1,7 @@
 # Blog Guliwera 4: plan (szkic do akceptacji)
 
+> **29.11.2026: blog wstrzymany do odwołania** (STRATEGIA-30-DNI.md na main). Zadanie cotygodniowe wyłączone.
+
 Status: **SZKIC**. Nic nie jest opublikowane. Wpisy trafią do WordPressa jako szkice dopiero po „OK” Angeliki.
 
 ## Dla kogo i po co

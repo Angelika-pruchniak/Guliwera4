@@ -14,3 +14,5 @@ Tematy z kalendarza już wykorzystane (nie powtarzać): Black Friday, podsumowan
 Kolejne terminy cotygodniowe: 24.11 → zrobione (szafa kapsułowa); 1.12 → lookbook świąteczny / kolacja firmowa; 8.12 → „Jak rozmawiać o podwyżce (i o cenach z klientem)”; 15.12 → „Wyprzedaże po świętach: lista zakupów zamiast impulsu”; 22.12 → „Jak zacząć 2027”.
 
 Standard od 23.11 (feedback Angeliki): każdy wpis oparty na researchu – dane z podanym źródłem, 2–3 wykresy (blog/zrodlo/wykresy.py), cytat eksperta, kafelki z liczbami, lista źródeł.
+
+**29.11.2026: blog i lookbook WSTRZYMANE do odwołania** (decyzja Angeliki, STRATEGIA-30-DNI.md na main). Zadanie cotygodniowe wyłączone. Nie publikować nowych wpisów; opublikowane zostają.
