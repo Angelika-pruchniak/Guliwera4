@@ -40,6 +40,13 @@ LinkedIn:
 
 ## A. Problemy, które już wiem (do naprawy niezależnie od zrzutów)
 
+0. **Dane z audytu wykonania 9–29.11** (`marketing/AUDYT-SOCIAL-29-11.md` na main):
+   - Instagram: tylko 2 rolki w 3 tygodnie.
+   - Profil osobisty LinkedIn: zablokowany zasadą „tylko strona firmowa” (0 postów, 0 wiadomości).
+   - Energia szła w grupy na Facebooku: 3 wejścia na stronę w 30 dni.
+   - CTA prowadziło do automatu Messengera, który nie działał.
+   - **Wniosek:** problemem nie jest tylko wygląd profilu, ale brak regularnych rolek z Twoją twarzą i brak rozmów.
+
 1. **Materiały, które przygotowałam, są nieaktualne wobec nowego planu.**
    - Mają podpis @angelika.pruchniak, a Twoje konto to @angelika.pgaszczyk.
    - Sprzedają Strategię na 1 stronie za 39 zł, a teraz jest darmowa za e-mail.
@@ -99,7 +106,7 @@ B) Pomagam właścicielkom firm zarabiać na tym, co już robią.
    📩 Napisz PLAN – wyślę darmowy szablon
 ```
 
-**Link:** jeden. Strona darmowej Strategii na 1 stronie (formularz e-mail) z UTM `utm_source=instagram&utm_medium=bio&utm_campaign=plan-2027`. Adres podaje czat od strony, po uruchomieniu formularza.
+**Link:** jeden: `https://guliwera4.pl/strategia-na-1-stronie-za-darmo/?utm_source=instagram&utm_medium=bio&utm_campaign=plan-2027` (darmowy szablon za e-mail; zapisy ruszą, gdy włączysz newsletter). Do tego czasu link do `https://guliwera4.pl/plan-2027/` (sesja, warsztat, formularz #formularz).
 
 **Wyróżnione relacje (4, okładki w kolorach marki, ikona + słowo):**
 
@@ -170,9 +177,9 @@ Odpowiedź w DM mam gotową jako szablon. Daje rozmowę i e-mail.
 **Informacje:** historia (etat w strategii + własna marka) → co robię → dla kogo → jak zacząć (darmowy plan / sesja / warsztat).
 
 **Polecane:**
-1. Warsztat (strona z ceną)
-2. Darmowa Strategia na 1 stronie
-3. Sesja 60 min
+1. Warsztat i sesja: `guliwera4.pl/plan-2027/`
+2. Darmowa Strategia na 1 stronie: `guliwera4.pl/strategia-na-1-stronie-za-darmo/`
+3. Formularz kontaktowy: `guliwera4.pl/plan-2027/#formularz`
 4. Post przypięty „kim jestem”
 
 **Tryb twórcy:** włączony, hashtagi:
