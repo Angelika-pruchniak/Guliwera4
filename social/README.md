@@ -48,6 +48,7 @@ Lejek: post → **Akademia (darmowa)** → Strategia na 1 stronie 39 zł → Pak
 Wymaga fontów Fraunces, DM Sans, Caveat (Google Fonts), Playwright i ffmpeg.
 
 ## Zasady (skrót)
+- **Od 29.11: żadnych rolek ze statycznego zdjęcia.** Rolka = prawdziwe wideo z Angeliką. Okładki rolek: jeden szablon „Pogaduchy na Guliwera 4” (`plan-30-dni/okladki.html`). W siatce żadne zdjęcie się nie powtarza. Obowiązujący plan: `STRATEGIA-30-DNI.md` i `marketing/PLAN-TRESCI-GRUDZIEN-2026.md` (main).
 - Identyfikacja wizualna z brandbooka: krem, koral, róż, liliowy, żółty, atrament, granat; Fraunces / DM Sans / Caveat.
 - Zdjęcia: twarz Angeliki tylko na `logo/angelika-portret-bialy.jpg` (prawdziwe), 07 i 09. Nigdy 05 i 10 (inna twarz). 01/08 tylko jako kadr klimatyczny. Tylko kadr, światło, ostrość. Bez zmian rysów twarzy. Przy publikacji włączaj etykietę AI dla zdjęć generowanych/retuszowanych; w reklamach przestrzegaj zasad Meta.
 - Bez nazw firm, z którymi pracowała Angelika, bez danych klientów, bez haseł (repo publiczne).

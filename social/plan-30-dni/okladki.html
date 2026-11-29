@@ -1,0 +1,32 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>Okładki: wyróżnione relacje i Pogaduchy</title>
+<!-- Render: node social/narzedzia/okladki-render.js -->
+<link rel="stylesheet" href="../zasoby/styl.css">
+<style>
+html,body{margin:0;padding:0;background:transparent;display:block}
+.wr{position:relative;width:1080px;height:1080px;background:#FFF6EE;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wr .kolko{position:absolute;width:1080px;height:1080px;border-radius:50%;background:#FFD9E4}
+.wr svg{position:relative;width:420px;height:420px}
+.pog{position:relative;width:1080px;height:1920px;overflow:hidden;background:#1E2A4A}
+.pog img.tlo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.pog .cien{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,42,74,0) 45%,rgba(30,42,74,.85) 80%)}
+.pog .pas{position:absolute;left:80px;right:80px;top:1080px;display:flex;flex-direction:column;gap:22px}
+.pog .seria{align-self:flex-start;background:#FFC84A;color:#3A2340;font:800 34px/1 'DM Sans';letter-spacing:.08em;text-transform:uppercase;padding:18px 28px;border-radius:999px}
+.pog .tytul{font-family:'Fraunces';font-weight:600;font-size:112px;line-height:1.02;color:#FFF6EE;margin:0;text-wrap:balance}
+.pog .nr{font:600 60px/1 'Caveat';color:#FFC84A}
+</style></head><body>
+<!-- 1. O mnie -->
+<div class="wr" id="o-mnie"><div class="kolko"></div>
+<svg viewBox="0 0 100 100" fill="none" stroke="#3A2340" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="36" r="16"/><path d="M20 84c4-16 16-24 30-24s26 8 30 24"/><path d="M73 18l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z" fill="#FF6B3D" stroke="#FF6B3D" stroke-width="2"/></svg></div>
+<!-- 2. Pogaduchy -->
+<div class="wr" id="pogaduchy"><div class="kolko" style="background:#EDE5FB"></div>
+<svg viewBox="0 0 100 100" fill="none" stroke="#3A2340" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 44h46v14a20 20 0 0 1-20 20h-6a20 20 0 0 1-20-20z"/><path d="M66 50h6a9 9 0 0 1 0 18h-8"/><path d="M34 34c0-6 6-6 6-12M48 34c0-6 6-6 6-12" stroke="#FF6B3D"/><path d="M16 86h58"/></svg></div>
+<!-- 3. Plan 2027 -->
+<div class="wr" id="plan-2027"><div class="kolko" style="background:#FFEFC7"></div>
+<svg viewBox="0 0 100 100" fill="none" stroke="#3A2340" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="16" width="60" height="70" rx="8"/><path d="M38 12v10M62 12v10"/><path d="M32 44l6 6 10-12" stroke="#FF6B3D"/><path d="M54 46h16M32 66h38"/></svg></div>
+<!-- 4. Opinie -->
+<div class="wr" id="opinie"><div class="kolko" style="background:#FFD8C2"></div>
+<svg viewBox="0 0 100 100" fill="none" stroke="#3A2340" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 22h68v44H46L30 80V66H16z"/><path d="M50 32l4 8 9 1-6 6 1 9-8-4-8 4 1-9-6-6 9-1z" fill="#FF6B3D" stroke="#FF6B3D" stroke-width="2"/></svg></div>
+<!-- Okładka rolki Pogaduchy (przykład: kadr z filmu zastępuje zdjęcie) -->
+<div class="pog" id="okladka-pogaduchy"><img class="tlo" src="../../logo/angelika-portret-bialy.jpg" alt=""><div class="cien"></div>
+<div class="pas"><span class="seria">Pogaduchy na Guliwera 4</span><p class="tytul">Black Friday bez rabatów</p><span class="nr">odcinek 1</span></div></div>
+</body></html>
