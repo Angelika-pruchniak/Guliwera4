@@ -48,7 +48,7 @@ LinkedIn:
    - **Wniosek:** problemem nie jest tylko wygląd profilu, ale brak regularnych rolek z Twoją twarzą i brak rozmów.
 
 1. **Materiały, które przygotowałam, są nieaktualne wobec nowego planu.**
-   - Mają podpis @angelika.pruchniak, a Twoje konto to @angelika.pgaszczyk.
+   - Mają podpis @angelika.pgaszczyk, a Twoje konto to @angelika.pgaszczyk.
    - Sprzedają Strategię na 1 stronie za 39 zł, a teraz jest darmowa za e-mail.
    - Mają CTA „link w bio” zamiast „napisz PLAN”.
    - Część tematów jest wstrzymana: TikTok, Black Week, mikołajki.

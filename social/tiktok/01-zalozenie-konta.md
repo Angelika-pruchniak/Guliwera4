@@ -4,7 +4,7 @@ Konto zakładasz sama: TikTok wymaga weryfikacji telefonem lub mailem. Ja nie ma
 **TikTok Shop na razie nie zakładamy** (produkty cyfrowe zwykle nie są tam dopuszczone; wracamy do tematu przy produkcie fizycznym).
 
 ## 1. Nazwa i konto
-- Nazwa konta (handle) taka sama jak na Instagramie. Kolejność prób: **@angelika.pruchniak** → @angelikapruchniak → @angelika.pruchniak.gaszczyk. Jeśli wyjdzie inna niż na IG, daj znać.
+- Nazwa konta (handle) taka sama jak na Instagramie. Kolejność prób: **@angelika.pgaszczyk** → @angelikapruchniak → @angelika.pgaszczyk.gaszczyk. Jeśli wyjdzie inna niż na IG, daj znać.
 - Nazwa wyświetlana: `Angelika Pruchniak-Gąszczyk`.
 - Załóż konto na ten sam e-mail co Instagram. Od razu włącz weryfikację dwuetapową (Ustawienia → Bezpieczeństwo).
 

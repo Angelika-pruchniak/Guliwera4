@@ -11,14 +11,14 @@ os.makedirs(OUT, exist_ok=True)
 FOTO = '../../../'  # ścieżki zdjęć względem katalogu repozytorium
 # TWARZ ANGELIKI: tylko B (prawdziwe zdjęcie), 07 i 09. 05 i 10 – NIE (inna twarz).
 # 01, 04, 08 – najwyżej jako kadr klimatyczny bez eksponowania twarzy; 02, 03, 06 – nie używamy.
-B = 'logo/angelika-portret-bialy.jpg'
-F07 = 'brand/zdjecia-sesja/07-portret-boucle.jpg'
-F09 = 'brand/zdjecia-sesja/09-kanapa-bialy-garnitur.jpg'
+B = 'brand/zdjecia-angelika/jasne/angelika-portret-bialy.jpg'  # wszystkie zdjęcia po filtrze „G4 jasny”
+F07 = 'brand/zdjecia-angelika/jasne/07-portret-boucle.jpg'
+F09 = 'brand/zdjecia-angelika/jasne/09-kanapa-bialy-garnitur.jpg'
 # Prawdziwe zdjęcia przesłane przez Angelikę (niska rozdzielczość: tylko małe kadry / ramki, do podmiany na oryginały)
-ROZ = 'brand/zdjecia-angelika/rozowy-garnitur.jpg'
-CZARNA = 'brand/zdjecia-angelika/czarna-bluzka-laptop.jpg'
-CZERW = 'brand/zdjecia-angelika/czerwona-sukienka.jpg'
-WYROZN = 'brand/zdjecia-angelika/wyroznienie-2023-teraz-popr.jpg'
+ROZ = 'brand/zdjecia-angelika/jasne/rozowy-garnitur.jpg'
+CZARNA = 'brand/zdjecia-angelika/jasne/czarna-bluzka-laptop.jpg'
+CZERW = 'brand/zdjecia-angelika/jasne/czerwona-sukienka.jpg'
+WYROZN = 'brand/zdjecia-angelika/jasne/wyroznienie-2023-teraz.jpg'
 F08 = 'brand/zdjecia-sesja/08-rozowy-garnitur-paryskie-biuro.jpg'
 F01_DETAL = 'brand/zdjecia-sesja/01-biurko-granat.jpg#980,0,1565,1005'  # biurko, laptop, tulipany – bez twarzy
 Z = '../../zasoby/'
@@ -40,7 +40,7 @@ FOOT = '</body></html>'
 def stopka(nr, razem, jasna=False):
     znak = 'znak-g4-bialy.svg' if jasna else 'znak-g4.svg'
     return (f'<div class="stopka"><span class="marka"><img src="{Z}{znak}" alt="">'
-            f'<span>@angelika.pruchniak</span></span><span>{nr} / {razem}</span></div>')
+            f'<span>@angelika.pgaszczyk</span></span><span>{nr} / {razem}</span></div>')
 
 
 def okladka(k, razem):
@@ -75,16 +75,16 @@ def slajd(s, nr, razem):
 
 
 def koniec(e, nr, razem):
-    return f'''<div class="plotno f-ig45 t-granat">
-<div class="kolo" style="width:640px;height:640px;background:rgba(185,165,227,.22);right:-240px;top:-220px"></div>
+    return f'''<div class="plotno f-ig45 t-roz">
+<div class="kolo" style="width:640px;height:640px;background:rgba(255,255,255,.5);right:-240px;top:-220px"></div>
 <div class="pole srodek">
   <span class="reka">{e['reka']}</span>
   <p class="h1" style="margin-top:20px;font-size:86px;max-width:13ch">{e['tytul']}</p>
   <p class="lead" style="margin-top:28px;max-width:24ch">{e['lead']}</p>
   <span class="przycisk" style="margin-top:46px">{e['przycisk']}</span>
-  <p class="tekst" style="margin-top:22px;font-size:30px;color:rgba(255,246,238,.8)">{e.get('pod','link w bio · guliwera4.pl/aplikacja')}</p>
+  <p class="tekst" style="margin-top:22px;font-size:30px;color:var(--atrament-60)">{e.get('pod','link w bio · guliwera4.pl/aplikacja')}</p>
   {'' if e.get('bez_maskotki') else f'<div style="position:absolute;right:0;bottom:120px;width:300px;height:300px;border-radius:50%;overflow:hidden;background:#FBF1EA;box-shadow:0 18px 40px rgba(0,0,0,.25)"><img src="{Z}wafel-g4-macha.png" alt="Wafel G4" style="width:112%;margin:-2% 0 0 -6%;display:block"></div>'}
-  {stopka(nr, razem, jasna=True)}
+  {stopka(nr, razem)}
 </div></div>'''
 
 
@@ -222,7 +222,7 @@ KARUZELE = {
                przycisk='Strategia na 1 stronie · 39 zł', pod='link w bio · guliwera4.pl/materialy')),
 
  'k7-podsumowanie-roku': dict(
-   okladka=dict(foto='brand/zdjecia-angelika/wyroznienie-2023-popr.jpg', pigulka='podsumowanie roku', kolo='var(--roz-jasny)',
+   okladka=dict(foto='brand/zdjecia-angelika/jasne/wyroznienie-2023.jpg', pigulka='podsumowanie roku', kolo='var(--roz-jasny)',
                 tytul='Podsumuj rok <span class="zakres">krok po kroku</span>', rozmiar=94,
                 lead='Doceń, co się udało, zanim zaczniesz planować. Przesuń →', pozycja='50% 0%'),
    slajdy=[
@@ -311,7 +311,7 @@ def zdjecie_w_ramce(foto, reka, podpis, tlo='t-krem', kolo='var(--roz-jasny)', s
 <div class="pole" style="--mt:980px">
   <span class="reka" style="text-align:center;align-self:center;font-size:60px">{reka}</span>
   <p class="lead" style="text-align:center;align-self:center;margin-top:10px;font-size:34px">{podpis}</p>
-  <div class="stopka"><span class="marka"><img src="{Z}znak-g4.svg" alt=""><span>@angelika.pruchniak</span></span><span>guliwera4.pl</span></div>
+  <div class="stopka"><span class="marka"><img src="{Z}znak-g4.svg" alt=""><span>@angelika.pgaszczyk</span></span><span>guliwera4.pl</span></div>
 </div></div>'''
 
 
@@ -326,7 +326,7 @@ POJEDYNCZE = {
   <span class="reka">etat + własna marka</span>
   <p class="h1" style="margin-top:150px;font-size:92px">„Nie mam wolnej chwili. Mam <span class="zakres">stałe bloki</span> w kalendarzu.”</p>
   <p class="lead" style="margin-top:40px">Dwa poranki w tygodniu traktuję jak spotkanie z najważniejszym klientem.</p>
-  <div class="stopka"><span class="marka"><img src="{Z}znak-g4.svg" alt=""><span>@angelika.pruchniak</span></span><span>guliwera4.pl</span></div>
+  <div class="stopka"><span class="marka"><img src="{Z}znak-g4.svg" alt=""><span>@angelika.pgaszczyk</span></span><span>guliwera4.pl</span></div>
 </div></div>''',
  'p10-produkt-strategia': f'''<div class="plotno f-ig45 t-brz">
 <div class="kolo" style="width:700px;height:700px;background:rgba(255,255,255,.4);right:-260px;top:-240px"></div>
@@ -336,7 +336,7 @@ POJEDYNCZE = {
   <p class="lead" style="margin-top:24px;max-width:15ch;color:var(--atrament)">Szablon i instrukcja. Jeden wieczór i masz plan.</p>
   <div style="display:flex;align-items:center;gap:28px;margin-top:40px"><span class="przycisk">Link w bio</span><span class="h2" style="font-size:64px">39 zł</span></div>
   <div style="position:absolute;right:-110px;bottom:110px;width:560px;filter:drop-shadow(0 24px 36px rgba(58,35,64,.22))"><img src="{Z}okladka-strategia-na-1-stronie.png" alt="" style="display:block;width:100%;clip-path:polygon(19.4% 10.9%,76.4% 8%,80.6% 88.6%,23.4% 91.6%)"></div>
-  <div class="stopka"><span class="marka"><img src="{Z}znak-g4.svg" alt=""><span>@angelika.pruchniak</span></span><span>guliwera4.pl/materialy</span></div>
+  <div class="stopka"><span class="marka"><img src="{Z}znak-g4.svg" alt=""><span>@angelika.pgaszczyk</span></span><span>guliwera4.pl/materialy</span></div>
 </div></div>''',
  'p-prezent-last-minute': f'''<div class="plotno f-ig45 t-roz">
 <div class="kolo" style="width:700px;height:700px;background:rgba(255,255,255,.45);right:-260px;top:-240px"></div>
@@ -347,7 +347,7 @@ POJEDYNCZE = {
   <div style="display:flex;align-items:center;gap:22px;margin-top:40px"><span class="przycisk">Link w bio</span><span class="h2" style="font-size:50px">od 39 zł</span></div>
   <div style="position:absolute;right:-70px;bottom:500px;width:430px;transform:rotate(-6deg);filter:drop-shadow(0 24px 36px rgba(58,35,64,.22))"><img src="{Z}okladka-planer-90-dni.png" alt="" style="display:block;width:100%;clip-path:polygon(19.4% 10.9%,76.4% 8%,80.6% 88.6%,23.4% 91.6%)"></div>
   <div style="position:absolute;right:40px;bottom:130px;width:430px;transform:rotate(5deg);filter:drop-shadow(0 24px 36px rgba(58,35,64,.22))"><img src="{Z}okladka-strategia-na-1-stronie.png" alt="" style="display:block;width:100%;clip-path:polygon(19.4% 10.9%,76.4% 8%,80.6% 88.6%,23.4% 91.6%)"></div>
-  <div class="stopka"><span class="marka"><img src="{Z}znak-g4.svg" alt=""><span>@angelika.pruchniak</span></span><span>guliwera4.pl/materialy</span></div>
+  <div class="stopka"><span class="marka"><img src="{Z}znak-g4.svg" alt=""><span>@angelika.pgaszczyk</span></span><span>guliwera4.pl/materialy</span></div>
 </div></div>''',
 }
 
