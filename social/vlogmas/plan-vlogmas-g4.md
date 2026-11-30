@@ -1,4 +1,10 @@
-# Vlogmas G4: grudzień z życia, z jedną liczbą dziennie (do akceptacji)
+# Vlogmas G4: grudzień z życia, z jedną liczbą dziennie
+
+> **Decyzje Angeliki z 30.11:**
+> - **montaż w 100% robię ja** (Angelika nie montuje);
+> - **nie pokazujemy dzieci**;
+> - dom, robienie ozdób i ujęcia dodatkowe (przebitki) mogą być;
+> - **głównie mówisz o biznesie**: w każdym vlogu 20–40 s mówienia o firmie, a ujęcia z domu, ozdób i miasta lecą pod Twoim głosem.
 
 **Idea:** klasyczny vlogmas (codzienny krótki vlog do Wigilii), ale w stylu Guliwera 4. Każdy dzień ma jasny kadr, kawałek prawdziwego życia i **jedną liczbę albo jedną myśl dla firmy**. Czyli życie + strategia + dobry humor.
 To pasuje do „Pogaduch”:
@@ -42,7 +48,7 @@ Standard: jasno („G4 jasny”), bez retuszu twarzy, bez nazw pracodawców i kl
 | 9 | śr 9.12 | wieczór: firma po godzinach | **ile minut dziennie** naprawdę daję Guliwerze | pytanie |
 | 10 | czw 10.12 | porządki w kosztach, wyłączam subskrypcje | **960 zł/mies.** – tyle mogą kosztować drobne subskrypcje (przykład 12 × 80 zł) | PLAN |
 | 11 | pt 11.12 | kulisy pracy nad ofertą / warsztatem | **1 strona** zamiast 40 slajdów | pytanie |
-| 12 | sob 12.12 | weekend, odpoczynek (tyle, ile chcesz pokazać) | **odpoczynek w kalendarzu** jak spotkanie z klientem | PLAN |
+| 12 | sob 12.12 | weekend w domu, robienie ozdób | **odpoczynek w kalendarzu** jak spotkanie z klientem | PLAN |
 | 13 | nd 13.12 | premiera Pogaduch odc. 2 | myśl z odcinka | pytanie |
 | 14 | pon 14.12 | Lublin: ulubione miejsce, lokalna firma | czego uczy mnie mała lokalna firma | PLAN |
 | 15 | wt 15.12 | mówię „nie” | **1 rzecz**, którą odpuszczam w grudniu | pytanie |
@@ -70,9 +76,35 @@ Liczba dnia: [liczba] – [jedno zdanie, co z niej wynika dla firmy]
 ## Relacje (codziennie)
 Kulisy na żywo, ankieta „co jutro pokazać: A czy B?”, odliczanie „X dni do Wigilii”, raz w tygodniu link do darmowego planu.
 
-## Czego potrzebuję od Ciebie
-1. **Start:** od jutra (1.12) czy od kiedy indziej? Do Wigilii (24 dni) czy z bonusem do Sylwestra?
-2. **Granice:** co z życia prywatnego pokazujesz (dom, dzieci, rodzina) i czego nie.
-3. **Montaż:** robisz sama w Edits/CapCut według szablonu, czy wrzucasz klipy na Drive, a ja przygotowuję kolejność, napisy, podpis i okładkę?
+## Co nagrywasz każdego dnia (lista na telefon)
+1. **Mowa o biznesie: 1–2 klipy po 20–60 s**, do kamery, w pionie. Temat i liczba dnia z tabeli powyżej. Mów spokojnie, pauzy i pomyłki wytnę.
+2. **4–6 ujęć dodatkowych po 3–5 s, bez mówienia:** kawa, okno, robienie ozdób, dom (bez dzieci w kadrze, także w tle i na zdjęciach na ścianie), pociąg, biurko, Lublin.
+3. **Światło:** twarzą do okna, w dzień. Ostrość i ekspozycja zablokowane na twarzy, jasność +1 kreska.
+4. **Dźwięk:** mikrofon krawatowy albo telefon blisko, cichy pokój.
+
+## Jak przesyłasz (2 minuty)
+1. Na Google Drive folder **„Vlogmas G4”**, w nim podfolder na każdy dzień: `01`, `02`, …
+2. Wrzucasz klipy prosto z telefonu, bez obróbki. Nazwy nie mają znaczenia.
+3. **Jednorazowo:** folder „Vlogmas G4” → Udostępnij → „Każdy, kto ma link” → Wyświetlający. Link wklejasz mi tu, w czacie. Bez tego nie pobiorę filmów (bezpośrednie pobieranie z Twojego Drive nie działa dla dużych plików). Po grudniu możesz wyłączyć udostępnianie.
+4. Piszesz mi „dzień X wrzucony”. W ciągu kilku godzin dostajesz gotowy vlog, okładkę i podpis do akceptacji.
+
+## Co robię ja (automat `social/narzedzia/vlog_montaz.py` + ręczny wybór)
+- **Klipy:** wybieram najlepsze fragmenty mowy i wycinam pauzy.
+- **Obraz:** filtr „G4 jasny”, kadr 9:16.
+- **Hak w 1. sekundzie:** ujęcie dodatkowe z napisem.
+- **Rytm:** co ok. 4 s mowy wstawiam 1,8 s ujęcia dodatkowego, a głos leci dalej.
+- **Grafika:** liczba dnia w żółtej pigułce, plansza końcowa „Napisz PLAN” albo pytanie.
+- **Do publikacji:** okładka „Vlogmas G4 · dzień X/24” z kadru, podpis i hashtagi.
+- **Kontrola:** sprawdzam jasność i to, czy w kadrze nie ma dzieci.
+- **Napisy do mowy:** w tym środowisku nie mam rozpoznawania mowy (model nie jest dostępny). Dwie drogi:
+  - **(A) Opus Clip:** podłączasz konektor Opus Clip w claude.ai i on robi napisy;
+  - **(B) Edits:** czat-wykonawca dodaje w Edits automatyczne napisy jednym kliknięciem przed publikacją.
+
+  Bez napisów vlog też działa (hak i liczba dnia są na ekranie), ale z napisami jest lepiej.
+
+## Czego jeszcze potrzebuję od Ciebie
+1. **Start:** od jutra (1.12)? Do Wigilii czy z bonusem do Sylwestra?
+2. **Link** do folderu „Vlogmas G4” na Drive (udostępniony „każdy z linkiem”).
+3. **Napisy:** droga A (Opus Clip) czy B (Edits przy publikacji)?
 
 Uwaga: plan grudnia na main (`marketing/PLAN-TRESCI-GRUDZIEN-2026.md`) zakłada rolki z wycinków Pogaduch. Vlogmas zastępuje je jako codzienna rolka. Pogaduchy zostają w niedzielę na YouTube. Daj znać czatowi „Dostęp do strony”, jeśli akceptujesz, żeby zaktualizował plan.
