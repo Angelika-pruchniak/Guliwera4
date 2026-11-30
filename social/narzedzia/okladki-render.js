@@ -10,7 +10,7 @@ const path = require('path'), fs = require('fs');
   const out = path.join(dir, 'okladki'); fs.mkdirSync(out, { recursive: true });
   await p.goto('file://' + path.join(dir, 'okladki.html'));
   await p.evaluate(() => document.fonts.ready);
-  for (const id of ['o-mnie', 'pogaduchy', 'plan-2027', 'opinie', 'okladka-pogaduchy']) {
+  for (const id of ['o-mnie', 'pogaduchy', 'plan-2027', 'opinie', 'okladka-pogaduchy', 'okladka-vlogmas']) {
     await (await p.$('#' + id)).screenshot({ path: path.join(out, (id.startsWith('okladka') ? '' : 'wyroznione-') + id + '.png') });
   }
   await b.close(); console.log('ok');
