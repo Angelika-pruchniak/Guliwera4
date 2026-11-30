@@ -73,4 +73,9 @@ Obserwujących i wyświetleń nie liczymy jako celu.
 - Czat „Dostęp do strony”: strona, sklep, formularze, lead magnet, raport poniedziałkowy, lista partnerów.
 - Czat „Instagram i LinkedIn”: audyt i przebudowa profili, scenariusze rolek, posty, szablony wiadomości.
 - Czat „Mailing”: seria 5 maili i newsletter.
-- Pozostałe czaty: wstrzymane do odwołania.
+- Czat „Akademia Guliwera – promocja i wiadomości” (od 30.11): promocja Akademii, plan w marketing/AKADEMIA-PROMOCJA.md.
+- Czat „Darmowy plan i rozmowa – lejek sprzedaży” (od 30.11): punkt D + darmowa rozmowa, plan w marketing/DARMOWY-PLAN-I-ROZMOWA.md.
+- Pozostałe czaty: zarchiwizowane. Mapa: marketing/MAPA-CZATOW.md.
+
+## Wygląd (decyzja Angeliki z 30.11)
+Każde zdjęcie i film w social mediach przechodzi przez jasny filtr „G4 jasny”: marketing/STANDARD-WIZUALNY-SOCIAL.md. Ciemnych kadrów nie publikujemy.
