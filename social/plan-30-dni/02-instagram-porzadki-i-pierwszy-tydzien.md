@@ -1,4 +1,7 @@
-# Instagram @angelika.pgaszczyk: porządki i pierwszy tydzień grudnia (do akceptacji)
+# Instagram @angelika.pgaszczyk: porządki i pierwszy tydzień grudnia
+
+> **Decyzje Angeliki z 30.11:** bio **B** ✅ · archiwizacja **3 rolek** ✅ (z 4 rolek z tym samym zdjęciem: 3 z najmniejszą liczbą wyświetleń; zostaje 1 z najlepszym wynikiem).
+> Wykonanie: Angelika w aplikacji albo czat-wykonawca w Chrome. Gotowe teksty do wklejenia: sekcja „Do wklejenia” na końcu pliku.
 
 Kontekst: zakładka Rolki jest słaba.
 - Ostatnie 6 rolek ma 0, 20, 23, 2, 8 i 12 wyświetleń.
@@ -78,3 +81,27 @@ Stare wyróżnienia, które nie pasują do tych czterech, archiwizuj albo połą
 3. Wyboru kartki (A albo B) i nagrania odcinka 1.
 
 **Codziennie (15 min):** odpowiedzi na DM i komentarze, 10 komentarzy u kont właścicielek firm.
+
+---
+
+## Do wklejenia (zaakceptowane 30.11)
+
+**Edytuj profil → Imię:**
+```
+Angelika | Pogaduchy na Guliwera 4
+```
+
+**Edytuj profil → Bio:**
+```
+Strategia i liczby dla małych firm, po ludzku
+Co niedzielę Pogaduchy na Guliwera 4 🎙️
+👇 Darmowy plan na 2027 · napisz PLAN
+```
+
+**Edytuj profil → Linki → link (tytuł: „Darmowy plan na 2027”):**
+```
+https://guliwera4.pl/strategia-na-1-stronie-za-darmo/?utm_source=instagram&utm_medium=bio&utm_campaign=pogaduchy
+```
+Gdyby formularz zapisu jeszcze nie działał: `https://guliwera4.pl/plan-2027/?utm_source=instagram&utm_medium=bio&utm_campaign=pogaduchy`
+
+**Archiwizacja (3 rolki):** Profil → Rolki → przy rolkach „Produkty cyfrowe zamiast godzin”, „Marżę licz od ceny”, „Zanim powiesz »tak«”, „Zysk, marża, próg rentowności” sprawdź liczbę wyświetleń. Trzy z najmniejszą: ⋯ → **Archiwizuj**. Czwarta zostaje.
