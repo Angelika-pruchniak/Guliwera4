@@ -23,9 +23,9 @@ Właścicielka lub właściciel małej firmy (1–50 osób), który w grudniu pl
 ## Do zrobienia (kolejność)
 1. Angelika: wysłać maile testowe i włączyć newsletter.
 2. Podmiana PDF na Strategię 2.0, gdy Angelika ją zaakceptuje (czat PDF).
-3. Gotowe odpowiedzi na DM „PLAN” (2 wersje: chcę plik / chcę rozmowę).
-4. Skrypt rozmowy 20 min i szablon oferty po rozmowie.
-5. Formularz rozmowy: sprawdzić, czy zgłoszenie dociera do Angeliki mailem.
+3. ✅ Gotowe odpowiedzi na DM „PLAN” (plik / rozmowa / cena): `marketing/LEJEK-ODPOWIEDZI.md`.
+4. ✅ Skrypt rozmowy 20–30 min i szablon oferty: `marketing/LEJEK-ROZMOWA.md`.
+5. Lista kontrolna techniczna (zapis, mail z PDF, seria 5 maili, formularz): `marketing/LEJEK-TECHNIKA.md` – do odhaczenia przez Angelikę i czat „Dostęp do strony”.
 
 ## Cel na 30 dni
 100 adresów e-mail, 15 umówionych rozmów, 3 sprzedane sesje lub warsztaty.
