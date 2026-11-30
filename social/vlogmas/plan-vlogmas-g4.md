@@ -4,6 +4,8 @@
 > - **montaż w 100% robię ja** (Angelika nie montuje);
 > - **nie pokazujemy dzieci**;
 > - dom, robienie ozdób i ujęcia dodatkowe (przebitki) mogą być;
+> - **start 1.12, codziennie do Wigilii (24 odcinki)**;
+> - napisy i podciągnięcie jakości: **AI Producer by OpusClip** (konektor do podłączenia w claude.ai), filtr „G4 jasny”, opcje upiększania twarzy wyłączone;
 > - **głównie mówisz o biznesie**: w każdym vlogu 20–40 s mówienia o firmie, a ujęcia z domu, ozdób i miasta lecą pod Twoim głosem.
 
 **Idea:** klasyczny vlogmas (codzienny krótki vlog do Wigilii), ale w stylu Guliwera 4. Każdy dzień ma jasny kadr, kawałek prawdziwego życia i **jedną liczbę albo jedną myśl dla firmy**. Czyli życie + strategia + dobry humor.
