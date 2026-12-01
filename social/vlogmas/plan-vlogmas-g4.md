@@ -84,7 +84,10 @@ Kulisy na żywo, ankieta „co jutro pokazać: A czy B?”, odliczanie „X dni 
 3. **Światło:** twarzą do okna, w dzień. Ostrość i ekspozycja zablokowane na twarzy, jasność +1 kreska.
 4. **Dźwięk:** mikrofon krawatowy albo telefon blisko, cichy pokój.
 
-## Jak przesyłasz (2 minuty)
+## Jak przesyłasz (od 1.12: przez AI Producer by OpusClip, podłączony i sprawdzony)
+**Najprościej:** piszesz mi w czacie „dzień X gotowy”. Pokażę Ci okno przesyłania AI Producer i wybierasz w nim **wszystkie klipy z danego dnia naraz** (mowa i ujęcia dodatkowe). AI Producer robi transkrypcję i napisy, a ja montuję. Na razie wszystkie funkcje są tam darmowe przez ograniczony czas.
+
+**Zapasowo (gdyby okno przesyłania nie zadziałało):**
 1. Na Google Drive folder **„Vlogmas G4”**, w nim podfolder na każdy dzień: `01`, `02`, …
 2. Wrzucasz klipy prosto z telefonu, bez obróbki. Nazwy nie mają znaczenia.
 3. **Jednorazowo:** folder „Vlogmas G4” → Udostępnij → „Każdy, kto ma link” → Wyświetlający. Link wklejasz mi tu, w czacie. Bez tego nie pobiorę filmów (bezpośrednie pobieranie z Twojego Drive nie działa dla dużych plików). Po grudniu możesz wyłączyć udostępnianie.
