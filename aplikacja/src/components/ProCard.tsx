@@ -5,7 +5,7 @@ import { useStore } from '../store'
 
 export const PRO_KORZYSCI = [
   'wszystkie działy obu ścieżek, Biznes i AI (od 3. wzwyż), i nowe lekcje dodawane w ciągu roku',
-  'serca bez limitu: ucz się, ile chcesz',
+  'powtórki ze wszystkich działów',
   'certyfikat ukończenia Akademii Guliwera',
 ]
 
@@ -43,7 +43,7 @@ export function ProCard({ onCert }: { onCert: () => void }) {
       <h3>Akademia Pro {s?.pro && <span className="pro-badge">aktywna</span>}</h3>
       {s?.pro ? (
         <>
-          <p className="small">Masz pełny dostęp do {s.proDo}. Wszystkie działy odblokowane, serca bez limitu.</p>
+          <p className="small">Masz pełny dostęp do {s.proDo}. Wszystkie działy obu ścieżek odblokowane.</p>
           <button className="btn small" disabled={!wszystkie} onClick={onCert}>Pobierz certyfikat</button>
           {!wszystkie && <p className="muted small">Certyfikat odblokujesz po ukończeniu wszystkich lekcji.</p>}
         </>
