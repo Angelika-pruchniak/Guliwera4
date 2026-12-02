@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Guliwera – struktura strony
  * Description: Struktura guliwera4.pl według strategii (drabina produktów): jedno menu na wszystkich podstronach (Start, Materiały, Kurs, Akademia, O mnie, Kontakt), przycisk „Zacznij za darmo”, Lokalizacja i Usługi B2B połączone z Kontaktem (przekierowania 301). Zostaw włączoną.
- * Version: 2.9
+ * Version: 3.0
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
@@ -664,6 +664,12 @@ function gk_test_pobrania() {
 	foreach ( $o->get_items() as $it ) {
 		foreach ( $it->get_item_downloads() as $d ) {
 			$przed = $wpdb->get_row( $wpdb->prepare( "SELECT permission_id, downloads_remaining, download_count, access_expires FROM $tab WHERE order_id = %d AND download_id = %s AND product_id = %d", $o->get_id(), $d['id'], $it->get_variation_id() ? $it->get_variation_id() : $it->get_product_id() ) );
+			// 3.0: link zamówienia testowego może wygasnąć (np. 8.12) – na czas testu przedłużamy go o godzinę, potem przywracamy datę.
+			$przedluzono = false;
+			if ( $przed && $przed->access_expires && strtotime( $przed->access_expires ) < time() + 300 ) {
+				$wpdb->update( $tab, array( 'access_expires' => gmdate( 'Y-m-d H:i:s', time() + HOUR_IN_SECONDS ) ), array( 'permission_id' => $przed->permission_id ) );
+				$przedluzono = true;
+			}
 			$r = wp_remote_get( $d['download_url'], array( 'timeout' => 45, 'redirection' => 3, 'sslverify' => false, 'limit_response_size' => 4096, 'headers' => array( 'Cache-Control' => 'no-cache' ) ) );
 			$f = array( 'plik' => $d['name'], 'produkt' => $it->get_name() );
 			if ( is_wp_error( $r ) ) { $f['wynik'] = 'błąd połączenia: ' . $r->get_error_message(); }
@@ -677,7 +683,8 @@ function gk_test_pobrania() {
 				$f['limit_pozostalo'] = null === $przed->downloads_remaining || '' === $przed->downloads_remaining ? 'bez limitu' : $przed->downloads_remaining;
 				$f['wygasa'] = $przed->access_expires ? $przed->access_expires : 'nigdy';
 				// Przywrócenie licznika – test nie zużywa pobrań klienta.
-				$wpdb->update( $tab, array( 'downloads_remaining' => $przed->downloads_remaining, 'download_count' => $przed->download_count ), array( 'permission_id' => $przed->permission_id ) );
+				$wpdb->update( $tab, array( 'downloads_remaining' => $przed->downloads_remaining, 'download_count' => $przed->download_count, 'access_expires' => $przed->access_expires ), array( 'permission_id' => $przed->permission_id ) );
+				if ( $przedluzono ) { $f['uwaga'] = 'link testowy wygasł – na czas testu przedłużony, data przywrócona'; }
 				$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->prefix}wc_download_log WHERE permission_id = %d AND timestamp >= %s", $przed->permission_id, gmdate( 'Y-m-d H:i:s', time() - 120 ) ) );
 			} else { $f['uprawnienie'] = 'BRAK uprawnienia w bazie'; }
 			if ( 0 !== strpos( $f['wynik'], 'OK' ) ) { $wynik['bledy'][] = $f['plik'] . ': ' . $f['wynik']; }
