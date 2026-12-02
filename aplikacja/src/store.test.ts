@@ -73,3 +73,22 @@ describe('logika gry', () => {
     expect(perfect.xp).toBeGreaterThan(withMistake.xp)
   })
 })
+
+describe('ścieżka AI', () => {
+  it('pierwsza lekcja AI jest otwarta od startu, druga zablokowana', async () => {
+    const { flatLessons } = await import('./content')
+    const { lessonStatus, getState } = await import('./store')
+    const i = flatLessons.findIndex((l) => l.id === 'ai1l1')
+    expect(lessonStatus(getState(), i)).toBe('open')
+    expect(lessonStatus(getState(), i + 1)).toBe('locked')
+  })
+  it('działy AI liczą pozycję od zera i blokada Pro działa od 3. działu AI', async () => {
+    const { units, pozycjaWSciezce } = await import('./content')
+    const { dzialZablokowany } = await import('./konto')
+    const ai1 = units.findIndex((u) => u.id === 'ai1')
+    const ai3 = units.findIndex((u) => u.id === 'ai3')
+    expect(pozycjaWSciezce(ai1)).toBe(0)
+    expect(dzialZablokowany(null, ai1)).toBe(false)
+    expect(dzialZablokowany(null, ai3)).toBe(true)
+  })
+})

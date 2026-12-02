@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { pozycjaWSciezce } from './content'
 
 // Konto na guliwera4.pl. Wtyczka WordPress wstrzykuje window.GK_AK do index.html,
 // gdy użytkownik jest zalogowany. Postęp do rabatu liczy serwer (nie da się go podbić w przeglądarce).
@@ -100,8 +101,9 @@ export async function wpiszKod(kod: string): Promise<boolean> {
 /** Działy dostępne bez Pro (indeksy od 0). Bez logowania (podgląd) też tylko darmowe. */
 export const DARMOWE_DZIALY = 2
 export const jestPro = (s: StatusRabatu | null) => !!s?.pro
+/** W każdej ścieżce (Biznes, AI) pierwsze działy są darmowe. */
 export const dzialZablokowany = (s: StatusRabatu | null, unitIndex: number) =>
-  unitIndex >= (s?.darmoweDzialy ?? DARMOWE_DZIALY) && !jestPro(s)
+  pozycjaWSciezce(unitIndex) >= (s?.darmoweDzialy ?? DARMOWE_DZIALY) && !jestPro(s)
 
 export async function ustawZgode(zgoda: boolean) {
   try { set(await call('zgoda', { zgoda }), null) } catch (e) { set(status, (e as Error).message) }

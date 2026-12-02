@@ -119,7 +119,7 @@ export function Profile({ onCert }: { onCert: () => void }) {
 
       <div className="card about">
         <h3>O aplikacji</h3>
-        <p>Akademia Guliwera to autorskie lekcje <b>Guliwera 4</b> („strategia, produkty cyfrowe i dobry humor”). Zakres działów odpowiada typowym przedmiotom studiów ekonomicznych i menedżerskich: mikro- i makroekonomii, podstawom finansów, rachunkowości oraz zarządzaniu strategicznemu.</p>
+        <p>Akademia Guliwera to autorskie lekcje <b>Guliwera 4</b> („strategia, produkty cyfrowe i dobry humor”). Zakres działów odpowiada typowym przedmiotom studiów ekonomicznych i menedżerskich: mikro- i makroekonomii, podstawom finansów, rachunkowości oraz zarządzaniu strategicznemu. Ścieżka AI uczy pracy z czatem, promptowania, budowania prostych stron i aplikacji oraz zlecania zadań agentom AI.</p>
         <p className="muted small">Nazwy modeli (np. macierz BCG, model 7S, 5 sił Portera) opisują ogólnie znane koncepcje. Aplikacja nie jest powiązana z Boston Consulting Group, McKinsey &amp; Company ani żadną uczelnią. Treści mają charakter edukacyjny i nie są poradą finansową. Postęp w aplikacji jest zapisany na tym urządzeniu, a ukończone lekcje i aktywne dni (do rabatu) na Twoim koncie guliwera4.pl.</p>
         <p className="muted small">guliwera4.pl</p>
       </div>

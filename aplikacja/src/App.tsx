@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { flatLessons, pick, quickExercises, units, type Item } from './content'
+import { BIZNES_N, flatLessons, pick, quickExercises, units, type Item } from './content'
 import { Wafel } from './components/Wafel'
 import { Coin, Confetti, Flame, Heart } from './components/ui'
 import { fx } from './fx'
@@ -56,7 +56,7 @@ export default function App() {
       return (
         <Placement
           onExit={home}
-          maxUnit={pro ? units.length : (rab?.darmoweDzialy ?? DARMOWE_DZIALY)}
+          maxUnit={pro ? BIZNES_N : (rab?.darmoweDzialy ?? DARMOWE_DZIALY)}
           onDone={(u) => {
             const rewards = passTest(u, true)
             const zaliczone = u === 1 ? 'Dział 1 masz zaliczony' : `Działy 1–${u} masz zaliczone`

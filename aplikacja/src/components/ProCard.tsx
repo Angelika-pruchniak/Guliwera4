@@ -4,7 +4,7 @@ import { DARMOWE_DZIALY, konto, useRabat, wpiszKod } from '../konto'
 import { useStore } from '../store'
 
 export const PRO_KORZYSCI = [
-  'wszystkie działy (od 3. wzwyż) i nowe lekcje dodawane w ciągu roku',
+  'wszystkie działy obu ścieżek, Biznes i AI (od 3. wzwyż), i nowe lekcje dodawane w ciągu roku',
   'serca bez limitu: ucz się, ile chcesz',
   'certyfikat ukończenia Akademii Guliwera',
 ]
@@ -17,7 +17,7 @@ export function ProZakup({ compact = false }: { compact?: boolean }) {
   const cena = s?.proCena ?? 249
   return (
     <div className="pro-zakup">
-      {!compact && <p className="small">Działy 1–{DARMOWE_DZIALY} są za darmo. Akademia Pro daje:</p>}
+      {!compact && <p className="small">W każdej ścieżce działy 1–{DARMOWE_DZIALY} są za darmo. Akademia Pro daje:</p>}
       <ul className="pro-lista">{PRO_KORZYSCI.map((k) => <li key={k}>{k}</li>)}</ul>
       {konto && s?.proUrl
         ? <a className="btn" href={s.proUrl}>Kup dostęp na 12 miesięcy – {cena} zł</a>

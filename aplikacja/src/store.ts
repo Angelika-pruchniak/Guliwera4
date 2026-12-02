@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { flatLessons, units } from './content'
+import { flatLessons, pozycjaWSciezce, sciezkaDzialu, units, type Sciezka } from './content'
 
 export const MAX_HEARTS = 5
 export const HEART_REGEN_MS = 30 * 60 * 1000
@@ -28,6 +28,8 @@ export type State = {
   srs: Record<string, { box: number; due: string }>
   badges: string[]
   settings: { sound: boolean; vibrate: boolean }
+  /** Wybrana ścieżka na ekranie głównym. */
+  sciezka: Sciezka
 }
 
 const fresh = (): State => ({
@@ -35,7 +37,7 @@ const fresh = (): State => ({
   xp: 0, coins: 40, hearts: MAX_HEARTS, heartsAt: Date.now(),
   streak: 0, longestStreak: 0, lastDay: null, freezes: 0, xpByDay: {},
   done: {}, perfect: 0, skipTo: 0, chests: {}, srs: {}, badges: [],
-  settings: { sound: true, vibrate: true },
+  settings: { sound: true, vibrate: true }, sciezka: 'biznes',
 })
 
 const KEY = 'akademia-guliwera-v1'
@@ -157,7 +159,9 @@ export const BADGES: { id: string; name: string; desc: string; test: (s: State) 
   { id: 'money', name: 'Mówię po finansowemu', desc: 'Ukończ dział „Język pieniędzy”', test: (s) => unitDone(s, 0) },
   { id: 'consult', name: 'Głowa konsultanta', desc: 'Ukończ dział „Myśl jak konsultant”', test: (s) => unitDone(s, 4) },
   { id: 'xp1000', name: 'Tysiącznik', desc: 'Zdobądź 1000 XP', test: (s) => s.xp >= 1000 },
-  { id: 'all', name: 'Guliwer w biznesie', desc: 'Ukończ wszystkie działy', test: (s) => units.every((_, i) => unitDone(s, i)) },
+  { id: 'all', name: 'Guliwer w biznesie', desc: 'Ukończ wszystkie działy ścieżki Biznes', test: (s) => units.every((u, i) => (u.sciezka ?? 'biznes') !== 'biznes' || unitDone(s, i)) },
+  { id: 'prompt', name: 'Mówię do AI', desc: 'Ukończ dział „Promptowanie”', test: (s) => units.some((u, i) => u.id === 'ai2' && unitDone(s, i)) },
+  { id: 'ai', name: 'Guliwer AI', desc: 'Ukończ wszystkie działy ścieżki AI', test: (s) => units.every((u, i) => u.sciezka !== 'ai' || unitDone(s, i)) },
 ]
 function unitDone(s: State, u: number) {
   return units[u].lessons.every((l) => s.done[l.id])
@@ -170,24 +174,32 @@ function grantBadges(s: State): string[] {
 
 // ───── ścieżka ─────
 export type LessonStatus = 'done' | 'open' | 'locked'
+// Każda ścieżka (Biznes, AI) ma własną kolejkę lekcji. Przeskoki (skipTo) dotyczą tylko ścieżki Biznes.
+const skipDla = (s: State, unitIndex: number) => (sciezkaDzialu(unitIndex) === 'biznes' ? s.skipTo : 0)
 export function lessonStatus(s: State, flatIndex: number): LessonStatus {
   const l = flatLessons[flatIndex]
   if (s.done[l.id]) return 'done'
-  if (flatIndex === 0) return 'open'
-  if (l.unitIndex < s.skipTo) return 'open'
-  if (l.unitIndex === s.skipTo && l.indexInUnit === 0) return 'open'
+  const poz = pozycjaWSciezce(l.unitIndex)
+  if (poz === 0 && l.indexInUnit === 0) return 'open'
+  const skip = skipDla(s, l.unitIndex)
+  if (poz < skip) return 'open'
+  if (poz === skip && l.indexInUnit === 0) return 'open'
   return s.done[flatLessons[flatIndex - 1].id] ? 'open' : 'locked'
 }
-export function currentLesson(s: State): number {
-  const firstAhead = flatLessons.find((l) => l.unitIndex >= s.skipTo && lessonStatus(s, l.flatIndex) === 'open')
+export function currentLesson(s: State, sciezka: Sciezka = s.sciezka ?? 'biznes'): number {
+  const w = flatLessons.filter((l) => sciezkaDzialu(l.unitIndex) === sciezka)
+  const firstAhead = w.find((l) => pozycjaWSciezce(l.unitIndex) >= skipDla(s, l.unitIndex) && lessonStatus(s, l.flatIndex) === 'open')
   if (firstAhead) return firstAhead.flatIndex
-  const any = flatLessons.find((l) => lessonStatus(s, l.flatIndex) === 'open')
+  const any = w.find((l) => lessonStatus(s, l.flatIndex) === 'open')
   return any ? any.flatIndex : -1
 }
-export const unitReached = (s: State, u: number) =>
-  u <= s.skipTo || units[u - 1].lessons.every((l) => s.done[l.id])
+export const unitReached = (s: State, u: number) => {
+  const poz = pozycjaWSciezce(u)
+  return poz === 0 || poz <= skipDla(s, u) || units[u - 1].lessons.every((l) => s.done[l.id])
+}
 export const chestReady = (s: State, u: number) =>
-  !s.chests[units[u].id] && (u < s.skipTo || unitDone(s, u))
+  !s.chests[units[u].id] && (pozycjaWSciezce(u) < skipDla(s, u) || unitDone(s, u))
+export const ustawSciezke = (p: Sciezka) => update((s) => { s.sciezka = p })
 
 // ───── nagrody ─────
 export type Rewards = {

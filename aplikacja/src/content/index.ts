@@ -1,8 +1,22 @@
-import { units } from './kurs'
-import { isExercise, type Exercise, type Lesson } from './types'
+import { aiUnits } from './ai'
+import { units as biznesUnits } from './kurs'
+import { isExercise, type Exercise, type Lesson, type Sciezka, type Unit } from './types'
 
-export { units }
 export * from './types'
+
+/** Wszystkie działy: najpierw ścieżka biznesowa (indeksy bez zmian dla dotychczasowych użytkowników), potem ścieżka AI. */
+export const units: Unit[] = [...biznesUnits.map((u) => ({ ...u, sciezka: 'biznes' as const })), ...aiUnits]
+/** Liczba działów ścieżki biznesowej (test poziomujący i przeskoki dotyczą tylko jej). */
+export const BIZNES_N = biznesUnits.length
+export const sciezkaDzialu = (unitIndex: number): Sciezka => units[unitIndex]?.sciezka ?? 'biznes'
+/** Indeksy działów danej ścieżki. */
+export const dzialySciezki = (p: Sciezka): number[] => units.map((u, i) => [u, i] as const).filter(([u]) => (u.sciezka ?? 'biznes') === p).map(([, i]) => i)
+/** Numer działu w obrębie jego ścieżki (od 0). */
+export const pozycjaWSciezce = (unitIndex: number): number => dzialySciezki(sciezkaDzialu(unitIndex)).indexOf(unitIndex)
+export const SCIEZKI: { id: Sciezka; nazwa: string; opis: string }[] = [
+  { id: 'biznes', nazwa: 'Biznes', opis: 'Finanse, strategia, zespół' },
+  { id: 'ai', nazwa: 'AI', opis: 'Prompty, proste aplikacje, agenci' },
+]
 
 export type FlatLesson = Lesson & { unitIndex: number; indexInUnit: number; flatIndex: number }
 

@@ -27,8 +27,11 @@ export type TeachCard = Teach & { id: string }
 export type Item = Exercise | TeachCard
 
 export type Lesson = { id: string; title: string; items: Item[] }
+export type Sciezka = 'biznes' | 'ai'
 export type Unit = {
   id: string
+  /** Ścieżka nauki; brak = biznes. */
+  sciezka?: Sciezka
   title: string
   subtitle: string
   color: string

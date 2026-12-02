@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { flatLessons, units } from '../content'
+import { flatLessons, pozycjaWSciezce, SCIEZKI, units } from '../content'
 import { InstallCard } from '../components/InstallCard'
 import { Wafel } from '../components/Wafel'
 import { Progress, Star } from '../components/ui'
 import { fx } from '../fx'
 import { DARMOWE_DZIALY } from '../konto'
-import { chestReady, currentLesson, dayDiff, dayKey, lessonStatus, unitReached, useStore } from '../store'
+import { chestReady, currentLesson, dayDiff, dayKey, lessonStatus, unitReached, useStore, ustawSciezke } from '../store'
 
 const OFFSETS = [0, 52, 78, 52, 0, -52, -78, -52]
 
@@ -18,7 +18,8 @@ type Props = {
 
 export function Home({ onLesson, onSkip, onChest, pro = false }: Props) {
   const s = useStore()
-  const cur = currentLesson(s)
+  const sciezka = s.sciezka ?? 'biznes'
+  const cur = currentLesson(s, sciezka)
   const curRef = useRef<HTMLDivElement>(null)
   const todayXp = s.xpByDay[dayKey()] ?? 0
   const goalDone = todayXp >= s.dailyGoal
@@ -42,7 +43,7 @@ export function Home({ onLesson, onSkip, onChest, pro = false }: Props) {
 
   useEffect(() => {
     curRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' })
-  }, [])
+  }, [sciezka])
 
   return (
     <div className="home">
@@ -55,18 +56,30 @@ export function Home({ onLesson, onSkip, onChest, pro = false }: Props) {
         </div>
       </div>
 
+      <div className="sciezki" role="tablist" aria-label="Ścieżka nauki">
+        {SCIEZKI.map((p) => (
+          <button key={p.id} role="tab" aria-selected={sciezka === p.id} className={`sciezka-btn ${sciezka === p.id ? 'on' : ''}`}
+            onClick={() => { fx('tap'); ustawSciezke(p.id) }}>
+            <b>{p.id === 'ai' ? '✨ ' : '📊 '}{p.nazwa}</b>
+            <span>{p.opis}</span>
+          </button>
+        ))}
+      </div>
+
       {units.map((u, ui) => {
+        if ((u.sciezka ?? 'biznes') !== sciezka) return null
+        const poz = pozycjaWSciezce(ui)
         const reached = unitReached(s, ui)
         const lessons = flatLessons.filter((l) => l.unitIndex === ui)
         return (
           <section key={u.id} className="unit">
             <div className={`unit-banner c-${u.color}`}>
               <div>
-                <div className="unit-no">Dział {ui + 1}{!pro && ui >= DARMOWE_DZIALY && <span className="unit-pro">PRO</span>}</div>
+                <div className="unit-no">{sciezka === 'ai' ? 'AI · ' : ''}Dział {poz + 1}{!pro && poz >= DARMOWE_DZIALY && <span className="unit-pro">PRO</span>}</div>
                 <h2>{u.title}</h2>
                 <div className="unit-sub">{u.subtitle}</div>
               </div>
-              {!reached && (
+              {!reached && sciezka === 'biznes' && (
                 <button className="btn small light" onClick={() => { fx('tap'); onSkip(ui) }}>Przeskocz</button>
               )}
             </div>
@@ -117,7 +130,7 @@ export function Home({ onLesson, onSkip, onChest, pro = false }: Props) {
       })}
       <div className="path-end">
         <Wafel mood="think" size={80} />
-        <p>Kolejne działy w przygotowaniu. Wafel już je pilnuje!</p>
+        <p>{sciezka === 'ai' ? 'Kolejne lekcje o AI w przygotowaniu. Wafel testuje nowe narzędzia!' : 'Kolejne działy w przygotowaniu. Wafel już je pilnuje!'}</p>
       </div>
     </div>
   )

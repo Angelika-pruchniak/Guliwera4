@@ -1,14 +1,14 @@
 import { useMemo, useRef, useState } from 'react'
-import { pick, quickExercises, units } from '../content'
+import { BIZNES_N, pick, quickExercises, units } from '../content'
 import { ExerciseCard } from '../components/ExerciseCard'
 import { Progress } from '../components/ui'
 
 const PER_UNIT = 2
 
 /** Adaptacyjny test: 2 pytania na dział. Oba dobrze → kolejny dział, błąd → tu zaczynasz. */
-export function Placement({ onDone, onExit, maxUnit = units.length }: { onDone: (unit: number) => void; onExit: () => void; maxUnit?: number }) {
+export function Placement({ onDone, onExit, maxUnit = BIZNES_N }: { onDone: (unit: number) => void; onExit: () => void; maxUnit?: number }) {
   // maxUnit: ile działów obejmuje test (bez Pro tylko darmowe – nie pytamy o działy, do których nie ma dostępu).
-  const ile = Math.max(1, Math.min(maxUnit, units.length))
+  const ile = Math.max(1, Math.min(maxUnit, BIZNES_N))
   const [unit, setUnit] = useState(0)
   const [step, setStep] = useState(0)
   const ok = useRef(true)
@@ -18,7 +18,7 @@ export function Placement({ onDone, onExit, maxUnit = units.length }: { onDone: 
   const next = () => {
     if (!ok.current) return onDone(unit)
     if (step + 1 < PER_UNIT) return setStep(step + 1)
-    if (unit + 1 >= ile) return onDone(ile >= units.length ? units.length - 1 : ile)
+    if (unit + 1 >= ile) return onDone(ile >= BIZNES_N ? BIZNES_N - 1 : ile)
     setUnit(unit + 1)
     setStep(0)
   }

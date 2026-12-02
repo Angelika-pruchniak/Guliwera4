@@ -153,7 +153,7 @@ function TeachView({ card, title, onNext }: { card: TeachCard; title: string; on
   return (
     <div className="exercise">
       <div className="ex-body">
-        <Speech mood="wave" text={`Najpierw krótka ściąga: ${title.toLowerCase()}.`} size={72} />
+        <Speech mood="wave" text={`Najpierw krótka ściąga: ${malaLitera(title)}.`} size={72} />
         <div className="teach">
           <h2>{card.title}</h2>
           {card.body.map((p, i) => <p key={i}>{p}</p>)}
@@ -168,4 +168,11 @@ function TeachView({ card, title, onNext }: { card: TeachCard; title: string; on
       </div>
     </div>
   )
+}
+
+/** Mała pierwsza litera, ale skróty (AI, EBITDA, ROI) zostają wielkimi literami. */
+function malaLitera(t: string) {
+  const [pierwsze] = t.split(' ')
+  if (pierwsze.length > 1 && pierwsze === pierwsze.toUpperCase()) return t
+  return t.charAt(0).toLowerCase() + t.slice(1)
 }

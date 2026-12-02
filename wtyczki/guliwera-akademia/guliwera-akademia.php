@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Guliwera – Akademia (aplikacja)
  * Description: Udostępnia aplikację Akademia Guliwera pod adresem guliwera4.pl/akademia/ (tylko dla zalogowanych), liczy postęp na serwerze, daje rabaty na PDF-y za regularną naukę i dodaje wyróżniony przycisk „Akademia” w menu strony. Zostaw włączoną.
- * Version: 1.4.3
+ * Version: 1.6
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
@@ -74,7 +74,8 @@ function gk_ak_status( $uid ) {
 	$p      = gk_ak_postep( $uid );
 	$od     = wp_date( 'Y-m-d', time() - ( GK_AK_OKNO_DNI - 1 ) * DAY_IN_SECONDS );
 	$aktyw  = count( array_filter( $p['dni'], function ( $d ) use ( $od ) { return $d >= $od; } ) );
-	$n      = count( gk_ak_lekcje_kursu() );
+	// Rabat liczony do liczby lekcji ścieżki Biznes, żeby nowa ścieżka AI nie obniżyła rabatów (lekcje AI też się liczą do L).
+	$n      = count( array_filter( gk_ak_lekcje_kursu(), function ( $id ) { return 0 === strpos( $id, 'u' ); } ) );
 	$l      = count( $p['lekcje'] );
 	$rabat  = gk_ak_rabat( $l, $n, $aktyw );
 	$kupon  = $p['kupon'];
@@ -169,7 +170,8 @@ function gk_ak_rest_lekcja( WP_REST_Request $r ) {
 	if ( ! in_array( $id, gk_ak_lekcje_kursu(), true ) ) {
 		return new WP_Error( 'gk_ak_lekcja', 'Nieznana lekcja.', array( 'status' => 400 ) );
 	}
-	if ( preg_match( '/^u(\d+)l/', $id, $mm ) && (int) $mm[1] > GK_AK_DARMOWE_DZIALY && ! gk_ak_jest_pro( $uid ) ) {
+	// 1.6: ścieżka AI (lekcje ai1l1…) ma tę samą zasadę: działy 1–2 za darmo, reszta w Pro.
+	if ( preg_match( '/^(?:u|ai)(\d+)l/', $id, $mm ) && (int) $mm[1] > GK_AK_DARMOWE_DZIALY && ! gk_ak_jest_pro( $uid ) ) {
 		return array_merge( gk_ak_status( $uid ), array( 'zaliczona' => false, 'powod' => 'pro' ) );
 	}
 	$p      = gk_ak_postep( $uid );
