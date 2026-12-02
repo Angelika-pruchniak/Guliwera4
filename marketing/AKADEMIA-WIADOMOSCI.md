@@ -17,7 +17,7 @@ Zasady dla każdej wiadomości:
 
 > Dzień dobry [Imię],
 > [Dopasowanie]
-> Prowadzę Guliwera 4 i stworzyłam Akademię Guliwera – darmową aplikację, w której w 5 minut dziennie studenci uczą się języka biznesu: zysk, EBITDA, KPI, cash flow. Dwa pierwsze działy są bezpłatne: https://guliwera4.pl/aplikacja/
+> Stworzyłam Akademię Guliwera – aplikację, w której w 5 minut dziennie studenci uczą się języka biznesu (zysk, KPI, cash flow) i pracy z AI (promptowanie). Start za darmo: https://guliwera4.pl/aplikacja/
 > Czy mogłabym prosić o wrzucenie jej do newslettera lub na tablicę Biura? Chętnie poprowadzę też bezpłatny wykład „Pierwszy rok jako manager” (60 min, online lub na uczelni).
 > Pozdrawiam,
 > Angelika Pruchniak-Gąszczyk, Guliwera 4
@@ -26,7 +26,7 @@ Zasady dla każdej wiadomości:
 
 > Cześć [Imię]!
 > [Dopasowanie]
-> Mam propozycję dla Waszego koła: wyzwanie 14 dni z Akademią Guliwera. To darmowa aplikacja – 5 minut dziennie o języku biznesu (zysk, EBITDA, CAC, LTV), z serią dni i quizami. Na koniec robimy krótkie spotkanie online i omawiam, co sprawiło Wam najwięcej kłopotu.
+> Propozycja dla Waszego koła: wyzwanie 14 dni z Akademią Guliwera. 5 minut dziennie: ścieżka Biznes (zysk, EBITDA, CAC) albo AI (rozmowa z chatem i promptowanie – oba działy za darmo). Na koniec krótkie spotkanie online i omawiam, co sprawiło Wam kłopot.
 > Link: https://guliwera4.pl/aplikacja/
 > Wchodzicie? Podeślę grafikę do ogłoszenia dla członków.
 > Angelika, Guliwera 4
@@ -35,7 +35,7 @@ Zasady dla każdej wiadomości:
 
 > Cześć [Imię]!
 > [Dopasowanie]
-> Zrobiłam Akademię Guliwera – darmową aplikację, w której w 5 minut dziennie można ogarnąć język biznesu: zysk, KPI, cash flow, delegowanie. Przydaje się przed praktykami, rozmową rekrutacyjną i projektami w kołach.
+> Zrobiłam Akademię Guliwera – aplikację, w której w 5 minut dziennie można ogarnąć język biznesu (zysk, KPI, cash flow) i promptowanie AI. Start za darmo. Przydaje się przed praktykami i w projektach kół.
 > Czy moglibyście udostępnić ją studentom (relacja, post, newsletter)? Mogę też poprowadzić darmowe spotkanie „Pierwszy rok jako manager”.
 > Link: https://guliwera4.pl/aplikacja/
 > Angelika, Guliwera 4
@@ -44,14 +44,14 @@ Zasady dla każdej wiadomości:
 
 > Dzień dobry [Imię],
 > [Dopasowanie]
-> Pierwszy rok nowego kierownika to często nauka liczb i ludzi naraz. Dlatego zrobiłam Akademię Guliwera: 5 minut dziennie o zysku, KPI, cash flow, priorytetach i delegowaniu. Dwa pierwsze działy są darmowe, więc można ją sprawdzić bez ryzyka jako dodatek do onboardingu: https://guliwera4.pl/aplikacja/
+> Jak nauczyć zespół promptowania bez szkolenia na cały dzień? Zrobiłam Akademię Guliwera: 5 minut dziennie – ścieżka AI (rozmowa z chatem, promptowanie) i Biznes (zysk, KPI, delegowanie). Pierwsze działy obu ścieżek są darmowe, można sprawdzić jako dodatek do onboardingu: https://guliwera4.pl/aplikacja/
 > Chętnie usłyszę, czego w takim narzędziu brakuje z perspektywy Pana/Pani firmy.
 > Angelika Pruchniak-Gąszczyk
 
 ## 5. Przypominajka po 7 dniach (jedna, potem koniec)
 
 > Dzień dobry [Imię],
-> wracam krótko do mojej wiadomości sprzed tygodnia o Akademii Guliwera – darmowej aplikacji z 5-minutowymi lekcjami języka biznesu: https://guliwera4.pl/aplikacja/
+> wracam krótko do mojej wiadomości sprzed tygodnia o Akademii Guliwera – aplikacji z 5-minutowymi lekcjami biznesu i AI (start za darmo): https://guliwera4.pl/aplikacja/
 > Jeśli to nie jest dobry moment albo nie pasuje do Waszych planów, w porządku – nie będę już przypominać. A jeśli temat jest ciekawy, wystarczy krótka odpowiedź.
 > Pozdrawiam serdecznie,
 > Angelika
@@ -90,14 +90,21 @@ Schemat: historia → liczba → lekcja → pytanie. Przykłady są ilustracyjne
 > Jaki jeden cel z liczbą stawiacie na 2027?
 > 👇 Lekcja o SMART, KPI i OKR w komentarzu.
 
+### Dodatkowy (gdy pasuje, np. zamiast tygodnia 3): Prompt w 5 krokach – nowa ścieżka AI
+> „Napisz mi maila do klienta.” – i AI oddaje coś, czego nie da się wysłać.
+> Ten sam czat, inny prompt: rola, kontekst, zadanie, format, przykład. 5 elementów i wynik nadaje się do użycia po jednej poprawce.
+> Lekcja tygodnia z nowej ścieżki AI w Akademii Guliwera: AI nie zgaduje, czego chcesz. Im lepiej opiszesz zadanie, tym mniej poprawiasz. I zawsze sprawdzasz wynik, zanim go wyślesz.
+> Ile razy poprawiacie odpowiedź AI, zanim jest dobra?
+> 👇 Darmowa lekcja promptowania w komentarzu.
+
 **Pierwszy komentarz (do każdego posta):**
-> 5 minut dziennie, za darmo, z Waflem: https://guliwera4.pl/aplikacja/
+> 5 minut dziennie z Waflem, ścieżka Biznes albo AI, start za darmo: https://guliwera4.pl/aplikacja/
 
 ---
 
-## 7. Instagram @angelika.pgaszczyk: rolki i karuzele z Waflem (4)
+## 7. Instagram @angelika.pgaszczyk: rolki i karuzele z Waflem (5)
 
-Wygląd wg `marketing/STANDARD-WIZUALNY-SOCIAL.md`: jasne tło (krem #FFF6EE), akcenty koral / róż / liliowy / żółty, tekst atramentem #3A2340, bez ciemnych teł. Wafel z oficjalnych póz (`brand/wafel-g4/pozy/`). Jeśli w kadrze jest Angelika – tylko prawdziwe nagranie z filtrem „G4 jasny”, bez zmian rysów twarzy. CTA: „napisz AKADEMIA w wiadomości” (rozmowa, nie link w bio).
+Wygląd wg `marketing/STANDARD-WIZUALNY-SOCIAL.md`: jasne tło (krem #FFF6EE), akcenty koral / róż / liliowy / żółty, tekst atramentem #3A2340, bez ciemnych teł. Wafel z oficjalnych póz (`brand/wafel-g4/pozy/`). Jeśli w kadrze jest Angelika – tylko prawdziwe nagranie z filtrem „G4 jasny”, bez zmian rysów twarzy. CTA: „napisz AKADEMIA” (albo „AI” przy treściach o AI) w wiadomości – rozmowa, nie link w bio.
 
 ### 1. Rolka: „5 minut dziennie” (Wafel macha)
 Ekran: Wafel (wave) → telefon z aplikacją → licznik serii dni.
@@ -128,3 +135,10 @@ Opis:
 > Startujesz w poniedziałek? 14 dni, po jednej krótkiej lekcji dziennie. Wafel pilnuje serii 🐾🔥
 > Robisz to ze swoim kołem naukowym? Napisz AKADEMIA – przygotuję dla Was wyzwanie i spotkanie online na koniec.
 > #wyzwanie14dni #kołonaukowe #studencilublin #akademiaguliwera
+
+### 5. Karuzela: „Prompt w 5 krokach” – nowa ścieżka AI (Wafel myśli → cieszy się)
+Slajdy: 1) „Twój prompt to 1 zdanie? 🐾” 2) Rola 3) Kontekst 4) Zadanie 5) Format 6) Przykład 7) Przed/po: ten sam mail z promptem 1-zdaniowym i 5-krokowym 8) „Rozmowa z chatem i Promptowanie – za darmo w Akademii” + CTA.
+Opis:
+> Ten sam czat, dwa prompty, dwa zupełnie różne maile. Zapisz te 5 kroków 📌
+> Nowa ścieżka AI w Akademii Guliwera: 5 minut dziennie, pierwsze 2 działy za darmo. Napisz AI w wiadomości, wyślę Ci link.
+> #promptowanie #aiwpracy #chatgpt #akademiaguliwera #młodymanager
