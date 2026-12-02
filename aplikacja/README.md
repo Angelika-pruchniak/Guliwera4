@@ -4,6 +4,11 @@ Aplikacja (PWA) do nauki języka biznesu dla młodych managerów. Autorskie lekc
 Krótkie codzienne lekcje na „Trasie Wafla” (etapy i przystanki z pieczątkami), seria dni (łapki), XP, poziomy, monety, paczki od Wafla, odznaki i powtórki. Bez serc: błędne pytanie wraca na koniec lekcji.
 Maskotka: **Wafel**, owczarek australijski Guliwera 4 (blue merle, koralowa bandana „G4”). Źródło: `brand/wafel-g4/`.
 
+## Zasada (decyzja Angeliki z 2.12.2026)
+Akademia ma własny wygląd i mechanikę Guliwera 4 (Trasa Wafla, łapki, paczki, pieczątki, bez serc).
+Nie kopiujemy wyglądu ani rozwiązań innych aplikacji do nauki (np. Duolingo): bez zygzakowatej ścieżki z kółkami, serc, skrzyń, lig i zielonej sowy.
+Ścieżki nauki: Biznes (8 etapów) i AI (5 etapów: czat, promptowanie, AI w pracy, proste strony i aplikacje, agenci); w każdej etapy 1–2 za darmo.
+
 ## Uruchomienie
 ```bash
 npm install
