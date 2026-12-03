@@ -1,5 +1,13 @@
 # Grudzień: posty ze zdjęciami i karuzele (zaakceptowany plan z 3.12)
 
+> **ZAAKCEPTOWANE przez Angelikę 3.12:**
+> - Vlogmas dzień 1 (`vlogmas-dzien-01.mp4` + okładka, podpis poniżej),
+> - karuzela „Rabat to pożyczka z Twojego zysku”,
+> - zdjęcie 14 na sob 5.12,
+> - rolka „Akademia Guliwera” (`2026-12-07-ig-rolka-akademia-guliwera.mp4` + okładka).
+>
+> Publikuje inny czat. Instagram nie jest podłączony w Metricool (marka LAP ma tylko LinkedIn).
+
 Pliki w tym folderze: nazwa = data publikacji. Rolki to codzienny Vlogmas G4 (montaż osobno, z Twoich nagrań).
 Publikacja: Ty albo czat-wykonawca w Chrome. Wezwanie do działania wszędzie: **„napisz PLAN”**, bez ceny 39 zł.
 Zdjęcia 11 i 12 Angelika potwierdziła 3.12 („to ja”). Wchodzą do rotacji na LinkedIn.
@@ -113,4 +121,14 @@ Przychód, zysk, EBITDA, macierz BCG, a teraz też AI w pracy: krótkie lekcje z
 Zacznij od pierwszej lekcji – link w bio.
 Napisz AKADEMIA, a wyślę Ci link prosto do wiadomości 📩
 #akademiaguliwera #edukacjabiznesowa #małafirma #AI #vlogmas
+```
+
+## Vlogmas dzień 1 (zaakceptowany; publikacja jak najszybciej)
+Plik: `vlogmas-dzien-01.mp4` (21 s, bez dźwięku – dodać spokojną muzykę świąteczną w Instagramie) + `vlogmas-dzien-01-okladka.jpg`.
+```
+Vlogmas G4 · dzień 1/24 🎄
+Zaczynam grudzień od jednej kartki i jednego celu. Nie dziesięciu.
+Liczba dnia: 24 dni – tyle mam, żeby go dowieźć.
+A jaki jest Twój jeden cel na grudzień? Napisz w komentarzu 👇
+#vlogmas #vlogmas2026 #małafirma #kobietywbiznesie #pogaduchynaguliwera4
 ```
