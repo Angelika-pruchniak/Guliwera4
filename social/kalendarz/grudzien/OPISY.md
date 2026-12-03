@@ -99,3 +99,18 @@ Spokojnych, ciepłych Świąt – i odpoczynku wpisanego w kalendarz.
 
 ## LinkedIn: zdjęcia do postów (rotacja)
 12 (biurko, uśmiech z kubkiem) → 14 → 11 (biurko, zamyślenie) → 13 → 15a → 16a. Teksty postów piszę z historii Vlogmasu i Pogaduch. Opublikujemy je po Twojej akceptacji.
+
+## Rolka „Akademia Guliwera” (proponowany termin: nd 7.12, 18:30)
+Plik: `Akademia_Guliwera_z_dzwiekiem.mp4` z Dysku (62 s).
+- Fragmenty, w których Angelika mówi do kamery, są rozjaśnione filtrem „G4 jasny” (jasność 108–117 → 162–170).
+- Ekrany aplikacji zostały bez zmian.
+- Dźwięk wyrównany do −14 LUFS.
+
+Okładka: kadr z filmu + „Akademia Guliwera · za darmo – Język biznesu w 5 minut dziennie” + Wafel G4.
+```
+Język biznesu w 5 minut dziennie – za darmo, w telefonie 📱
+Przychód, zysk, EBITDA, macierz BCG, a teraz też AI w pracy: krótkie lekcje z Waflem.
+Zacznij od pierwszej lekcji – link w bio.
+Napisz AKADEMIA, a wyślę Ci link prosto do wiadomości 📩
+#akademiaguliwera #edukacjabiznesowa #małafirma #AI #vlogmas
+```
