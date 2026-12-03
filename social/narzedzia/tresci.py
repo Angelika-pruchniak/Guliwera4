@@ -18,6 +18,10 @@ F09 = 'brand/zdjecia-angelika/jasne/09-kanapa-bialy-garnitur.jpg'
 ROZ = 'brand/zdjecia-angelika/jasne/rozowy-garnitur.jpg'
 CZARNA = 'brand/zdjecia-angelika/jasne/czarna-bluzka-laptop.jpg'
 CZERW = 'brand/zdjecia-angelika/jasne/czerwona-sukienka.jpg'
+S = 'brand/zdjecia-sesja/'  # zdjęcia 11–16 (już po filtrze „G4 jasny”)
+KONIEC_PLAN = dict(reka='policzmy Twoje liczby', tytul='Napisz PLAN', bez_maskotki=True,
+                   lead='Wyślę Ci darmowy plan na 2027 na jednej stronie.',
+                   przycisk='Napisz PLAN w wiadomości', pod='@angelika.pgaszczyk · Instagram')
 WYROZN = 'brand/zdjecia-angelika/jasne/wyroznienie-2023-teraz.jpg'
 F08 = 'brand/zdjecia-sesja/08-rozowy-garnitur-paryskie-biuro.jpg'
 F01_DETAL = 'brand/zdjecia-sesja/01-biurko-granat.jpg#980,0,1565,1005'  # biurko, laptop, tulipany – bez twarzy
@@ -244,6 +248,58 @@ KARUZELE = {
    koniec=dict(reka='cały proces w jednym pliku', tytul='Podsumowanie roku w PDF', bez_maskotki=True,
                lead='Pytania, tabele i miejsce na liczby. Jeden wieczór i rok jest domknięty.',
                przycisk='Podsumowanie roku · 99 zł', pod='link w bio · guliwera4.pl/materialy')),
+ 'k8-rabat-to-pozyczka': dict(
+   okladka=dict(foto=S + '16c-kanapa-rozowy-komplet.jpg', pigulka='policzmy to', kolo='var(--roz-jasny)',
+                tytul='Rabat to <span class="zakres">pożyczka</span> z Twojego zysku', rozmiar=88,
+                lead='Policz, zanim dasz −20%. Przesuń →', pozycja='50% 8%'),
+   slajdy=[
+    dict(etykieta='krok 1', tytul='Produkt za 100 zł', tekst='Koszt: 50 zł. Zostaje Ci 50 zł.',
+         ramka='To Twój zysk z jednej sztuki. Zapamiętaj tę liczbę.'),
+    dict(etykieta='krok 2', tytul='Rabat 20%', tlo='t-krem', tekst='Cena: 80 zł. Koszt dalej 50 zł. Zostaje 30 zł.', ramka_kolor='roz',
+         ramka='Z każdej sztuki oddajesz <b>20 zł zysku</b>, nie 20 zł ceny.'),
+    dict(etykieta='krok 3', tytul='Ile musisz sprzedać więcej?', tekst='Żeby zarobić tyle samo: <b>167 sztuk</b> zamiast 100.', ramka_kolor='lil',
+         ramka='To <b>+67% sprzedaży</b>. Przy marży 50%. Przy niższej jest gorzej.'),
+    dict(etykieta='ściąga', tytul='Rabat a potrzebna sprzedaż', tlo='t-krem', tekst='O ile musi wzrosnąć sprzedaż, żeby zarobić tyle samo:',
+         extra='<table class="tab"><tr><td>marża</td><td>rabat 10%</td><td>rabat 20%</td></tr><tr><td>30%</td><td>+50%</td><td>+200%</td></tr><tr><td>40%</td><td>+33%</td><td>+100%</td></tr><tr><td>50%</td><td>+25%</td><td>+67%</td></tr></table>'),
+    dict(etykieta='zamiast rabatu', tytul='Daj więcej, nie taniej', tekst='Bonus, pakiet, darmowa dostawa. Wartość rośnie, cena zostaje.', ramka_kolor='brz',
+         ramka='Gratis za 10 zł zabiera 10 zł zysku, a nie 20 zł jak rabat 20%.'),
+   ],
+   koniec=KONIEC_PLAN),
+
+ 'k9-kawa-za-18-zl': dict(
+   okladka=dict(foto=S + '15a-kanapa-granat-prazki.jpg', pigulka='policzmy to', kolo='var(--zolty-jasny)',
+                tytul='Kawa za 18 zł. Ile <span class="zakres">zostaje?</span>', rozmiar=92,
+                lead='Rozkładam paragon kawiarni na części. Przesuń →', pozycja='50% 8%'),
+   slajdy=[
+    dict(etykieta='paragon', tytul='18 zł z VAT', tekst='Odejmij VAT 8% (ok. 1,33 zł). Kawiarni zostaje 16,67 zł netto.',
+         ramka='Przykładowa kawiarnia, liczby uproszczone.'),
+    dict(etykieta='surowiec', tytul='Kawa, mleko, kubek', tlo='t-krem', tekst='Ok. 35% ceny netto, czyli ok. <b>5,80 zł</b>.', ramka_kolor='lil',
+         ramka='To koszty zmienne: rosną razem ze sprzedażą.'),
+    dict(etykieta='koszty stałe', tytul='Czynsz, pensje, media', tekst='Na jedną kawę przypada ok. <b>9,20 zł</b>.', ramka_kolor='roz',
+         ramka='Płacisz je zawsze, nawet gdy nikt nie przyjdzie.'),
+    dict(etykieta='zysk', tytul='Zostaje 1,67 zł', tlo='t-krem', tekst='Czyli ok. 10 gr z każdej złotówki obrotu.',
+         extra='<p style="margin-top:40px"><span class="liczba" style="font-size:150px">1,67 zł</span></p>'),
+    dict(etykieta='lekcja', tytul='Przychód to nie zysk', tekst='Rozpisz jeden swój produkt tak jak ten paragon. Zobaczysz, na czym naprawdę zarabiasz.', ramka_kolor='brz',
+         ramka='Nie wiesz, jak policzyć? Napisz PLAN, pomogę.'),
+   ],
+   koniec=KONIEC_PLAN),
+
+ 'k10-5-liczb-na-koniec-roku': dict(
+   okladka=dict(foto=S + '16a-kanapa-blekitny-garnitur.jpg', pigulka='zamykam rok', kolo='var(--liliowy-jasny)',
+                tytul='5 liczb, którymi <span class="zakres">zamykam rok</span>', rozmiar=90,
+                lead='Zanim zaplanujesz 2027, policz 2026. Przesuń →', pozycja='50% 8%'),
+   slajdy=[
+    dict(etykieta='liczba 1', tytul='Przychód', tekst='Ile wpłynęło w całym roku i jak to wygląda miesiąc po miesiącu.',
+         ramka='Patrz na kierunek, nie tylko na sumę.'),
+    dict(etykieta='liczba 2', tytul='Zysk', tlo='t-krem', tekst='Ile zostało po wszystkich kosztach. Nie przychód, nie obrót.', ramka_kolor='lil',
+         ramka='Zysk ÷ przychód = ile groszy zostaje z każdej złotówki.'),
+    dict(etykieta='liczba 3', tytul='Gotówka', tekst='Na ile miesięcy kosztów stałych wystarczy pieniędzy na koncie?', ramka_kolor='roz',
+         ramka='Poniżej 3 miesięcy: najpierw bezpieczeństwo, potem nowe projekty.'),
+    dict(etykieta='liczba 4', tytul='Najlepszy produkt', tlo='t-krem', tekst='Nie ten, który sprzedaje się najczęściej. Ten, który zostawia najwięcej zysku.'),
+    dict(etykieta='liczba 5', tytul='Najlepszy klient', tekst='Kto dał najwięcej zysku przy najmniejszym wysiłku? Takich szukaj w 2027.', ramka_kolor='brz',
+         ramka='Zapisz te 5 liczb na jednej kartce. To start Twojego planu na 2027.'),
+   ],
+   koniec=KONIEC_PLAN),
 }
 
 # Nakładki tekstowe do rolek (przezroczyste PNG 1080×1920; strefy bezpieczne: góra 250 px, dół 340 px)
@@ -316,6 +372,8 @@ def zdjecie_w_ramce(foto, reka, podpis, tlo='t-krem', kolo='var(--roz-jasny)', s
 
 
 POJEDYNCZE = {
+ 'p19-zdjecie-mowie-nie': zdjecie_w_ramce(S + '15c-kanapa-butelkowa-zielen.jpg', 'mówię „nie”', 'co odpuszczam w grudniu', pozycja='50% 8%'),
+ 'p24-zdjecie-wigilia': zdjecie_w_ramce(S + '16b-lustro-szary-komplet.jpg', 'dziękuję za ten rok', 'Wesołych Świąt 🎄'.replace(' 🎄',''), tlo='t-roz', kolo='rgba(255,255,255,.5)', pozycja='50% 10%'),
  'p48-refleksja-grudniowa': zdjecie_w_ramce(F09, 'grudzień to dobry moment,', 'żeby się zatrzymać', tlo='t-krem', kolo='var(--liliowy-jasny)', pozycja='50% 12%'),
  'p07-zdjecie-rozowy': zdjecie_w_ramce(ROZ, 'najdroższe słowo w firmie?', '„Przy okazji”', pozycja='50% 10%'),
  'p-wyroznienie': zdjecie_w_ramce(WYROZN, '2023 → teraz', 'Jestem Kobietą i Sięgam po Więcej', tlo='t-zol', kolo='var(--brzoskwinia)', szer=760, wys=800, pozycja='50% 30%'),
