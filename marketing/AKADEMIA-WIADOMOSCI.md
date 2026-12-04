@@ -64,6 +64,7 @@ Zasady dla każdej wiadomości:
 > Dzień dobry [Imię / Pani Dyrektor / Panie Dyrektorze],
 > [Dopasowanie – np. profil ekonomiczny, przedmiot biznes i zarządzanie]
 > Stworzyłam Akademię Guliwera – aplikację z 5-minutowymi lekcjami biznesu (zysk, koszty, cele) i AI (promptowanie), z quizami i serią dni. Proponuję darmowy test na 14 dni dla jednej klasy: uczniowie dostają pełny dostęp, a ja prowadzę 30-minutową lekcję pokazową online.
+> Lekcje pasują do biznesu i zarządzania (projekt, rynek, przedsiębiorstwo).
 > https://guliwera4.pl/aplikacja/
 > Czy mogę przesłać szczegóły?
 > Angelika Pruchniak-Gąszczyk, Guliwera 4
