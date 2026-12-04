@@ -77,6 +77,8 @@ Dlaczego tak:
 - NIE gotowe: (1) przycisk „Zaloguj przez Google” nie wyświetla się na /moje-konto/ – w mailach nie wspominamy o Google; (2) regulamin i polityka prywatności nie mają zapisów o Akademii dla uczniów, osobach poniżej 16 lat i zgodzie rodzica – trzeba dopisać przed pierwszym testem w szkole (czat „Dostęp do strony”); (3) brak panelu nauczyciela; (4) brak działów „Finanse osobiste” i „Pierwsza praca”.
 - Przed pierwszym testem: Angelika tworzy kod testowy (1 miejsce, 1 miesiąc), zakłada nowe konto i sprawdza, czy po wpisaniu kodu otwierają się działy Pro.
 
+**Zgoda rodzica (uczniowie poniżej 16 lat):** `marketing/Akademia-Guliwera-zgoda-rodzica.pdf` (str. 1 formularz dla rodzica z klauzulą RODO, str. 2 instrukcja dla nauczyciela; źródło: `marketing/oferta-szkoly/zgoda-rodzica.html`). Wysyłamy razem z kodem testowym. Skany zgód przychodzą na kontakt@guliwera4.pl – przechowywać w osobnym folderze, nie w repo. Wersja 1.0 do przejrzenia przez prawnika.
+
 **Jak sprzedajemy (krok po kroku):**
 1. E-mail 5a → test 14 dni (kod: wp-admin → Narzędzia → „Akademia: kody firm”, placówka = nazwa szkoły, miejsca 36, ważność 1 miesiąc).
 2. Po 10 dniach testu: e-mail 5b z ofertą (Angelika wysyła sama).
