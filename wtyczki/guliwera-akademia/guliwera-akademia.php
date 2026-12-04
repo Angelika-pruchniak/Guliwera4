@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Guliwera – Akademia (aplikacja)
  * Description: Udostępnia aplikację Akademia Guliwera pod adresem guliwera4.pl/akademia/ (tylko dla zalogowanych), liczy postęp na serwerze, daje rabaty na PDF-y za regularną naukę i dodaje wyróżniony przycisk „Akademia” w menu strony. Zostaw włączoną.
- * Version: 1.6
+ * Version: 1.7
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
@@ -391,8 +391,23 @@ add_filter( 'pre_option_woocommerce_registration_generate_password', function ()
 /** Na stronie „Moje konto” po przyjściu z Akademii: krótka informacja nad formularzem. */
 add_action( 'woocommerce_before_customer_login_form', function () {
 	if ( empty( $_GET['akademia'] ) ) { return; }
-	echo '<div class="woocommerce-info">Masz już konto? Zaloguj się. Pierwszy raz? Załóż darmowe konto w formularzu „Zarejestruj się” (wystarczy e-mail i hasło), żeby korzystać z Akademii Guliwera i zbierać rabaty na materiały.</div>';
+	echo '<div class="woocommerce-info">Masz już konto? Zaloguj się. Pierwszy raz? Załóż darmowe konto w formularzu „Zarejestruj się” (wystarczy e-mail i hasło albo konto Google), żeby korzystać z Akademii Guliwera i zbierać rabaty na materiały.</div>';
 } );
+
+/**
+ * 1.7: „Zaloguj przez Google” na stronie Moje konto (logowanie i rejestracja), przez wtyczkę Nextend Social Login.
+ * Przycisk pokazuje się dopiero, gdy w Nextend jest włączony i zweryfikowany dostawca Google.
+ */
+function gk_ak_przycisk_google() {
+	if ( ! shortcode_exists( 'nextend_social_login' ) || ! class_exists( 'NextendSocialLogin' ) ) { return; }
+	$wroc = ! empty( $_GET['akademia'] ) ? home_url( GK_AK_PREFIX ) : ''; // phpcs:ignore
+	$sc   = '[nextend_social_login provider="google" style="fullwidth"' . ( $wroc ? ' redirect="' . esc_url( $wroc ) . '"' : '' ) . ']';
+	$html = do_shortcode( $sc );
+	if ( '' === trim( wp_strip_all_tags( $html, true ) ) && false === strpos( $html, '<a' ) ) { return; }
+	echo '<div class="gk-google" style="margin:14px 0 6px"><p style="text-align:center;margin:0 0 8px;color:#6b5a70">albo jednym kliknięciem:</p>' . $html . '</div>'; // phpcs:ignore
+}
+add_action( 'woocommerce_login_form_end', 'gk_ak_przycisk_google' );
+add_action( 'woocommerce_register_form_end', 'gk_ak_przycisk_google' );
 
 /* ─────────────────────────── Serwowanie aplikacji ─────────────────────────── */
 function gk_ak_sciezka() {
