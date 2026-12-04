@@ -30,10 +30,10 @@ To nie jest porada prawna. Treść oparta na art. 8 RODO (w Polsce granica 16 la
    - Adres e-mail i login.
    - Hasło, przechowywane w postaci zaszyfrowanej.
    - Przy logowaniu przez Google: imię, nazwisko i adres e-mail z konta Google.
-   - Postęp nauki (ukończone lekcje, dni nauki, odznaki).
+   - Postęp nauki (ukończone lekcje, dni nauki, odznaki) i dane techniczne (adres IP, przeglądarka).
    - Użyty kod licencji (nazwa placówki).
 3. **Cel i podstawa.**
-   - Prowadzenie konta i nauki (art. 6 ust. 1 lit. b RODO – umowa o świadczenie usługi drogą elektroniczną).
+   - Prowadzenie konta i nauki (art. 6 ust. 1 lit. b RODO – umowa o świadczenie usługi drogą elektroniczną); u osób poniżej 16 lat dodatkowo zgoda rodzica lub opiekuna (art. 6 ust. 1 lit. a w zw. z art. 8 RODO).
    - Rozliczenie licencji szkolnej (art. 6 ust. 1 lit. c i f RODO).
    - Wiadomości marketingowe: tylko za osobną zgodą (art. 6 ust. 1 lit. a RODO) i tylko od osób, które ukończyły 16 lat.
 4. **Osoby poniżej 16 lat.**
@@ -50,14 +50,21 @@ To nie jest porada prawna. Treść oparta na art. 8 RODO (w Polsce granica 16 la
    - Nie sprzedajemy danych i nie profilujemy uczniów w celach reklamowych.
 7. **Prawa.** Dostęp, sprostowanie, usunięcie, ograniczenie, przeniesienie danych, cofnięcie zgody na wiadomości oraz skarga do Prezesa UODO.
 
-## C. Formularz zgody rodzica (do pobrania dla nauczyciela, PDF 1 strona)
+## C. Formularz zgody rodzica
+Gotowy formularz przygotował czat Akademii: `marketing/Akademia-Guliwera-zgoda-rodzica.pdf` (źródło `marketing/oferta-szkoly/zgoda-rodzica.html`). Zapisy A i B są do niego dopasowane:
+- **Dane:** e-mail, nazwa użytkownika lub imię (albo dane z konta Google), postępy, kod szkoły, dane techniczne.
+- **Podstawa:** art. 6 ust. 1 lit. a i b w związku z art. 8 RODO.
+- **Marketing:** brak maili marketingowych do osób poniżej 16 lat.
+- **Skany zgód:** trafiają na kontakt@guliwera4.pl. Przechowujemy je przez czas istnienia konta i do 3 lat po jego usunięciu.
+- **Usunięcie konta:** na prośbę rodzica, ucznia albo szkoły.
 
-> **Zgoda rodzica / opiekuna na korzystanie z Akademii Guliwera**
-> Ja, ……………………… (imię i nazwisko rodzica/opiekuna), wyrażam zgodę na założenie przez moje dziecko ……………………… (imię i nazwisko, klasa) konta w aplikacji Akademia Guliwera (guliwera4.pl/akademia/) w ramach zajęć szkolnych w ……………………… (szkoła).
-> Znam zasady opisane w regulaminie i polityce prywatności Akademii: konto zawiera e-mail i postęp nauki, dziecko nie dostaje wiadomości marketingowych, a konto mogę w każdej chwili usunąć, pisząc na adres kontaktowy ze strony.
-> Data i podpis: ………………………
->
-> *Zgodę przechowuje szkoła; Guliwera 4 jej nie zbiera.*
+**Różnica do decyzji:** w formularzu skany zgód zbiera Guliwera 4 (wtedy dopisujemy je w B pkt 2 i 5). Prostsza możliwość: zgody zostają w szkole, a szkoła tylko potwierdza mailem, że je ma. Wtedy Guliwera 4 nie przechowuje danych rodziców.
+
+**Polityka prywatności:** dopisać Akademię do tabeli celów przetwarzania. Wiersze:
+- konto i nauka (lit. b);
+- zgoda rodzica (lit. a w zw. z art. 8);
+- licencja i faktura (lit. c);
+- marketing tylko 16+ (lit. a).
 
 ## D. Zmiany techniczne w Akademii (do zrobienia po akceptacji A i B)
 1. Przy rejestracji obowiązkowe pole: „Mam ukończone 16 lat albo zgodę rodzica lub opiekuna. Akceptuję regulamin i politykę prywatności.”
