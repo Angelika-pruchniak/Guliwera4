@@ -61,3 +61,33 @@ NA KONIEC DNIA – RAPORT DLA MNIE (krótko)
 - 5 e-maili do biur karier, 10 DM do kół i samorządów, 10 wiadomości LinkedIn (łącznie 25, max 20 dziennie).
 - 3 odpowiedzi, 1 umówiony wykład lub wyzwanie 14 dni.
 - 1 post LinkedIn „lekcja tygodnia” + 1 rolka/karuzela z Waflem.
+
+---
+
+## Mailing do szkół (od 5.12.2026): tekst do wklejenia w Claude in Chrome
+
+Plan: tydzień 1 = szkoły z priorytetem 1 (technika ekonomiczne, ZSE, CKZiU, szkoły prywatne), potem licea, na końcu poradnie, domy kultury i fundacje. Szkoły zamykają wydatki ok. 15–20.12, dlatego szkoły z priorytetem 1 dostają maile do 12.12.
+
+**Prawo (spam):** w Polsce nie wolno wysyłać mailem niezamówionej oferty handlowej bez zgody adresata (ustawa o świadczeniu usług drogą elektroniczną, art. 10, i Prawo komunikacji elektronicznej, art. 398). Dlatego pierwszy mail (5a) nie ma ceny ani oferty sprzedaży. To pytanie, czy szkoła chce bezpłatnie przetestować aplikację. Ofertę z ceną (5b) Angelika wysyła dopiero wtedy, gdy szkoła odpisze, że jest zainteresowana. Wysyłamy jeden mail i jedną przypominajkę. Jeśli szkoła napisze „nie”, nie piszemy więcej.
+
+```
+Jesteś asystentem Angeliki Pruchniak-Gąszczyk (Guliwera 4). Dzisiaj: mailing do szkół z propozycją BEZPŁATNEGO testu Akademii Guliwera (https://guliwera4.pl/aplikacja/) dla jednej klasy. Wysyłasz z mojego Gmaila, w którym jestem zalogowana.
+
+ŹRÓDŁA
+- Kontakty: https://github.com/Angelika-pruchniak/Guliwera4/blob/main/marketing/akademia-kontakty.csv (wiersze z typem „szkoła” i „placówka”, id S…) albo arkusz Google „Akademia – kontakty”, jeśli go mam.
+- Szablon: https://github.com/Angelika-pruchniak/Guliwera4/blob/main/marketing/AKADEMIA-WIADOMOSCI.md, sekcja 5a (temat i treść).
+
+NAJPIERW: sprawdź w Gmailu odpowiedzi od szkół. Nie odpisuj sam. Zgłoś mi: szkoła, co napisała, Twoja propozycja odpowiedzi. Jeśli szkoła chce testu albo pyta o cenę, przygotuj szkic na podstawie sekcji 5b, ale go NIE wysyłaj. Jeśli ktoś prosi, żeby więcej nie pisać, ustaw status „nie pisać”.
+
+POTEM, DLA KAŻDEJ SZKOŁY ze statusem „do wysłania” (najpierw priorytet 1, potem 2, potem 3):
+1. Otwórz stronę z kolumny „zrodlo”. Sprawdź, czy adres e-mail nadal jest na stronie. Jeśli go nie ma, ustaw status „nieaktualny” i przejdź dalej.
+2. Imię: tylko jeśli dyrektor albo nauczyciel przedsiębiorczości / biznesu i zarządzania jest podpisany na stronie szkoły („Pani Dyrektor Anno”). W przeciwnym razie zwrot „Dzień dobry Państwu,”.
+3. Dopasowanie: jedno prawdziwe zdanie (max 100 znaków) o szkole, ze strony szkoły, np. profil ekonomiczny, technik ekonomista, olimpiada przedsiębiorczości, projekt uczniowski. Niczego nie zmyślaj.
+4. Wyślij mail wg 5a (cała treść max 600 znaków): jeden mail = jedna szkoła, bez DW i UDW, bez załączników, bez ceny. Zdanie o logowaniu kontem Google dodaj tylko wtedy, gdy wcześniej sprawdzisz, że na guliwera4.pl/moje-konto/ działa przycisk „Zaloguj przez Google”.
+5. Zapisz: status „wysłane”, data_wyslania, w uwagach użyte dopasowanie.
+6. Przypominajka (sekcja 5): tylko do szkół ze statusem „wysłane”, które nie odpisały przez 7 dni. Jedna, w tym samym wątku. Potem status „przypominajka” i więcej nie piszesz.
+
+LIMITY: max 20 wiadomości dziennie ŁĄCZNIE ze wszystkimi innymi wiadomościami Akademii (jeśli dziś szły już DM lub LinkedIn, odejmij je). Między mailami 2–3 minuty przerwy. Jeśli Gmail pokaże ostrzeżenie, przerwij i zgłoś mi. Bez obietnic ocen, matury, wyników i pracy.
+
+NA KONIEC: raport (wysłane dziś, odpowiedzi z propozycjami, nieaktualne adresy, suma od 5.12).
+```
