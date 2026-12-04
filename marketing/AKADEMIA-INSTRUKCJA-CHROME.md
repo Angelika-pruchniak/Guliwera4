@@ -29,6 +29,8 @@ a) Otwórz adres z kolumny „zrodlo” lub profil; sprawdź, czy kontakt jest a
 b) Znajdź imię osoby podpisanej publicznie (np. prezes koła, podpis biura). Jeśli brak – „Dzień dobry” / „Cześć”.
 c) Napisz jedno zdanie dopasowania (max 100 znaków) na podstawie tego, co widzisz na ich stronie lub w ostatnich postach. Nie zmyślaj.
 d) Wybierz szablon: biuro karier → 1 (e-mail z Gmaila), koło naukowe → 2 (DM IG/FB lub e-mail), samorząd → 3, HR / właściciel MŚP na LinkedIn → 4.
+   Szkoła / placówka (typ „szkoła”) → 5a (e-mail z Gmaila, adres tylko z publicznej strony szkoły, bez ceny).
+   Zdanie o logowaniu kontem Google dodaj tylko, jeśli przed wysyłką sprawdziłeś, że na guliwera4.pl/moje-konto/ działa przycisk „Zaloguj przez Google”.
 e) Cała wiadomość max 600 znaków. Sprawdź literówki i polskie znaki.
 f) Wyślij. Zapisz w arkuszu: status „wysłane”, data_wyslania (dziś), w uwagach dopasowanie, którego użyłeś.
 

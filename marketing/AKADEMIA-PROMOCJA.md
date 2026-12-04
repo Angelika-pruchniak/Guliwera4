@@ -13,6 +13,7 @@ Wysyłka wiadomości: Claude in Chrome na komputerze Angeliki, z jej kont (Gmail
 1. **Studenci ostatnich lat** zarządzania, ekonomii, finansów i inżynierii (Lublin: UMCS, KUL, Politechnika Lubelska, Uniwersytet Przyrodniczy, WSEI).
 2. **Świeżo awansowani kierownicy i liderzy zespołów** (pierwsze 1–2 lata na stanowisku).
 3. **HR i właściciele małych firm**: Akademia jako darmowe narzędzie onboardingowe dla nowych kierowników (furtka do warsztatu dla firmy).
+4. **Szkoły i placówki edukacyjne** (od 4.12, pomysł Angeliki): koniec roku = planowanie wydatków na 2027 i budżety do wydania. Szczegóły w sekcji „Szkoły i placówki” niżej.
 
 ## Kanały i rytm (gdzie i jak)
 | Kanał | Do kogo | Jak | Ile tygodniowo |
@@ -38,3 +39,30 @@ Wysyłka wiadomości: Claude in Chrome na komputerze Angeliki, z jej kont (Gmail
 
 ## Liczymy co tydzień (do poniedziałkowego raportu)
 Wysłane wiadomości, odpowiedzi, umówione wykłady, nowe konta w Akademii, konta ze zgodą na maile.
+
+## Szkoły i placówki (od 4.12.2026)
+Na początek Lublin i województwo lubelskie. Kontakty tylko z publicznych stron placówek (adres sekretariatu lub szkoły, imię dyrektora/nauczyciela tylko jeśli jest na stronie).
+
+**Do kogo:**
+- szkoły średnie z przedmiotem „biznes i zarządzanie” (dawniej podstawy przedsiębiorczości) – dyrektor lub nauczyciel przedmiotu,
+- szkoły prywatne (licea, technika),
+- technika ekonomiczne i zespoły szkół ekonomicznych,
+- centra kształcenia zawodowego (CKZ) i ustawicznego (CKU),
+- poradnie psychologiczno-pedagogiczne i szkolne biura karier / doradcy zawodowi,
+- domy kultury i fundacje edukacyjne (zajęcia dla młodzieży).
+
+**Oferta dla szkoły (do potwierdzenia przez Angelikę):**
+- Licencja dla klasy lub szkoły przez gotowy mechanizm kodów firmowych: wp-admin → Narzędzia → „Akademia: kody firm” (placówka, liczba miejsc, ważność w miesiącach). Uczeń zakłada konto (także kontem Google) i wpisuje kod w Profil → Akademia Pro.
+- Rozliczenie: faktura dla placówki za licencję (sprzedaż poza sklepem, jak Usługi B2B). Dla firm obowiązuje 29 zł netto/os./mies. (AKADEMIA_PRO.md) – **cena dla szkół NIE jest ustalona, nie podajemy jej w wiadomościach**.
+- Dodatkowo: lekcja pokazowa lub warsztat Angeliki (online lub w szkole).
+- Wejście: darmowy test 14 dni dla jednej klasy (kod z limitem miejsc na 14 dni / 1 miesiąc).
+- Bez obietnic wyników (ocen, zdanych egzaminów, pracy). Mówimy o tym, co jest w aplikacji: krótkie lekcje, quizy, seria dni, ścieżki Biznes i AI.
+
+**Pytania do Angeliki (przed pierwszą ofertą):**
+1. Cena licencji dla szkoły: za ucznia/miesiąc, za klasę/rok, czy za całą szkołę? Inna niż 29 zł dla firm?
+2. Czy faktura za licencję ma iść z Guliwera 4 jako usługa edukacyjna (stawka VAT / zwolnienie – do sprawdzenia z księgową)?
+3. Cena i forma lekcji pokazowej / warsztatu dla szkoły (płatna, czy w pakiecie z licencją)?
+4. Czy darmowy test 14 dni to 1 klasa = max 35 miejsc?
+
+**Rytm:** w ramach limitu 20 wiadomości dziennie łącznie; propozycja: 5 e-maili do szkół dziennie w grudniu (do 19.12, przed przerwą świąteczną), potem od 7.01.
+**Cel na grudzień:** 40 e-maili do szkół, 4 odpowiedzi, 2 klasy na teście 14 dni.

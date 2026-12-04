@@ -8,6 +8,7 @@ Zasady dla każdej wiadomości:
 - Każda wiadomość (z wpisanym imieniem i dopasowaniem) ma max 600 znaków.
 - Bez obietnic pracy, awansu i zarobku. Bez nazw dawnych i obecnych pracodawców Angeliki.
 - Link zawsze ten sam: https://guliwera4.pl/aplikacja/
+- Od 4.12 konto w Akademii można założyć też kontem Google. Zdanie „Konto założysz w 10 sekund kontem Google.” dopisujemy TYLKO po sprawdzeniu, że przycisk „Zaloguj przez Google” działa na guliwera4.pl (Moje konto) – działa dopiero po konfiguracji przez Angelikę.
 
 ---
 
@@ -55,6 +56,19 @@ Zasady dla każdej wiadomości:
 > Jeśli to nie jest dobry moment albo nie pasuje do Waszych planów, w porządku – nie będę już przypominać. A jeśli temat jest ciekawy, wystarczy krótka odpowiedź.
 > Pozdrawiam serdecznie,
 > Angelika
+
+## 5a. E-mail do szkoły: dyrektor lub nauczyciel przedsiębiorczości (test 14 dni)
+
+**Temat:** Darmowy test na 14 dni: biznes i AI w 5 minut dziennie dla jednej klasy
+
+> Dzień dobry [Imię / Pani Dyrektor / Panie Dyrektorze],
+> [Dopasowanie – np. profil ekonomiczny, przedmiot biznes i zarządzanie]
+> Stworzyłam Akademię Guliwera – aplikację z 5-minutowymi lekcjami biznesu (zysk, koszty, cele) i AI (promptowanie), z quizami i serią dni. Proponuję darmowy test na 14 dni dla jednej klasy: uczniowie dostają pełny dostęp, a ja chętnie poprowadzę lekcję pokazową.
+> https://guliwera4.pl/aplikacja/
+> Czy mogę przesłać szczegóły?
+> Angelika Pruchniak-Gąszczyk, Guliwera 4
+
+Zasady: adres tylko z publicznej strony szkoły (sekretariat lub podany e-mail nauczyciela/dyrektora); bez ceny (nieustalona); bez obietnic ocen i wyników. Przypominajka: szablon 5, jedna.
 
 ---
 
