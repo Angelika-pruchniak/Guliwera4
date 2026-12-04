@@ -72,6 +72,11 @@ Dlaczego tak:
 **Lubelskie najpierw (od 4.12):** zaczynamy od szkół w Lublinie, potem województwo. Hasło: „z Lublina dla szkół z Lubelszczyzny – wspierajmy się w regionie”. Lekcja w Lublinie bez kosztów dojazdu. **Polecenie w regionie:** szkoła, która poleci Akademię innej szkole z Lubelszczyzny, dostaje dodatkową lekcję 45 min gratis, jeśli polecona szkoła wykupi pakiet.
 **Oferta PDF:** `marketing/Akademia-Guliwera-oferta-dla-szkol.pdf` (źródło do edycji: `marketing/oferta-szkoly/oferta.html`, ważna do 31.01.2027). Dołączamy ją tylko do maila 5b, nigdy do pierwszego maila.
 
+**Gotowość Akademii pod szkoły (sprawdzone 4.12 na guliwera4.pl):**
+- Gotowe: aplikacja działa (/aplikacja/ → logowanie → /akademia/), ścieżki Biznes i AI, kody licencji (Narzędzia → „Akademia: kody firm”), aktywacja Pro, certyfikat.
+- NIE gotowe: (1) przycisk „Zaloguj przez Google” nie wyświetla się na /moje-konto/ – w mailach nie wspominamy o Google; (2) regulamin i polityka prywatności nie mają zapisów o Akademii dla uczniów, osobach poniżej 16 lat i zgodzie rodzica – trzeba dopisać przed pierwszym testem w szkole (czat „Dostęp do strony”); (3) brak panelu nauczyciela; (4) brak działów „Finanse osobiste” i „Pierwsza praca”.
+- Przed pierwszym testem: Angelika tworzy kod testowy (1 miejsce, 1 miesiąc), zakłada nowe konto i sprawdza, czy po wpisaniu kodu otwierają się działy Pro.
+
 **Jak sprzedajemy (krok po kroku):**
 1. E-mail 5a → test 14 dni (kod: wp-admin → Narzędzia → „Akademia: kody firm”, placówka = nazwa szkoły, miejsca 36, ważność 1 miesiąc).
 2. Po 10 dniach testu: e-mail 5b z ofertą (Angelika wysyła sama).
