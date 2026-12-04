@@ -58,7 +58,7 @@ Szkoły myślą w kwotach brutto (publiczna szkoła nie odlicza VAT), więc w of
 | Pakiet | Co zawiera | Cena brutto | Netto (+23% VAT) | Na ucznia |
 |---|---|---|---|---|
 | **Test** | 1 klasa (do 35 osób + nauczyciel), pełny dostęp Pro na 14 dni (kod na 1 miesiąc), 30 min lekcji pokazowej online | 0 zł | 0 zł | – |
-| **Klasa** | do 35 uczniów + nauczyciel, Pro do 31.08.2027, raport postępów klasy co miesiąc (z panelu kodów), certyfikaty ukończenia | 1 500 zł | 1 219,51 zł | ok. 43 zł / rok szkolny |
+| **Klasa** | do 35 uczniów + nauczyciel, Pro do 31.08.2027, certyfikaty ukończenia | 1 500 zł | 1 219,51 zł | ok. 43 zł / rok szkolny |
 | **Klasa + lekcja** | pakiet Klasa + lekcja Angeliki 45 min (w szkole w Lublinie lub online) | 2 200 zł | 1 788,62 zł | ok. 63 zł |
 | **Szkoła** | do 5 klas (175 uczniów) + nauczyciele, Pro do 31.08.2027, warsztat 90 min dla uczniów lub nauczycieli | 4 900 zł | 3 983,74 zł | ok. 28 zł |
 | Dodatkowa lekcja / warsztat | 45 min / 90 min, Lublin lub online (poza Lublinem + dojazd 1 zł/km) | 600 / 1 000 zł | 487,80 / 813,01 zł | – |

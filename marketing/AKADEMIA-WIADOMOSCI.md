@@ -75,7 +75,7 @@ Zasady: adres tylko z publicznej strony szkoły (sekretariat lub podany e-mail n
 **Temat:** Akademia Guliwera dla [nazwa szkoły] – oferta do 31.08.2027
 
 > Dzień dobry [Imię],
-> dziękuję za test w klasie [klasa]. [Jedno zdanie o tym, jak poszło – tylko prawdziwe dane z panelu, np. „14 osób ma serię 7+ dni”.]
+> dziękuję za test w klasie [klasa]. [Jedno zdanie o tym, jak poszło – tylko to, co powiedział nauczyciel lub uczniowie, bez zmyślonych liczb.]
 > Jeśli chcą Państwo kontynuować, proponuję:
 > • Klasa (do 35 uczniów + nauczyciel, dostęp do 31.08.2027): 1 500 zł brutto
 > • Klasa + lekcja 45 min: 2 200 zł brutto (przy zamówieniu do [data: koniec testu + 7 dni] lekcja gratis)
