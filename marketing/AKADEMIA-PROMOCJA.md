@@ -69,6 +69,9 @@ Dlaczego tak:
 - **Termin jako argument:** licencja ważna do 31.08.2027 niezależnie od daty zakupu – kupując w grudniu, szkoła dostaje 9 miesięcy. Grudzień: szkoły publiczne zamykają wydatki budżetowe zwykle do ok. 15–20.12 – oferty wysyłamy do 12.12.
 - **Rabat za szybką decyzję:** zamówienie w ciągu 7 dni od końca testu → lekcja 45 min gratis do pakietu Klasa (czyli Klasa + lekcja za 1 500 zł).
 
+**Lubelskie najpierw (od 4.12):** zaczynamy od szkół w Lublinie, potem województwo. Hasło: „z Lublina dla szkół z Lubelszczyzny – wspierajmy się w regionie”. Lekcja w Lublinie bez kosztów dojazdu. **Polecenie w regionie:** szkoła, która poleci Akademię innej szkole z Lubelszczyzny, dostaje dodatkową lekcję 45 min gratis, jeśli polecona szkoła wykupi pakiet.
+**Oferta PDF:** `marketing/Akademia-Guliwera-oferta-dla-szkol.pdf` (źródło do edycji: `marketing/oferta-szkoly/oferta.html`, ważna do 31.01.2027). Dołączamy ją tylko do maila 5b, nigdy do pierwszego maila.
+
 **Jak sprzedajemy (krok po kroku):**
 1. E-mail 5a → test 14 dni (kod: wp-admin → Narzędzia → „Akademia: kody firm”, placówka = nazwa szkoły, miejsca 36, ważność 1 miesiąc).
 2. Po 10 dniach testu: e-mail 5b z ofertą (Angelika wysyła sama).
