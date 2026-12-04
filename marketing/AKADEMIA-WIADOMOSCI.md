@@ -63,12 +63,25 @@ Zasady dla każdej wiadomości:
 
 > Dzień dobry [Imię / Pani Dyrektor / Panie Dyrektorze],
 > [Dopasowanie – np. profil ekonomiczny, przedmiot biznes i zarządzanie]
-> Stworzyłam Akademię Guliwera – aplikację z 5-minutowymi lekcjami biznesu (zysk, koszty, cele) i AI (promptowanie), z quizami i serią dni. Proponuję darmowy test na 14 dni dla jednej klasy: uczniowie dostają pełny dostęp, a ja chętnie poprowadzę lekcję pokazową.
+> Stworzyłam Akademię Guliwera – aplikację z 5-minutowymi lekcjami biznesu (zysk, koszty, cele) i AI (promptowanie), z quizami i serią dni. Proponuję darmowy test na 14 dni dla jednej klasy: uczniowie dostają pełny dostęp, a ja prowadzę 30-minutową lekcję pokazową online.
 > https://guliwera4.pl/aplikacja/
 > Czy mogę przesłać szczegóły?
 > Angelika Pruchniak-Gąszczyk, Guliwera 4
 
-Zasady: adres tylko z publicznej strony szkoły (sekretariat lub podany e-mail nauczyciela/dyrektora); bez ceny (nieustalona); bez obietnic ocen i wyników. Przypominajka: szablon 5, jedna.
+Zasady: adres tylko z publicznej strony szkoły (sekretariat lub podany e-mail nauczyciela/dyrektora); w pierwszym mailu bez ceny (cena dopiero w 5b); bez obietnic ocen i wyników; najlepiej klasy 16+ (RODO, patrz AKADEMIA-PROMOCJA.md). Przypominajka: szablon 5, jedna.
+
+## 5b. Oferta po teście (wysyła Angelika sama, ok. 10. dnia testu)
+
+**Temat:** Akademia Guliwera dla [nazwa szkoły] – oferta do 31.08.2027
+
+> Dzień dobry [Imię],
+> dziękuję za test w klasie [klasa]. [Jedno zdanie o tym, jak poszło – tylko prawdziwe dane z panelu, np. „14 osób ma serię 7+ dni”.]
+> Jeśli chcą Państwo kontynuować, proponuję:
+> • Klasa (do 35 uczniów + nauczyciel, dostęp do 31.08.2027): 1 500 zł brutto
+> • Klasa + lekcja 45 min: 2 200 zł brutto (przy zamówieniu do [data: koniec testu + 7 dni] lekcja gratis)
+> • Szkoła (do 5 klas + warsztat 90 min): 4 900 zł brutto
+> Faktura VAT. Wystarczy odpisać z danymi do faktury (nabywca i odbiorca). Ofertę w PDF dołączam.
+> Angelika Pruchniak-Gąszczyk, Guliwera 4
 
 ---
 

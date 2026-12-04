@@ -51,18 +51,40 @@ Na początek Lublin i województwo lubelskie. Kontakty tylko z publicznych stron
 - poradnie psychologiczno-pedagogiczne i szkolne biura karier / doradcy zawodowi,
 - domy kultury i fundacje edukacyjne (zajęcia dla młodzieży).
 
-**Oferta dla szkoły (do potwierdzenia przez Angelikę):**
-- Licencja dla klasy lub szkoły przez gotowy mechanizm kodów firmowych: wp-admin → Narzędzia → „Akademia: kody firm” (placówka, liczba miejsc, ważność w miesiącach). Uczeń zakłada konto (także kontem Google) i wpisuje kod w Profil → Akademia Pro.
-- Rozliczenie: faktura dla placówki za licencję (sprzedaż poza sklepem, jak Usługi B2B). Dla firm obowiązuje 29 zł netto/os./mies. (AKADEMIA_PRO.md) – **cena dla szkół NIE jest ustalona, nie podajemy jej w wiadomościach**.
-- Dodatkowo: lekcja pokazowa lub warsztat Angeliki (online lub w szkole).
-- Wejście: darmowy test 14 dni dla jednej klasy (kod z limitem miejsc na 14 dni / 1 miesiąc).
-- Bez obietnic wyników (ocen, zdanych egzaminów, pracy). Mówimy o tym, co jest w aplikacji: krótkie lekcje, quizy, seria dni, ścieżki Biznes i AI.
+**Oferta dla szkoły (zatwierdzona przez Angelikę 4.12, ceny wyliczone przez czat Akademii):**
 
-**Pytania do Angeliki (przed pierwszą ofertą):**
-1. Cena licencji dla szkoły: za ucznia/miesiąc, za klasę/rok, czy za całą szkołę? Inna niż 29 zł dla firm?
-2. Czy faktura za licencję ma iść z Guliwera 4 jako usługa edukacyjna (stawka VAT / zwolnienie – do sprawdzenia z księgową)?
-3. Cena i forma lekcji pokazowej / warsztatu dla szkoły (płatna, czy w pakiecie z licencją)?
-4. Czy darmowy test 14 dni to 1 klasa = max 35 miejsc?
+Szkoły myślą w kwotach brutto (publiczna szkoła nie odlicza VAT), więc w ofercie podajemy brutto i netto.
+
+| Pakiet | Co zawiera | Cena brutto | Netto (+23% VAT) | Na ucznia |
+|---|---|---|---|---|
+| **Test** | 1 klasa (do 35 osób + nauczyciel), pełny dostęp Pro na 14 dni (kod na 1 miesiąc), 30 min lekcji pokazowej online | 0 zł | 0 zł | – |
+| **Klasa** | do 35 uczniów + nauczyciel, Pro do 31.08.2027, raport postępów klasy co miesiąc (z panelu kodów), certyfikaty ukończenia | 1 500 zł | 1 219,51 zł | ok. 43 zł / rok szkolny |
+| **Klasa + lekcja** | pakiet Klasa + lekcja Angeliki 45 min (w szkole w Lublinie lub online) | 2 200 zł | 1 788,62 zł | ok. 63 zł |
+| **Szkoła** | do 5 klas (175 uczniów) + nauczyciele, Pro do 31.08.2027, warsztat 90 min dla uczniów lub nauczycieli | 4 900 zł | 3 983,74 zł | ok. 28 zł |
+| Dodatkowa lekcja / warsztat | 45 min / 90 min, Lublin lub online (poza Lublinem + dojazd 1 zł/km) | 600 / 1 000 zł | 487,80 / 813,01 zł | – |
+
+Dlaczego tak:
+- **Dla szkoły:** uczeń płaci ok. 43 zł za rok szkolny zamiast 249 zł za Pro indywidualnie (ok. 83% taniej). 1 500 zł to kwota, którą dyrektor zatwierdza z bieżącego budżetu, bez przetargu.
+- **Dla Angeliki:** licencja nie kosztuje nic więcej (ten sam serwer, kody robią się w minutę). Pakiet Klasa = 1 500 zł brutto bez godziny pracy poza pierwszym mailem, a lekcja 45 min za 700 zł brutto różnicy. 2 klasy w grudniu = 3 000–4 400 zł brutto. Firmy zostają przy 29 zł netto/os./mies. (szkoła ma niższą cenę, bo to rok szkolny i grupa 35 osób – nie podajemy cennika szkół firmom).
+- **Termin jako argument:** licencja ważna do 31.08.2027 niezależnie od daty zakupu – kupując w grudniu, szkoła dostaje 9 miesięcy. Grudzień: szkoły publiczne zamykają wydatki budżetowe zwykle do ok. 15–20.12 – oferty wysyłamy do 12.12.
+- **Rabat za szybką decyzję:** zamówienie w ciągu 7 dni od końca testu → lekcja 45 min gratis do pakietu Klasa (czyli Klasa + lekcja za 1 500 zł).
+
+**Jak sprzedajemy (krok po kroku):**
+1. E-mail 5a → test 14 dni (kod: wp-admin → Narzędzia → „Akademia: kody firm”, placówka = nazwa szkoły, miejsca 36, ważność 1 miesiąc).
+2. Po 10 dniach testu: e-mail 5b z ofertą (Angelika wysyła sama).
+3. Zamówienie mailem od dyrektora (wystarczy e-mail z danymi do faktury) → faktura → nowy kod na liczbę miejsc do 31.08.2027.
+
+## Prawo i faktury: szkoły (sprawdzone 4.12.2026, do potwierdzenia przez księgową)
+To jest rozpoznanie, nie porada podatkowa. Przed pierwszą fakturą dla szkoły Angelika pokazuje ten punkt księgowej.
+
+1. **VAT licencji: 23%.** Dostęp do aplikacji z lekcjami działającymi automatycznie (bez nauczyciela na żywo) to usługa świadczona drogą elektroniczną. Zwolnienia z art. 43 ust. 1 ustawy o VAT nie pasują: pkt 26 dotyczy tylko szkół, placówek i uczelni z systemu oświaty jako sprzedawców; pkt 28 – prywatnych lekcji nauczyciela i nauki języków obcych; pkt 29 – kształcenia zawodowego (m.in. finansowanego w min. 70% ze środków publicznych), a lekcje biznesu w liceum nie są kształceniem zawodowym. Dlatego ceny liczymy z 23% VAT.
+2. **VAT lekcji / warsztatu Angeliki: domyślnie 23%.** Wyjątek do sprawdzenia z księgową: warsztat dla CKZ, CKU lub technikum w ramach kształcenia zawodowego, finansowany w min. 70% ze środków publicznych (np. projekt unijny) – może być zwolniony (art. 43 ust. 1 pkt 29 lit. c); wtedy szkoła daje pisemne oświadczenie o źródle finansowania. Bez takiego oświadczenia – 23%.
+3. **Bez przetargu.** Zamówienia poniżej 130 000 zł netto nie podlegają ustawie Prawo zamówień publicznych. Szkoła stosuje swój regulamin – często prosi o ofertę na piśmie (PDF z cenami z tabeli wyżej) i czasem o porównanie z 2 innymi ofertami. Mamy gotową ofertę w PDF, żeby dyrektor mógł ją dołączyć.
+4. **Dane do faktury szkoły publicznej:** zwykle **Nabywca:** jednostka samorządu (np. Gmina Lublin, NIP gminy), **Odbiorca:** szkoła (nazwa, adres). Zawsze prosimy szkołę o dokładne dane do faktury – nie zgadujemy. Szkoły prywatne i fundacje: nabywcą jest sama placówka. Faktura przez KSeF (jeśli Guliwera 4 jest już w obowiązku KSeF – sprawdzić z księgową).
+5. **RODO i uczniowie.** Konta zakładają sami uczniowie, więc szkoła nie przekazuje nam danych (nie potrzeba umowy powierzenia, Guliwera 4 jest administratorem kont). Ale: dla usług internetowych dla dzieci poniżej 16 lat, gdy podstawą jest zgoda, potrzebna jest zgoda rodzica (art. 8 RODO, w Polsce granica 16 lat). Dlatego: (a) pakiety szkolne kierujemy do klas, w których uczniowie mają co najmniej 16 lat (2–4 klasa liceum/technikum, CKZ, CKU), albo (b) dla młodszych nauczyciel zbiera zgody rodziców na naszym formularzu; (c) uczniom poniżej 16 lat nie wysyłamy żadnych maili marketingowych. Regulamin i polityka prywatności Akademii muszą o tym mówić – zadanie dla czatu „Dostęp do strony”.
+6. **Bez obietnic wyników** (ocen, matury, pracy) – w ofercie tylko to, co jest w aplikacji.
+
+Źródła: art. 43 ust. 1 pkt 26, 28, 29 ustawy o VAT; art. 7 rozporządzenia wykonawczego Rady (UE) 282/2011 (usługi elektroniczne); art. 2 ust. 1 pkt 1 Pzp (próg 130 000 zł); art. 8 RODO; omówienia: ifirma.pl/blog/uslugi-szkoleniowe-online-a-vat, poradnikprzedsiebiorcy.pl (usługi edukacyjne online a VAT), interpretacja ogólna MF o kształceniu zawodowym, uodo.gov.pl (poradnik RODO dla szkół).
 
 **Rytm:** w ramach limitu 20 wiadomości dziennie łącznie; propozycja: 5 e-maili do szkół dziennie w grudniu (do 19.12, przed przerwą świąteczną), potem od 7.01.
 **Cel na grudzień:** 40 e-maili do szkół, 4 odpowiedzi, 2 klasy na teście 14 dni.
