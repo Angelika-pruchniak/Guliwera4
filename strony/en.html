@@ -1,0 +1,147 @@
+<!-- wp:html -->
+<style>@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Caveat:wght@600&display=swap');
+:root{--krem:#FFF6EE;--koral:#FF6B3D;--koral-ciemny:#E8512A;--roz-jasny:#FFD9E4;--liliowy-jasny:#EDE5FB;--zolty:#FFC84A;--atrament:#3A2340;--atrament-60:#7A6580}
+html,body{overflow-x:hidden}body{background:var(--krem)}
+.gk{width:100vw;max-width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);background:var(--krem);color:var(--atrament);font-family:"DM Sans",system-ui,sans-serif;font-size:18px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.gk *{box-sizing:border-box}.gk h1,.gk h2,.gk h3{font-family:"Fraunces",Georgia,serif;font-weight:600;line-height:1.1;letter-spacing:-.015em;margin:0;color:var(--atrament)}
+.gk p{margin:0 0 1em}.gk a{color:inherit}
+.gk .wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,5vw,56px)}
+.gk .sekcja{padding:clamp(52px,7vw,96px) 0}
+.gk .pisane{font-family:"Caveat",cursive;font-weight:600;font-size:clamp(24px,3vw,32px);color:var(--koral-ciemny);line-height:1.2;display:block}
+.gk .zakres{position:relative;display:inline-block;z-index:1}.gk .zakres::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.06em;height:.3em;background:var(--zolty);z-index:-1;border-radius:40% 60% 55% 45%/60% 50% 50% 40%}
+.gk .nav{position:sticky;top:0;z-index:60;background:rgba(255,246,238,.95);backdrop-filter:blur(10px)}
+.gk .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.gk .znak{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:"Fraunces",serif;font-weight:600;font-size:19px;line-height:1.1}
+.gk .znak small{display:block;font-family:"DM Sans",sans-serif;font-weight:400;font-size:12px;color:var(--atrament-60)}
+.gk .menu{display:flex;gap:20px;list-style:none;margin:0;padding:0;font-size:15.5px;font-weight:500;flex-wrap:wrap}
+.gk .menu a{text-decoration:none;border-bottom:2.5px solid transparent;padding-bottom:2px}.gk .menu a:hover{border-bottom-color:var(--koral)}
+.gk .jezyk{font-size:14px;font-weight:700;text-decoration:none;border:2px solid var(--atrament);border-radius:999px;padding:5px 12px}
+.gk .btn{display:inline-block;font-size:16px;font-weight:700;padding:14px 26px;border-radius:999px;text-decoration:none;border:2.5px solid var(--atrament);background:var(--atrament);color:#fff!important}
+.gk .btn:hover{background:var(--koral-ciemny);border-color:var(--koral-ciemny)}
+.gk .btn-obrys{background:transparent;color:var(--atrament)!important}.gk .btn-obrys:hover{color:#fff!important}
+.gk .hero{position:relative;overflow:hidden;padding:clamp(36px,6vw,80px) 0}
+.gk .hero::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:var(--roz-jasny);right:-170px;top:-170px}
+.gk .hero .wrap{position:relative}
+.gk .siatka{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px);align-items:center}
+.gk .hero h1{font-size:clamp(36px,5.4vw,64px);margin-top:8px;max-width:16ch}
+.gk .lead{font-size:clamp(18px,2vw,21px);color:var(--atrament-60);max-width:50ch;margin-top:20px}
+.gk .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.gk .portret{aspect-ratio:4/5;border-radius:250px 250px 24px 24px;overflow:hidden;margin:0;background:var(--roz-jasny);box-shadow:0 24px 50px rgba(58,35,64,.15)}
+.gk .portret img{width:100%;height:100%;object-fit:cover;display:block}
+.gk h2{font-size:clamp(30px,4.2vw,46px);margin-top:6px}
+.gk .intro{max-width:60ch;color:var(--atrament-60);margin-top:16px}
+.gk .karty{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.gk .karta{background:#fff;border-radius:22px;padding:26px}.gk .karta h3{font-size:22px;margin-bottom:8px}.gk .karta p{font-size:16.5px;margin:0;color:var(--atrament-60)}
+.gk .projekt{background:#fff}.gk #about .karta{background:var(--krem)}
+.gk .fakty{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:30px 0}
+.gk .fakt{background:var(--krem);border-radius:18px;padding:18px 20px}.gk .fakt b{display:block;font-family:"Fraunces",serif;font-weight:600;font-size:24px}.gk .fakt span{font-size:14.5px;color:var(--atrament-60)}
+.gk .dwie{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px)}
+.gk .dwie h3{font-size:24px;margin-bottom:10px}.gk .dwie ul{margin:0;padding-left:20px}.gk .dwie li{margin-bottom:6px}.gk .dwie li::marker{color:var(--koral)}
+.gk .kroki{list-style:none;padding:0;margin:28px 0 0;counter-reset:k}.gk .kroki li{counter-increment:k;position:relative;padding-left:46px;margin-bottom:14px}
+.gk .kroki li::before{content:counter(k);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--zolty);font-weight:700;text-align:center;line-height:30px;font-size:15px}
+.gk .uwaga{font-size:14.5px;color:var(--atrament-60)}
+.gk .kontakt{background:var(--liliowy-jasny);border-radius:28px;padding:clamp(28px,5vw,52px);display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+.gk .stopka{padding:36px 0;font-size:14px;color:var(--atrament-60)}.gk .stopka .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid rgba(58,35,64,.12);padding-top:20px}.gk .stopka a{text-decoration:none}
+@media(max-width:880px){.gk .siatka,.gk .dwie,.gk .kontakt{grid-template-columns:1fr}.gk .karty{grid-template-columns:1fr}.gk .fakty{grid-template-columns:1fr 1fr}.gk .portret{max-width:360px}.gk .fakt b{font-size:20px}}
+</style>
+<div class="gk" lang="en">
+<header class="nav"><div class="wrap">
+  <a class="znak" href="https://guliwera4.pl/en/"><img src="https://guliwera4.pl/wp-content/uploads/2026/11/guliwera4-ikona.png" alt="" width="42" height="42"><span>Angelika Pruchniak-Gąszczyk<small>strategy, digital products and good humour</small></span></a>
+  <ul class="menu">
+    <li><a href="#about">About</a></li>
+    <li><a href="#akademia">Akademia</a></li>
+    <li><a href="#erasmus">Erasmus+ 2027</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="jezyk" href="https://guliwera4.pl/" hreflang="pl" title="Wersja polska">PL</a>
+</div></header>
+
+<section class="hero"><div class="wrap"><div class="siatka">
+  <div>
+    <span class="pisane">hello, I'm Angelika</span>
+    <h1>Strategy, money and AI skills in <span class="zakres">5 minutes a day</span></h1>
+    <p class="lead">Guliwera 4 is my company in Lublin, Poland. I help small businesses and young managers plan with numbers, and I build short daily lessons that make business basics easy to learn.</p>
+    <div class="cta"><a class="btn" href="#erasmus">Erasmus+ partnership 2027</a><a class="btn btn-obrys" href="#contact">Contact</a></div>
+  </div>
+  <figure class="portret"><img src="https://guliwera4.pl/wp-content/uploads/2026/11/angelika-pruchniak-gaszczyk-jasny-garnitur.jpg" alt="Angelika Pruchniak-Gąszczyk"></figure>
+</div></div></section>
+
+<section class="sekcja" id="about" style="background:#fff"><div class="wrap">
+  <span class="pisane">about me</span>
+  <h2>Big strategies turned into a clear route</h2>
+  <p class="intro">For more than ten years I have taken new products from idea to market for corporations and technology companies. Now I turn proven methods into short lessons and simple tools for people who run, or will soon run, a small business.</p>
+  <div class="karty">
+    <div class="karta"><h3>Vocational schools</h3><p>Three years in marketing for Cosinus, a Polish network of vocational and post-secondary schools. I know how these schools and their students work.</p></div>
+    <div class="karta"><h3>Young entrepreneurs</h3><p>Youth Business Poland: accelerator alumna, and a mentor to young founders since 2022.</p></div>
+    <div class="karta"><h3>Small businesses</h3><p>Strategy sessions and workshops for company owners and teams, with a plan that fits on one page.</p></div>
+  </div>
+</div></section>
+
+<section class="sekcja" id="akademia"><div class="wrap siatka">
+  <div>
+    <span class="pisane">my learning app</span>
+    <h2>Akademia Guliwera</h2>
+    <p class="intro">Daily 5-minute lessons on business basics, money and the responsible use of AI. Learners keep a streak, collect points and move up levels, so the habit sticks. It works in the browser and installs on a phone.</p>
+    <p class="intro">The app is in Polish. Schools and training institutions in Poland can get licences for their students.</p>
+    <div class="cta"><a class="btn btn-obrys" href="https://guliwera4.pl/aplikacja/" hreflang="pl">See the app (in Polish)</a></div>
+  </div>
+  <div class="karty" style="grid-template-columns:1fr;margin-top:0">
+    <div class="karta"><h3>5 minutes</h3><p>One short lesson a day, with a quick exercise at the end.</p></div>
+    <div class="karta"><h3>Business, money, AI</h3><p>Pricing, budgets, planning, and how to use AI tools wisely at work.</p></div>
+  </div>
+</div></section>
+
+<section class="sekcja projekt" id="erasmus"><div class="wrap">
+  <span class="pisane">looking for a partner</span>
+  <h2>Erasmus+ 2027: Business &amp; AI in 5 Minutes</h2>
+  <p class="intro">I am preparing a Small-scale Partnership in vocational education (KA210-VET) for the 2027 call. I am inviting two partner schools, one in Poland and one from another Erasmus+ country, to build open micro-lessons together.</p>
+  <div class="fakty">
+    <div class="fakt"><b>KA210-VET</b><span>Small-scale Partnership</span></div>
+    <div class="fakt"><b>18 months</b><span>September 2027 – February 2029</span></div>
+    <div class="fakt"><b>20 lessons</b><span>open, 5 minutes each</span></div>
+    <div class="fakt"><b>9 March 2027</b><span>application deadline</span></div>
+  </div>
+  <div class="dwie">
+    <div>
+      <h3>What we will create</h3>
+      <ul>
+        <li>20 open micro-lessons on business basics, personal finance and responsible AI, in Polish, English and the partner's language</li>
+        <li>A teacher guide for vocational subjects</li>
+        <li>A classroom pilot in both countries, with a short test before and after</li>
+        <li>A pilot report and a local event in each country</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What a partner school does</h3>
+      <ul>
+        <li>Names 1–2 teachers to co-create and test the lessons</li>
+        <li>Runs the pilot with 1–2 classes in spring 2028</li>
+        <li>Adapts the lessons into its language</li>
+        <li>Joins short online calls; hosts one partner meeting</li>
+        <li>Receives its share of the Erasmus+ lump sum for this work</li>
+      </ul>
+    </div>
+  </div>
+  <ol class="kroki">
+    <li><b>By 31 January 2027:</b> write to me and we will have a 30-minute online call. I will send you a two-page project idea.</li>
+    <li><b>By 15 February 2027:</b> school profile and the signed partner form.</li>
+    <li><b>9 March 2027:</b> I submit the application to the Polish National Agency (FRSE).</li>
+  </ol>
+  <p class="uwaga">All materials made in the project will be published under an open licence, as Erasmus+ requires. Funding depends on the National Agency's decision.</p>
+</div></section>
+
+<section class="sekcja" id="contact"><div class="wrap"><div class="kontakt">
+  <div>
+    <span class="pisane">let's talk</span>
+    <h2>Write to me in English or Polish</h2>
+    <p class="intro" style="color:var(--atrament)">Angelika Pruchniak-Gąszczyk · Guliwera 4 · ul. Guliwera 4, Lublin, Poland</p>
+  </div>
+  <div class="cta" style="margin-top:0"><a class="btn" href="mailto:kontakt@guliwera4.pl?subject=Erasmus%2B%20partnership%202027">kontakt@guliwera4.pl</a><a class="btn btn-obrys" href="https://www.linkedin.com/company/guliwera-4/" target="_blank" rel="noopener">LinkedIn</a></div>
+</div></div></section>
+
+<footer class="stopka"><div class="wrap">
+  <span>© 2026 Angelika Pruchniak-Gąszczyk · Guliwera 4 · Lublin, Poland · NIP 9462713420</span>
+  <span><a href="https://guliwera4.pl/" hreflang="pl">Polska wersja strony</a> · <a href="https://guliwera4.pl/polityka-prywatnosci/" hreflang="pl">Privacy policy (PL)</a></span>
+</div></footer>
+</div>
+<!-- /wp:html -->
