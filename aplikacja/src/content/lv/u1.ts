@@ -2,65 +2,65 @@ import type { UnitTr } from '../tlumaczenia'
 
 // u1: Język pieniędzy – tłumaczenie LV. Źródło: kurs.ts.
 export default {
-  title: "Język pieniędzy",
-  subtitle: "Przychód, zysk, EBITDA, OPEX i CAPEX",
+  title: "Naudas valoda",
+  subtitle: "Ieņēmumi, peļņa, EBITDA, OPEX un CAPEX",
   lessons: {
     u1l1: {
-      title: "Przychód, koszt, zysk",
+      title: "Ieņēmumi, izmaksas, peļņa",
       items: [
-        { kind: 'teach', title: "Trzy słowa, które musisz znać", body: [
-          "Przychód (ang. revenue) to pieniądze ze sprzedaży, zanim cokolwiek odejmiesz.",
-          "Zysk (ang. profit) to to, co zostaje po odjęciu kosztów.",
-          "Marża pokazuje zysk jako procent przychodu. Dzięki niej porównasz małą kawiarnię z siecią.",
-        ], formula: "Zysk = przychód − koszty\nMarża = zysk ÷ przychód", example: "Kawiarnia sprzedała kawy za 10 000 zł, koszty wyniosły 7 000 zł. Zysk: 3 000 zł, marża: 30%." },
-        { kind: 'choice', q: "Kawiarnia: przychody 20 000 zł, koszty 15 000 zł. Ile wynosi zysk?", options: ["5 000 zł","35 000 zł","15 000 zł","20 000 zł"], explain: "Zysk = 20 000 − 15 000 = 5 000 zł." },
-        { kind: 'choice', q: "Jaka jest marża zysku w tej kawiarni (zysk 5 000 zł, przychód 20 000 zł)?", options: ["25%","75%","5%","33%"], explain: "5 000 ÷ 20 000 = 0,25, czyli 25%." },
-        { kind: 'tf', q: "Przychód i zysk to to samo.", explain: "Przychód to wpływy ze sprzedaży. Zysk zostaje dopiero po odjęciu kosztów." }, // FAŁSZ
-        { kind: 'match', q: "Połącz pojęcie z opisem", pairs: [
-          ["Przychód","Wpływy ze sprzedaży"],
-          ["Koszt","To, co wydajesz, by działać"],
-          ["Zysk","Przychód minus koszty"],
-          ["Marża","Zysk jako % przychodu"],
+        { kind: 'teach', title: "Trīs vārdi, kas tev jāzina", body: [
+          "Ieņēmumi (angliski revenue) ir nauda no pārdošanas, pirms tu kaut ko atņem.",
+          "Peļņa (angliski profit) ir tas, kas paliek pēc izmaksu atņemšanas.",
+          "Marža parāda peļņu procentos no ieņēmumiem. Ar to vari salīdzināt mazu kafejnīcu ar lielu tīklu.",
+        ], formula: "Peļņa = ieņēmumi − izmaksas\nMarža = peļņa ÷ ieņēmumi", example: "Kafejnīca pārdeva kafiju par 10 000 PLN, izmaksas bija 7000 PLN. Peļņa: 3000 PLN, marža: 30 %." },
+        { kind: 'choice', q: "Kafejnīcas ieņēmumi ir 20 000 PLN, izmaksas – 15 000 PLN. Cik liela ir peļņa?", options: ["5000 PLN","35 000 PLN","15 000 PLN","20 000 PLN"], explain: "Peļņa = 20 000 − 15 000 = 5000 PLN." },
+        { kind: 'choice', q: "Kāda ir šīs kafejnīcas peļņas marža (peļņa 5000 PLN, ieņēmumi 20 000 PLN)?", options: ["25 %","75 %","5 %","33 %"], explain: "5000 ÷ 20 000 = 0,25, t. i., 25 %." },
+        { kind: 'tf', q: "Ieņēmumi un peļņa ir viens un tas pats.", explain: "Ieņēmumi ir nauda, kas ienāk no pārdošanas. Peļņa paliek tikai pēc izmaksu atņemšanas." }, // FAŁSZ
+        { kind: 'match', q: "Savieno jēdzienu ar aprakstu", pairs: [
+          ["Ieņēmumi","Nauda, kas ienāk no pārdošanas"],
+          ["Izmaksas","Tas, ko tērē, lai uzņēmums darbotos"],
+          ["Peļņa","Ieņēmumi mīnus izmaksas"],
+          ["Marža","Peļņa kā % no ieņēmumiem"],
         ] },
-        { kind: 'fill', q: "„Revenue” po polsku to ___.", options: ["przychód","zysk","koszt","marża"], explain: "Revenue = przychód (czasem „sprzedaż”). Profit = zysk." },
-        { kind: 'choice', q: "Marża brutto (gross margin) to zysk po odjęciu od przychodu…", options: ["kosztu wytworzenia sprzedanych produktów","wszystkich kosztów i podatków","tylko podatku","wynagrodzeń zarządu"], explain: "Marża brutto = (przychód − koszt sprzedanych towarów, tzw. COGS) ÷ przychód. Pozostałe koszty odejmuje się niżej w rachunku." },
+        { kind: 'fill', q: "Naudu, ko uzņēmums iegūst no pārdošanas, pirms atņemtas izmaksas, sauc par ___.", options: ["ieņēmumiem","peļņu","izmaksām","maržu"], explain: "Ieņēmumi ir nauda no pārdošanas (finanšu pārskatos to bieži sauc par „neto apgrozījumu”). Peļņa ir tas, kas paliek pēc izmaksām." },
+        { kind: 'choice', q: "Bruto peļņas marža (angliski gross margin) ir peļņa, kas paliek, kad no ieņēmumiem atņem…", options: ["pārdoto produktu ražošanas izmaksas","visas izmaksas un nodokļus","tikai nodokļus","valdes atalgojumu"], explain: "Bruto peļņas marža = (ieņēmumi − pārdotās produkcijas ražošanas izmaksas, t. s. COGS) ÷ ieņēmumi. Pārējās izmaksas atņem tālāk peļņas vai zaudējumu aprēķinā." },
       ],
     },
     u1l2: {
-      title: "EBITDA i EBIT",
+      title: "EBITDA un EBIT",
       items: [
-        { kind: 'teach', title: "EBITDA bez tajemnic", body: [
-          "EBITDA to skrót od Earnings Before Interest, Taxes, Depreciation and Amortization, czyli zysk przed odsetkami, podatkami i amortyzacją.",
-          "Pokazuje, ile zarabia sama działalność operacyjna. Pomija sposób finansowania (odsetki), podatki i księgowe rozkładanie inwestycji w czasie (amortyzację).",
-          "EBIT to zysk operacyjny: EBITDA minus amortyzacja.",
-        ], formula: "EBITDA = EBIT + amortyzacja", example: "Przychody 1 000, koszty operacyjne bez amortyzacji 700, czyli EBITDA = 300. Amortyzacja 100, czyli EBIT = 200." },
-        { kind: 'choice', q: "Co oznacza litera „D” w skrócie EBITDA?", options: ["Depreciation, czyli amortyzację środków trwałych","Debt, czyli dług","Dividends, czyli dywidendy","Discount, czyli rabat"], explain: "D = depreciation, A = amortization. Obie litery to amortyzacja: środków trwałych i wartości niematerialnych." },
-        { kind: 'choice', q: "EBIT = 200 tys. zł, amortyzacja = 50 tys. zł. Ile wynosi EBITDA?", options: ["250 tys. zł","150 tys. zł","200 tys. zł","50 tys. zł"], explain: "EBITDA = EBIT + amortyzacja = 200 + 50 = 250 tys. zł." },
-        { kind: 'tf', q: "EBITDA uwzględnia koszty odsetek od kredytu.", explain: "„I” = interest, czyli odsetki. EBITDA liczymy przed odsetkami, więc ich nie odejmuje." }, // FAŁSZ
-        { kind: 'order', q: "Ułóż poziomy zysku od góry rachunku w dół", tokens: ["Przychody","EBITDA","EBIT","Zysk przed opodatkowaniem","Zysk netto"], explain: "Od przychodów odejmujemy koszty operacyjne (EBITDA), potem amortyzację (EBIT), odsetki (zysk przed opodatkowaniem) i podatek (zysk netto)." },
-        { kind: 'choice', q: "Po co inwestorzy często patrzą na EBITDA?", options: ["By porównać wyniki operacyjne firm o różnym zadłużeniu i inwestycjach","Bo to kwota gotówki na koncie","Bo to zysk po podatkach","Bo tak każe ustawa"], explain: "EBITDA ułatwia porównania. Ale to nie gotówka i nie widać w niej potrzeb inwestycyjnych." },
-        { kind: 'tf', q: "Wysoka EBITDA zawsze oznacza, że firma ma dużo gotówki.", explain: "Firma z wysoką EBITDA może dużo wydawać na inwestycje, spłatę długu czy zapasy. Gotówkę widać w przepływach pieniężnych." }, // FAŁSZ
+        { kind: 'teach', title: "EBITDA bez noslēpumiem", body: [
+          "EBITDA ir saīsinājums no Earnings Before Interest, Taxes, Depreciation and Amortization, t. i., peļņa pirms procentiem, nodokļiem, nolietojuma un amortizācijas.",
+          "Tā parāda, cik nopelna pati pamatdarbība. Tā neņem vērā finansēšanas veidu (procentus), nodokļus un ieguldījumu grāmatvedisku sadalīšanu laikā (nolietojumu un amortizāciju).",
+          "EBIT ir pamatdarbības peļņa: EBITDA mīnus nolietojums un amortizācija.",
+        ], formula: "EBITDA = EBIT + nolietojums un amortizācija", example: "Ieņēmumi 1000, pamatdarbības izmaksas bez nolietojuma un amortizācijas 700, tātad EBITDA = 300. Nolietojums un amortizācija 100, tātad EBIT = 200." },
+        { kind: 'choice', q: "Ko nozīmē burts „D” saīsinājumā EBITDA?", options: ["Depreciation – pamatlīdzekļu nolietojums","Debt – parāds","Dividends – dividendes","Discount – atlaide"], explain: "D = depreciation, A = amortization. Abi sadala aktīvu izmaksas laikā: nolietojums attiecas uz materiālajiem pamatlīdzekļiem, amortizācija – uz nemateriālajiem ieguldījumiem." },
+        { kind: 'choice', q: "EBIT = 200 tūkst. PLN, nolietojums un amortizācija = 50 tūkst. PLN. Cik sanāk EBITDA?", options: ["250 tūkst. PLN","150 tūkst. PLN","200 tūkst. PLN","50 tūkst. PLN"], explain: "EBITDA = EBIT + nolietojums un amortizācija = 200 + 50 = 250 tūkst. PLN." },
+        { kind: 'tf', q: "EBITDA aprēķina pēc kredīta procentu atņemšanas.", explain: "„I” = interest, t. i., procenti. EBITDA aprēķina pirms procentiem, tāpēc tos neatņem." }, // FAŁSZ
+        { kind: 'order', q: "Sakārto peļņas līmeņus secībā no peļņas vai zaudējumu aprēķina augšas uz leju", tokens: ["Ieņēmumi","EBITDA","EBIT","Peļņa pirms nodokļiem","Neto peļņa"], explain: "No ieņēmumiem atņem pamatdarbības izmaksas (EBITDA), tad nolietojumu un amortizāciju (EBIT), procentus (peļņa pirms nodokļiem) un nodokli (neto peļņa)." },
+        { kind: 'choice', q: "Kāpēc investori bieži skatās uz EBITDA?", options: ["Lai salīdzinātu pamatdarbības rezultātus uzņēmumiem ar atšķirīgu parādu un ieguldījumu apjomu","Jo tā ir naudas summa bankas kontā","Jo tā ir peļņa pēc nodokļiem","Jo to prasa likums"], explain: "EBITDA atvieglo salīdzināšanu. Taču tā nav nauda, un tajā neredz, cik daudz uzņēmumam jāiegulda." },
+        { kind: 'tf', q: "Augsta EBITDA vienmēr nozīmē, ka uzņēmumam ir daudz naudas.", explain: "Uzņēmums ar augstu EBITDA var daudz tērēt ieguldījumiem, parādu atmaksai vai krājumiem. Naudu redz naudas plūsmas pārskatā." }, // FAŁSZ
       ],
     },
     u1l3: {
-      title: "OPEX i CAPEX",
+      title: "OPEX un CAPEX",
       items: [
-        { kind: 'teach', title: "Wydatek na dziś czy na lata?", body: [
-          "OPEX (operating expenditure) to bieżące wydatki operacyjne: pensje, czynsz, marketing, abonamenty. Od razu trafiają w koszty.",
-          "CAPEX (capital expenditure) to wydatki inwestycyjne na aktywa służące latami: maszyny, budynki, serwery. Trafiają do aktywów i stopniowo „schodzą” w koszty przez amortyzację.",
-        ], example: "Abonament za chmurę to OPEX. Kupno własnej serwerowni to CAPEX." },
-        { kind: 'sort', q: "Do której szuflady?", buckets: ["OPEX","CAPEX"], items: [
-          "Pensje zespołu", // → OPEX
-          "Nowa linia produkcyjna", // → CAPEX
-          "Kampania reklamowa", // → OPEX
-          "Budowa magazynu", // → CAPEX
-          "Rachunek za prąd", // → OPEX
+        { kind: 'teach', title: "Izdevumi šodienai vai gadiem?", body: [
+          "OPEX (operating expenditure) ir kārtējie darbības izdevumi: algas, īre, mārketings, abonementi. Tie uzreiz kļūst par izmaksām.",
+          "CAPEX (capital expenditure) ir kapitālieguldījumi aktīvos, kas kalpo gadiem: iekārtās, ēkās, serveros. Tos uzskaita bilancē kā aktīvus, un ar nolietojumu tie pakāpeniski „pāriet” izmaksās.",
+        ], example: "Mākoņpakalpojuma abonements ir OPEX. Savas serveru telpas iegāde ir CAPEX." },
+        { kind: 'sort', q: "Kurā atvilktnē?", buckets: ["OPEX","CAPEX"], items: [
+          "Komandas algas", // → OPEX
+          "Jauna ražošanas līnija", // → CAPEX
+          "Reklāmas kampaņa", // → OPEX
+          "Noliktavas būvniecība", // → CAPEX
+          "Elektrības rēķins", // → OPEX
         ] },
-        { kind: 'tf', q: "Przejście z własnych serwerów na chmurę w abonamencie zamienia CAPEX na OPEX.", explain: "Zamiast kupować sprzęt (CAPEX) płacisz co miesiąc (OPEX). Nie zamrażasz gotówki na start." }, // PRAWDA
-        { kind: 'tf', q: "Zakup maszyny za 2 mln zł (CAPEX) obniża EBITDA w roku zakupu o 2 mln zł.", explain: "CAPEX trafia do aktywów. W koszty wchodzi przez amortyzację, której EBITDA nie odejmuje. Dlatego patrz też na przepływy pieniężne." }, // FAŁSZ
-        { kind: 'fill', q: "Bieżące wydatki na prowadzenie firmy to ___.", options: ["OPEX","CAPEX","EBITDA","GMV"] },
-        { kind: 'choice', q: "Amortyzacja to…", options: ["rozłożenie kosztu środka trwałego na lata jego używania","rata kredytu","podatek od maszyn","rabat od dostawcy"] },
-        { kind: 'choice', q: "Firma kupuje linię produkcyjną za 3 mln zł na 10 lat. Jak to zwykle ujmuje?", options: ["Jako CAPEX: środek trwały amortyzowany przez lata","Jako OPEX w całości w miesiącu zakupu","Jako przychód","Wcale, bo to inwestycja"] },
+        { kind: 'tf', q: "Pāreja no saviem serveriem uz mākoņpakalpojuma abonementu pārvērš CAPEX par OPEX.", explain: "Tā vietā, lai pirktu aparatūru (CAPEX), tu maksā katru mēnesi (OPEX). Sākumā tev nav jāiesaldē nauda." }, // PRAWDA
+        { kind: 'tf', q: "Iekārtas iegāde par 2 milj. PLN (CAPEX) iegādes gadā samazina EBITDA par 2 milj. PLN.", explain: "CAPEX uzskaita bilancē kā aktīvu. Izmaksās tas nonāk caur nolietojumu, ko EBITDA neatņem. Tāpēc skaties arī uz naudas plūsmu." }, // FAŁSZ
+        { kind: 'fill', q: "Kārtējos uzņēmuma darbības izdevumus sauc par ___.", options: ["OPEX","CAPEX","EBITDA","GMV"] },
+        { kind: 'choice', q: "Nolietojums ir…", options: ["pamatlīdzekļa izmaksu sadalīšana pa tā lietošanas gadiem","kredīta maksājums","nodoklis par iekārtām","piegādātāja atlaide"] },
+        { kind: 'choice', q: "Uzņēmums pērk ražošanas līniju par 3 milj. PLN, ko izmantos 10 gadus. Kā to parasti uzskaita?", options: ["Kā CAPEX: pamatlīdzekli, ko nolieto vairāku gadu laikā","Kā OPEX – visu summu iegādes mēnesī","Kā ieņēmumus","Nekādi, jo tas ir ieguldījums"] },
       ],
     },
   },

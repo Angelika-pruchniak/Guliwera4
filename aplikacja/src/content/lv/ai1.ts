@@ -2,68 +2,68 @@ import type { UnitTr } from '../tlumaczenia'
 
 // ai1: Rozmowa z chatem – tłumaczenie LV. Źródło: ai.ts.
 export default {
-  title: "Rozmowa z chatem",
-  subtitle: "Jak działa czat AI, gdzie się myli, co mu powierzać",
+  title: "Saruna ar tērzēšanas robotu",
+  subtitle: "Kā darbojas MI tērzēšanas robots, kur tas kļūdās, ko tam uzticēt",
   lessons: {
     ai1l1: {
-      title: "Co to jest czat AI",
+      title: "Kas ir MI tērzēšanas robots",
       items: [
-        { kind: 'teach', title: "Model językowy w 3 zdaniach", body: [
-          "Czaty takie jak Claude, ChatGPT czy Gemini działają na dużych modelach językowych (LLM).",
-          "Model przewiduje kolejne słowa na podstawie ogromnej liczby tekstów, na których się uczył. Nie „wie” rzeczy jak encyklopedia, tylko układa najbardziej prawdopodobną odpowiedź.",
-          "Dlatego świetnie pisze, streszcza i tłumaczy, ale potrafi też pewnym tonem podać nieprawdę.",
-        ], example: "Poproś czat o streszczenie maila: zrobi to w sekundę. Poproś o dokładny kurs euro z dzisiaj bez dostępu do internetu: może zgadywać." },
-        { kind: 'choice', q: "Co robi model językowy, gdy odpowiada?", options: ["Przewiduje kolejne słowa na podstawie tego, czego się nauczył","Wyszukuje gotową odpowiedź w bazie danych","Łączy się z człowiekiem, który pisze odpowiedź","Kopiuje pierwszą stronę z Google"] },
-        { kind: 'tf', q: "Jeśli czat odpowiada pewnym tonem, odpowiedź na pewno jest prawdziwa.", explain: "Pewny ton nie oznacza prawdy. Fakty, liczby i źródła zawsze sprawdzaj." }, // FAŁSZ
-        { kind: 'fill', q: "Zmyślona, ale przekonująco brzmiąca odpowiedź AI to tzw. ___.", options: ["halucynacja","iluzja","kompilacja","aktualizacja"], explain: "Halucynacja to odpowiedź, która brzmi wiarygodnie, a jest nieprawdziwa." },
-        { kind: 'sort', q: "Do czego czat AI nadaje się dobrze, a gdzie trzeba uważać?", buckets: ["Dobrze się nadaje","Uważaj, sprawdzaj"], items: [
-          "Streszczenie długiego tekstu", // → Dobrze się nadaje
-          "Pierwsza wersja maila", // → Dobrze się nadaje
-          "Burza mózgów na nazwy", // → Dobrze się nadaje
-          "Dokładne przepisy prawa i daty", // → Uważaj, sprawdzaj
-          "Liczby i statystyki bez źródła", // → Uważaj, sprawdzaj
-          "Porady medyczne", // → Uważaj, sprawdzaj
+        { kind: 'teach', title: "Valodas modelis 3 teikumos", body: [
+          "Tērzēšanas roboti, piemēram, Claude, ChatGPT un Gemini, darbojas, izmantojot lielos valodas modeļus (LLM) – mākslīgā intelekta (MI) sistēmas.",
+          "Modelis paredz nākamos vārdus, balstoties uz milzīgo tekstu apjomu, no kura tas ir mācījies. Tas „nezina” lietas kā enciklopēdija, bet saliek visticamāko atbildi.",
+          "Tāpēc tas lieliski raksta, apkopo un tulko, bet var arī pārliecinošā tonī pateikt nepatiesību.",
+        ], example: "Palūdz tērzēšanas robotam apkopot e-pastu – tas to izdarīs sekundē. Palūdz tam šodienas precīzo eiro kursu bez piekļuves internetam – tas var vienkārši minēt." },
+        { kind: 'choice', q: "Ko dara valodas modelis, kad tas atbild?", options: ["Paredz nākamos vārdus, balstoties uz to, ko ir iemācījies","Meklē gatavu atbildi datubāzē","Savienojas ar cilvēku, kurš uzraksta atbildi","Nokopē pirmo Google rezultātu lapu"] },
+        { kind: 'tf', q: "Ja tērzēšanas robots atbild pārliecinošā tonī, atbilde noteikti ir patiesa.", explain: "Pārliecinošs tonis nenozīmē, ka tā ir patiesība. Faktus, skaitļus un avotus vienmēr pārbaudi." }, // FAŁSZ
+        { kind: 'fill', q: "Izdomātu, bet pārliecinoši skanošu MI atbildi sauc par ___.", options: ["halucināciju","ilūziju","kompilāciju","atjauninājumu"], explain: "Halucinācija ir atbilde, kas izklausās ticami, bet ir nepatiesa." },
+        { kind: 'sort', q: "Kam MI tērzēšanas robots labi noder un kur jābūt uzmanīgam?", buckets: ["Labi noder","Uzmanies, pārbaudi"], items: [
+          "Gara teksta kopsavilkums", // → Labi noder
+          "E-pasta pirmā versija", // → Labi noder
+          "Prāta vētra nosaukumiem", // → Labi noder
+          "Precīzas tiesību normas un datumi", // → Uzmanies, pārbaudi
+          "Skaitļi un statistika bez avota", // → Uzmanies, pārbaudi
+          "Medicīniski padomi", // → Uzmanies, pārbaudi
         ] },
       ],
     },
     ai1l2: {
-      title: "Okno kontekstu i pamięć",
+      title: "Konteksta logs un atmiņa",
       items: [
-        { kind: 'teach', title: "Czat pamięta tylko tę rozmowę", body: [
-          "Model widzi to, co jest w bieżącej rozmowie: Twoje wiadomości, swoje odpowiedzi i załączone pliki. To jest okno kontekstu.",
-          "Bardzo długa rozmowa może się „rozmywać”: starsze ustalenia gubią się. Wtedy lepiej zacząć nowy czat i wkleić krótkie podsumowanie.",
-          "Niektóre aplikacje mają pamięć między rozmowami albo projekty z plikami. Sprawdź w ustawieniach, co dokładnie jest zapamiętywane.",
+        { kind: 'teach', title: "Tērzēšanas robots atceras tikai šo sarunu", body: [
+          "Modelis redz to, kas ir pašreizējā sarunā: tavus ziņojumus, savas atbildes un pievienotos failus. Tas ir konteksta logs.",
+          "Ļoti gara saruna var „izplūst”: agrāk norunātais pazūd. Tad labāk sāc jaunu tērzēšanu un ielīmē īsu kopsavilkumu.",
+          "Dažām lietotnēm ir atmiņa starp sarunām vai projekti ar failiem. Iestatījumos pārbaudi, ko tieši tās atceras.",
         ] },
-        { kind: 'choice', q: "Rozmowa ciągnie się od godziny i czat zapomina ustalenia z początku. Co robisz?", options: ["Zaczynam nowy czat i wklejam krótkie podsumowanie ustaleń","Piszę wielkimi literami, żeby się skupił","Powtarzam to samo pytanie 5 razy","Uznaję, że AI się nie nadaje"] },
-        { kind: 'tf', q: "Okno kontekstu to wszystko, co model „widzi” w danej rozmowie." }, // PRAWDA
-        { kind: 'choice', q: "Gdzie najlepiej trzymać stałe informacje o firmie, do których czat ma wracać?", options: ["W projekcie lub instrukcjach stałych w aplikacji czatu","W każdej wiadomości od nowa, bez zmian","Nigdzie, czat zgadnie","W nazwie konta"] },
-        { kind: 'match', q: "Połącz pojęcie z opisem", pairs: [
-          ["Prompt","Twoje polecenie dla AI"],
-          ["Kontekst","Informacje, które model widzi w rozmowie"],
-          ["Halucynacja","Pewna, ale zmyślona odpowiedź"],
-          ["Model","Silnik, który generuje odpowiedzi"],
+        { kind: 'choice', q: "Saruna ilgst jau stundu, un tērzēšanas robots aizmirst sākumā norunāto. Ko tu dari?", options: ["Sāku jaunu tērzēšanu un ielīmēju īsu norunātā kopsavilkumu","Rakstu ar lielajiem burtiem, lai tas koncentrētos","Uzdodu to pašu jautājumu 5 reizes","Nolemju, ka MI neder"] },
+        { kind: 'tf', q: "Konteksta logs ir viss, ko modelis „redz” konkrētajā sarunā." }, // PRAWDA
+        { kind: 'choice', q: "Kur vislabāk glabāt pastāvīgu informāciju par uzņēmumu, pie kuras tērzēšanas robotam jāatgriežas?", options: ["Projektā vai pastāvīgajās instrukcijās tērzēšanas lietotnē","Katrā ziņojumā no jauna, vārds vārdā","Nekur, tērzēšanas robots uzminēs","Konta nosaukumā"] },
+        { kind: 'match', q: "Savieno jēdzienu ar aprakstu", pairs: [
+          ["Uzvedne","Tavs norādījums mākslīgajam intelektam"],
+          ["Konteksts","Informācija, ko modelis redz sarunā"],
+          ["Halucinācija","Pārliecinoša, bet izdomāta atbilde"],
+          ["Modelis","Dzinējs, kas ģenerē atbildes"],
         ] },
       ],
     },
     ai1l3: {
-      title: "Bezpieczeństwo i prywatność",
+      title: "Drošība un privātums",
       items: [
-        { kind: 'teach', title: "Co wolno wkleić do czatu", body: [
-          "Zanim wkleisz dane, sprawdź zasady firmy i ustawienia narzędzia (czy rozmowy służą do trenowania modeli, kto ma do nich dostęp).",
-          "Nie wklejaj haseł, numerów kart, danych osobowych klientów ani tajemnic firmy, jeśli firma na to nie pozwala.",
-          "Zamiast prawdziwych nazw i danych możesz użyć przykładowych („Klient A”, „Firma X”).",
+        { kind: 'teach', title: "Ko drīkst ielīmēt tērzēšanas robotā", body: [
+          "Pirms ielīmē datus, pārbaudi uzņēmuma noteikumus un rīka iestatījumus (vai sarunas izmanto modeļu apmācībai un kam tām ir piekļuve).",
+          "Neielīmē paroles, karšu numurus, klientu personas datus vai uzņēmuma noslēpumus, ja uzņēmums to neatļauj.",
+          "Īstu vārdu un datu vietā vari izmantot nosacītus apzīmējumus („Klients A”, „Uzņēmums X”).",
         ] },
-        { kind: 'sort', q: "Co możesz spokojnie wkleić do publicznego czatu, a czego nie?", buckets: ["Zwykle można","Nie wklejaj"], items: [
-          "Szkic posta na LinkedIn", // → Zwykle można
-          "Publiczny artykuł do streszczenia", // → Zwykle można
-          "Dane klienta z PESEL-em", // → Nie wklejaj
-          "Hasło do systemu", // → Nie wklejaj
-          "Poufna umowa bez zgody firmy", // → Nie wklejaj
-          "Ogólne pytanie o formułę w Excelu", // → Zwykle można
+        { kind: 'sort', q: "Ko vari droši ielīmēt publiski pieejamā tērzēšanas robotā un ko ne?", buckets: ["Parasti var","Neielīmē"], items: [
+          "LinkedIn ieraksta melnraksts", // → Parasti var
+          "Publisks raksts kopsavilkuma sagatavošanai", // → Parasti var
+          "Klienta dati ar personas kodu (Polijā – PESEL)", // → Neielīmē
+          "Sistēmas parole", // → Neielīmē
+          "Konfidenciāls līgums bez uzņēmuma atļaujas", // → Neielīmē
+          "Vispārīgs jautājums par Excel formulu", // → Parasti var
         ] },
-        { kind: 'choice', q: "Chcesz, żeby czat pomógł przy umowie z prawdziwym klientem. Najbezpieczniej…", options: ["zamienić nazwy i dane na przykładowe i sprawdzić zasady firmy","wkleić całą umowę z danymi","wysłać umowę na prywatny mail i stamtąd do czatu","poprosić klienta o hasło do jego konta"] },
-        { kind: 'tf', q: "Odpowiedzialność za decyzję podjętą na podstawie odpowiedzi AI ma osoba, która z niej korzysta.", explain: "AI to narzędzie. Za to, co z nim zrobisz, odpowiadasz Ty." }, // PRAWDA
-        { kind: 'fill', q: "Zamiast prawdziwego nazwiska klienta w czacie piszesz np. „___ A”.", options: ["Klient","Hasło","PESEL","Login"], explain: "Dane zastępcze chronią prawdziwe osoby i firmy." },
+        { kind: 'choice', q: "Tu vēlies, lai tērzēšanas robots palīdzētu sagatavot līgumu ar īstu klientu. Visdrošāk ir…", options: ["aizstāt vārdus un datus ar nosacītiem apzīmējumiem un pārbaudīt uzņēmuma noteikumus","ielīmēt visu līgumu ar visiem datiem","nosūtīt līgumu uz savu privāto e-pastu un no turienes ielīmēt tērzēšanas robotā","palūgt klientam viņa konta paroli"] },
+        { kind: 'tf', q: "Par lēmumu, kas pieņemts, balstoties uz MI atbildi, atbild cilvēks, kurš šo atbildi izmanto.", explain: "MI ir rīks. Par to, ko tu ar to dari, atbildi tu." }, // PRAWDA
+        { kind: 'fill', q: "Klienta īstā vārda vietā tērzēšanas robotam tu raksti, piemēram, „___ A”.", options: ["Klients","Parole","PESEL","Lietotājvārds"], explain: "Nosacīti apzīmējumi aizsargā īstus cilvēkus un uzņēmumus." },
       ],
     },
   },

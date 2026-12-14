@@ -2,56 +2,56 @@ import type { UnitTr } from '../tlumaczenia'
 
 // ai2: Promptowanie – tłumaczenie LV. Źródło: ai.ts.
 export default {
-  title: "Promptowanie",
-  subtitle: "Rola, kontekst, zadanie, format i przykłady",
+  title: "Uzvedņu rakstīšana",
+  subtitle: "Loma, konteksts, uzdevums, formāts un piemēri",
   lessons: {
     ai2l1: {
-      title: "Dobry prompt w 5 krokach",
+      title: "Laba uzvedne 5 soļos",
       items: [
-        { kind: 'teach', title: "Przepis na prompt", body: [
-          "Rola: kim ma być AI („Jesteś doświadczoną specjalistką HR”).",
-          "Kontekst: dla kogo, po co, w jakiej sytuacji.",
-          "Zadanie: jedno konkretne polecenie.",
-          "Format: długość, forma (lista, tabela, mail), ton.",
-          "Przykład: pokaż, jak ma wyglądać wynik, jeśli to możliwe.",
-        ], formula: "Rola + Kontekst + Zadanie + Format (+ Przykład)", example: "Słaby: „Napisz post o urlopie”.\nDobry: „Jesteś copywriterką. Piszę do zespołu 12 osób, że od stycznia urlop planujemy do 15. dnia miesiąca. Napisz krótki, ciepły komunikat na Slacka, max 5 zdań, z jednym emoji.”" },
-        { kind: 'order', q: "Ułóż elementy dobrego promptu w zalecanej kolejności", tokens: ["Rola","Kontekst","Zadanie","Format"] },
-        { kind: 'choice', q: "Który prompt da najlepszy wynik?", options: ["„Jesteś trenerką sprzedaży. Mój zespół (5 osób) boi się dzwonić do klientów. Daj 3 ćwiczenia na 15 minut, w formie listy.”","„Daj ćwiczenia.”","„Pomóż mi z zespołem.”","„Sprzedaż, ćwiczenia, szybko!!!”"] },
-        { kind: 'fill', q: "Część promptu, która mówi, czy wynik ma być tabelą, listą czy mailem, to ___.", options: ["format","rola","model","kontekst"] },
-        { kind: 'tf', q: "Im krótszy prompt, tym zawsze lepsza odpowiedź.", explain: "Krótki prompt zmusza AI do zgadywania. Kontekst i format zwykle bardzo poprawiają wynik." }, // FAŁSZ
+        { kind: 'teach', title: "Uzvednes recepte", body: [
+          "Loma: kādā lomā jādarbojas MI („Tu esi pieredzējusi personāla vadības speciāliste”).",
+          "Konteksts: kam, kāpēc un kādā situācijā.",
+          "Uzdevums: viens konkrēts norādījums.",
+          "Formāts: garums, forma (saraksts, tabula, e-pasts), tonis.",
+          "Piemērs: ja iespējams, parādi, kā jāizskatās rezultātam.",
+        ], formula: "Loma + Konteksts + Uzdevums + Formāts (+ Piemērs)", example: "Vāja: „Uzraksti ierakstu par atvaļinājumu.”\nLaba: „Tu esi tekstu autore. Es rakstu 12 cilvēku komandai, ka no janvāra atvaļinājumus plānosim līdz katra mēneša 15. datumam. Uzraksti īsu, sirsnīgu ziņu Slack, ne vairāk kā 5 teikumus, ar vienu emocijzīmi.”" },
+        { kind: 'order', q: "Sakārto labas uzvednes daļas ieteicamajā secībā", tokens: ["Loma","Konteksts","Uzdevums","Formāts"] },
+        { kind: 'choice', q: "Kura uzvedne dos vislabāko rezultātu?", options: ["„Tu esi pārdošanas trenere. Mana komanda (5 cilvēki) baidās zvanīt klientiem. Iedod 3 vingrinājumus pa 15 minūtēm saraksta veidā.”","„Iedod vingrinājumus.”","„Palīdzi man ar komandu.”","„Pārdošana, vingrinājumi, ātri!!!”"] },
+        { kind: 'fill', q: "Uzvednes daļa, kas nosaka, vai rezultātam jābūt tabulai, sarakstam vai e-pastam, ir ___.", options: ["formāts","loma","modelis","konteksts"] },
+        { kind: 'tf', q: "Jo īsāka uzvedne, jo labāka atbilde – vienmēr.", explain: "Īsa uzvedne liek MI minēt. Konteksts un formāts parasti ļoti uzlabo rezultātu." }, // FAŁSZ
       ],
     },
     ai2l2: {
-      title: "Przykłady i iteracja",
+      title: "Piemēri un iterācija",
       items: [
-        { kind: 'teach', title: "Rozmowa, nie jeden strzał", body: [
-          "Pierwsza odpowiedź to szkic. Najlepsze wyniki daje 2–3 rundy poprawek: „krócej”, „bardziej po ludzku”, „dodaj przykład z liczbami”.",
-          "Przykład w promptcie (jeden lub kilka) uczy AI Twojego stylu szybciej niż długi opis.",
-          "Możesz poprosić AI, żeby najpierw zadało Ci pytania: „Zanim napiszesz, zadaj mi 3 pytania, których potrzebujesz”.",
+        { kind: 'teach', title: "Saruna, nevis viens mēģinājums", body: [
+          "Pirmā atbilde ir melnraksts. Vislabākos rezultātus dod 2–3 labojumu kārtas: „īsāk”, „cilvēcīgāk”, „pievieno piemēru ar skaitļiem”.",
+          "Piemērs uzvednē (viens vai vairāki) iemāca MI tavu stilu ātrāk nekā garš apraksts.",
+          "Vari palūgt, lai MI vispirms uzdotu jautājumus tev: „Pirms raksti, uzdod man 3 jautājumus, uz kuriem tev vajag atbildes.”",
         ] },
-        { kind: 'choice', q: "AI napisało mail, ale jest zbyt oficjalny. Co robisz?", options: ["Piszę: „Przepisz cieplej i krócej, jak do koleżanki z pracy”","Kasuję rozmowę i rezygnuję","Kopiuję go bez zmian","Piszę ten sam prompt jeszcze raz słowo w słowo"] },
-        { kind: 'tf', q: "Podanie przykładu oczekiwanego wyniku zwykle pomaga AI trafić w Twój styl." }, // PRAWDA
-        { kind: 'choice', q: "Jak sprawić, żeby AI dopytało o brakujące informacje?", options: ["Napisać: „Zanim zaczniesz, zadaj mi pytania, których potrzebujesz”","Nie da się tego zrobić","Napisać prompt po angielsku","Dodać dużo wykrzykników"] },
-        { kind: 'order', q: "Ułóż kroki pracy z AI nad ważnym tekstem", tokens: ["Prompt z kontekstem","Pierwszy szkic","Poprawki w 2–3 rundach","Sprawdzenie faktów","Publikacja"] },
+        { kind: 'choice', q: "MI uzrakstīja e-pastu, bet tas ir pārāk oficiāls. Ko tu dari?", options: ["Rakstu: „Pārraksti siltāk un īsāk, it kā rakstītu kolēģei.”","Izdzēšu sarunu un padodos","Nokopēju to bez izmaiņām","Nosūtu to pašu uzvedni vēlreiz vārds vārdā"] },
+        { kind: 'tf', q: "Gaidītā rezultāta piemērs parasti palīdz MI precīzāk atveidot tavu stilu." }, // PRAWDA
+        { kind: 'choice', q: "Kā panākt, lai MI pajautātu par trūkstošo informāciju?", options: ["Uzrakstīt: „Pirms sāc, uzdod man jautājumus, uz kuriem tev vajag atbildes.”","To nav iespējams izdarīt","Uzrakstīt uzvedni citā valodā","Pievienot daudz izsaukuma zīmju"] },
+        { kind: 'order', q: "Sakārto soļus, strādājot ar MI pie svarīga teksta", tokens: ["Uzvedne ar kontekstu","Pirmais melnraksts","Labojumi 2–3 kārtās","Faktu pārbaude","Publicēšana"] },
       ],
     },
     ai2l3: {
-      title: "Prompty do zadań managera",
+      title: "Uzvednes vadītāja uzdevumiem",
       items: [
-        { kind: 'teach', title: "Gotowe wzory", body: [
-          "Streszczenie: „Streść to w 5 punktach dla zarządu. Na końcu: 1 ryzyko i 1 decyzja do podjęcia.”",
-          "Feedback: „Pomóż mi przygotować rozmowę z pracownikiem, który spóźnia się z raportami. Model SBI, ton spokojny, 3 pytania otwarte.”",
-          "Decyzja: „Porównaj opcję A i B w tabeli: koszt, czas, ryzyko, wpływ na klienta. Na końcu rekomendacja z uzasadnieniem.”",
+        { kind: 'teach', title: "Gatavi paraugi", body: [
+          "Kopsavilkums: „Apkopo šo 5 punktos valdei. Beigās: 1 risks un 1 lēmums, kas jāpieņem.”",
+          "Atgriezeniskā saite: „Palīdzi man sagatavot sarunu ar darbinieku, kurš novēlo atskaites. Izmanto SBI modeli, mierīgu toni, 3 atvērtus jautājumus.”",
+          "Lēmums: „Salīdzini A un B variantu tabulā: izmaksas, laiks, risks, ietekme uz klientu. Beigās sniedz ieteikumu ar pamatojumu.”",
         ] },
-        { kind: 'match', q: "Połącz zadanie z dobrym formatem odpowiedzi", pairs: [
-          ["Porównanie dwóch ofert","Tabela z kryteriami"],
-          ["Notatka dla zarządu","5 punktów + decyzja"],
-          ["Plan spotkania","Agenda z czasami"],
-          ["Komunikat do zespołu","Krótki mail lub wiadomość"],
+        { kind: 'match', q: "Savieno uzdevumu ar piemērotu atbildes formātu", pairs: [
+          ["Divu piedāvājumu salīdzinājums","Tabula ar kritērijiem"],
+          ["Piezīme valdei","5 punkti + lēmums"],
+          ["Sanāksmes plāns","Darba kārtība ar laikiem"],
+          ["Paziņojums komandai","Īss e-pasts vai ziņa"],
         ] },
-        { kind: 'choice', q: "Chcesz, żeby AI pomogło wybrać dostawcę. Najlepszy prompt to…", options: ["„Porównaj dostawców A i B w tabeli: cena, termin, jakość, ryzyko. Daj rekomendację i napisz, czego Ci brakuje do pewnej decyzji.”","„Który lepszy?”","„Wybierz za mnie.”","„Napisz coś o dostawcach.”"] },
-        { kind: 'tf', q: "Warto prosić AI, żeby napisało, czego nie wie albo czego mu brakuje.", explain: "To zmniejsza ryzyko zmyślania i pokazuje, co musisz uzupełnić." }, // PRAWDA
-        { kind: 'fill', q: "Do przygotowania rozmowy z feedbackiem możesz poprosić AI o użycie modelu ___ (sytuacja, zachowanie, wpływ).", options: ["SBI","BCG","ROI","MRR"], explain: "SBI: Situation, Behavior, Impact – sytuacja, zachowanie, wpływ." },
+        { kind: 'choice', q: "Tu vēlies, lai MI palīdzētu izvēlēties piegādātāju. Labākā uzvedne ir…", options: ["„Salīdzini piegādātājus A un B tabulā: cena, piegādes termiņš, kvalitāte, risks. Sniedz ieteikumu un uzraksti, kādas informācijas tev trūkst, lai pieņemtu drošu lēmumu.”","„Kurš ir labāks?”","„Izvēlies manā vietā.”","„Uzraksti kaut ko par piegādātājiem.”"] },
+        { kind: 'tf', q: "Ir vērts lūgt MI uzrakstīt, ko tas nezina vai kādas informācijas tam trūkst.", explain: "Tas mazina izdomātu atbilžu risku un parāda, kas tev jāpapildina." }, // PRAWDA
+        { kind: 'fill', q: "Lai sagatavotu atgriezeniskās saites sarunu, vari lūgt MI izmantot ___ modeli (situācija, uzvedība, ietekme).", options: ["SBI","BCG","ROI","MRR"], explain: "SBI: Situation, Behavior, Impact – situācija, uzvedība, ietekme." },
       ],
     },
   },
