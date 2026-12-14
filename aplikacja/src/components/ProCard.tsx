@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { flatLessons } from '../content'
+import { dzialOtwarty, flatLessons } from '../content'
 import { DARMOWE_DZIALY, konto, useRabat, wpiszKod } from '../konto'
 import { useStore } from '../store'
 import { fmtDate, fmtPln, t } from '../i18n'
@@ -34,7 +34,7 @@ export function ProZakup({ compact = false }: { compact?: boolean }) {
 export function ProCard({ onCert }: { onCert: () => void }) {
   const { status: s } = useRabat()
   const st = useStore()
-  const wszystkie = flatLessons.every((l) => st.done[l.id])
+  const wszystkie = flatLessons.every((l) => dzialOtwarty(l.unitIndex) || st.done[l.id])
   return (
     <div className="card pro-card">
       <h3>{t('pro.title')} {s?.pro && <span className="pro-badge">{t('pro.active')}</span>}</h3>

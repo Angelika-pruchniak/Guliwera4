@@ -68,7 +68,7 @@ describe('tłumaczenia treści', () => {
     })
   }
   sprawdz('en', en, unitsPl.map((u) => u.id))
-  sprawdz('lv', lv, ['u1', 'u2', 'ai1', 'ai2'])
+  sprawdz('lv', lv, ['u1', 'u2', 'ai1', 'ai2', 'eplus1'])
 
   for (const lang of ['en', 'lv'] as const) {
     it(`${lang}: ćwiczenia po tłumaczeniu są poprawnie zbudowane i bez polskich znaków`, () => {

@@ -67,7 +67,7 @@ export function Home({ onLesson, onSkip, onChest, pro = false }: Props) {
         {SCIEZKI.map((p) => (
           <button key={p.id} role="tab" aria-selected={sciezka === p.id} className={`sciezka-btn ${sciezka === p.id ? 'on' : ''}`}
             onClick={() => { fx('tap'); ustawSciezke(p.id) }}>
-            <b><span aria-hidden>{p.id === 'ai' ? '✨ ' : '📊 '}</span>{t(`path.${p.id}.name`)}</b>
+            <b><span aria-hidden>{p.id === 'ai' ? '✨ ' : p.id === 'erasmus' ? '🧪 ' : '📊 '}</span>{t(`path.${p.id}.name`)}</b>
             <span>{t(`path.${p.id}.desc`)}</span>
           </button>
         ))}
@@ -85,12 +85,13 @@ export function Home({ onLesson, onSkip, onChest, pro = false }: Props) {
           <section key={u.id} className={`etap c-${u.color}`}>
             <header className="etap-head">
               <div className="etap-nr">
-                <span>{sciezka === 'ai' ? t('home.stageAi') : t('home.stage')}</span>
+                <span>{sciezka === 'ai' ? t('home.stageAi') : sciezka === 'erasmus' ? t('home.stageDemo') : t('home.stage')}</span>
                 <b>{poz + 1}</b>
               </div>
               <div className="etap-txt">
-                <h2>{u.title}{!pro && poz >= DARMOWE_DZIALY && <span className="unit-pro">PRO</span>}</h2>
+                <h2>{u.title}{!pro && !u.otwarte && poz >= DARMOWE_DZIALY && <span className="unit-pro">PRO</span>}{u.otwarte && <span className="unit-open">{t('demo.free')}</span>}</h2>
                 <div className="etap-sub">{u.subtitle}</div>
+                {u.otwarte && <div className="demo-note">{t('demo.note')}</div>}
                 <div className="etap-licznik">{t('home.stops', { done: ukonczone, all: lessons.length })}</div>
               </div>
               {!reached && sciezka === 'biznes' && (
@@ -140,7 +141,7 @@ export function Home({ onLesson, onSkip, onChest, pro = false }: Props) {
       })}
       <div className="path-end">
         <Wafel mood="think" size={80} />
-        <p>{sciezka === 'ai' ? t('home.endAi') : t('home.endBiznes')}</p>
+        <p>{sciezka === 'ai' ? t('home.endAi') : sciezka === 'erasmus' ? t('home.endDemo') : t('home.endBiznes')}</p>
       </div>
     </div>
   )

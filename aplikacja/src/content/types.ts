@@ -27,11 +27,14 @@ export type TeachCard = Teach & { id: string }
 export type Item = Exercise | TeachCard
 
 export type Lesson = { id: string; title: string; items: Item[] }
-export type Sciezka = 'biznes' | 'ai'
+/** Ścieżki nauki. „erasmus” = prototyp mikrolekcji do wniosku Erasmus+ (zawsze bezpłatny). */
+export type Sciezka = 'biznes' | 'ai' | 'erasmus'
 export type Unit = {
   id: string
   /** Ścieżka nauki; brak = biznes. */
   sciezka?: Sciezka
+  /** Lekcje otwarte: zawsze bezpłatne, bez paywalla (np. prototyp Erasmus+, w przyszłości rezultaty projektu). */
+  otwarte?: boolean
   title: string
   subtitle: string
   color: string

@@ -1,5 +1,6 @@
 import { aiUnits } from './ai'
 import { units as biznesUnits } from './kurs'
+import { erasmusUnits } from './erasmus'
 import { isExercise, type Exercise, type Lesson, type Sciezka, type Unit } from './types'
 import { przetlumacz, type ContentTr } from './tlumaczenia'
 import { en } from './en'
@@ -9,7 +10,7 @@ import { getLang, onLangChange, type Lang } from '../i18n'
 export * from './types'
 
 /** Polska treść (źródło): najpierw ścieżka biznesowa (indeksy bez zmian dla dotychczasowych użytkowników), potem ścieżka AI. */
-export const unitsPl: Unit[] = [...biznesUnits.map((u) => ({ ...u, sciezka: 'biznes' as const })), ...aiUnits]
+export const unitsPl: Unit[] = [...biznesUnits.map((u) => ({ ...u, sciezka: 'biznes' as const })), ...aiUnits, ...erasmusUnits]
 
 /** Treść w danym języku: tłumaczenie, rezerwowo EN, potem PL. */
 export function unitsIn(lang: Lang): Unit[] {
@@ -34,7 +35,10 @@ export const pozycjaWSciezce = (unitIndex: number): number => dzialySciezki(scie
 export const SCIEZKI: { id: Sciezka; nazwa: string; opis: string }[] = [
   { id: 'biznes', nazwa: 'Biznes', opis: 'Finanse, strategia, zespół' },
   { id: 'ai', nazwa: 'AI', opis: 'Prompty, proste aplikacje, agenci' },
+  { id: 'erasmus', nazwa: 'Erasmus+ demo', opis: 'Prototyp mikrolekcji' },
 ]
+/** Czy dział jest otwarty (zawsze bezpłatny, bez paywalla). */
+export const dzialOtwarty = (unitIndex: number): boolean => !!units[unitIndex]?.otwarte
 
 export type FlatLesson = Lesson & { unitIndex: number; indexInUnit: number; flatIndex: number }
 

@@ -328,3 +328,6 @@ button:disabled { cursor: default; }
 /* Fraunces źle składa litery łotewskie z makronem (ā ē ī ū): w LV nagłówki w DM Sans. */
 html:lang(lv) { --serif: 'DM Sans', system-ui, sans-serif; }
 html:lang(lv) h1, html:lang(lv) h2, html:lang(lv) h3, html:lang(lv) .fb-title { font-weight: 800; }
+/* ── ścieżka Erasmus+ demo (prototyp, zawsze bezpłatna) ── */
+.unit-open { display: inline-block; margin-left: 8px; vertical-align: middle; font-family: var(--sans); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; background: var(--yellow); color: var(--ink); border-radius: 6px; padding: 2px 6px; }
+.demo-note { margin-top: 4px; font-size: 13px; color: var(--ink); background: var(--yellow-l); border-radius: 8px; padding: 4px 8px; }

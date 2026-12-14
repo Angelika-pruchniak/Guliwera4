@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { pozycjaWSciezce } from './content'
+import { dzialOtwarty, flatLessons, pozycjaWSciezce } from './content'
 import { getState, mergeRemote, subscribe, toRemote, type Remote } from './store'
 import { t } from './i18n'
 
@@ -130,7 +130,12 @@ export async function wyslijKolejke() {
   }
 }
 
-export function zglosLekcje(id: string) { zapisz([...kolejka(), { t: 'lekcja', id }]); void wyslijKolejke() }
+export function zglosLekcje(id: string) {
+  // Lekcje otwarte (prototyp Erasmus+) nie liczą się do rabatu w sklepie: serwer ich nie zna, zgłaszamy tylko aktywność.
+  const l = flatLessons.find((x) => x.id === id)
+  if (l && dzialOtwarty(l.unitIndex)) return zglosAktywnosc()
+  zapisz([...kolejka(), { t: 'lekcja', id }]); void wyslijKolejke()
+}
 export function zglosAktywnosc() { zapisz([...kolejka(), { t: 'aktywnosc' }]); void wyslijKolejke() }
 
 export async function odbierzKupon() {
@@ -145,7 +150,7 @@ export const DARMOWE_DZIALY = 2
 export const jestPro = (s: StatusRabatu | null) => !!s?.pro
 /** W każdej ścieżce (Biznes, AI) pierwsze działy są darmowe. */
 export const dzialZablokowany = (s: StatusRabatu | null, unitIndex: number) =>
-  pozycjaWSciezce(unitIndex) >= (s?.darmoweDzialy ?? DARMOWE_DZIALY) && !jestPro(s)
+  !dzialOtwarty(unitIndex) && pozycjaWSciezce(unitIndex) >= (s?.darmoweDzialy ?? DARMOWE_DZIALY) && !jestPro(s)
 
 export async function ustawZgode(zgoda: boolean) {
   try { set(await call('zgoda', { zgoda }), null) } catch (e) { set(status, (e as Error).message) }
