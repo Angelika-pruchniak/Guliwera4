@@ -10,9 +10,9 @@ export default {
       items: [
         { kind: 'teach', title: "Valodas modelis 3 teikumos", body: [
           "Tērzēšanas roboti, piemēram, Claude, ChatGPT un Gemini, darbojas, izmantojot lielos valodas modeļus (LLM) – mākslīgā intelekta (MI) sistēmas.",
-          "Modelis paredz nākamos vārdus, balstoties uz milzīgo tekstu apjomu, no kura tas ir mācījies. Tas „nezina” lietas kā enciklopēdija, bet saliek visticamāko atbildi.",
+          "Modelis paredz nākamos vārdus, balstoties uz milzīgu tekstu apjomu, no kura tas ir mācījies. Tas „nezina” lietas kā enciklopēdija, bet saliek visticamāko atbildi.",
           "Tāpēc tas lieliski raksta, apkopo un tulko, bet var arī pārliecinošā tonī pateikt nepatiesību.",
-        ], example: "Palūdz tērzēšanas robotam apkopot e-pastu – tas to izdarīs sekundē. Palūdz tam šodienas precīzo eiro kursu bez piekļuves internetam – tas var vienkārši minēt." },
+        ], example: "Palūdz tērzēšanas robotam apkopot e-pastu – tas to izdarīs sekundē. Palūdz tam pateikt šodienas precīzo eiro kursu, kad tam nav piekļuves internetam, – tas var vienkārši minēt." },
         { kind: 'choice', q: "Ko dara valodas modelis, kad tas atbild?", options: ["Paredz nākamos vārdus, balstoties uz to, ko ir iemācījies","Meklē gatavu atbildi datubāzē","Savienojas ar cilvēku, kurš uzraksta atbildi","Nokopē pirmo Google rezultātu lapu"] },
         { kind: 'tf', q: "Ja tērzēšanas robots atbild pārliecinošā tonī, atbilde noteikti ir patiesa.", explain: "Pārliecinošs tonis nenozīmē, ka tā ir patiesība. Faktus, skaitļus un avotus vienmēr pārbaudi." }, // FAŁSZ
         { kind: 'fill', q: "Izdomātu, bet pārliecinoši skanošu MI atbildi sauc par ___.", options: ["halucināciju","ilūziju","kompilāciju","atjauninājumu"], explain: "Halucinācija ir atbilde, kas izklausās ticami, bet ir nepatiesa." },
@@ -31,7 +31,7 @@ export default {
       items: [
         { kind: 'teach', title: "Tērzēšanas robots atceras tikai šo sarunu", body: [
           "Modelis redz to, kas ir pašreizējā sarunā: tavus ziņojumus, savas atbildes un pievienotos failus. Tas ir konteksta logs.",
-          "Ļoti gara saruna var „izplūst”: agrāk norunātais pazūd. Tad labāk sāc jaunu tērzēšanu un ielīmē īsu kopsavilkumu.",
+          "Ļoti gara saruna var „izplūst”: agrāk norunātais aizmirstas. Tad labāk sāc jaunu tērzēšanu un ielīmē īsu kopsavilkumu.",
           "Dažām lietotnēm ir atmiņa starp sarunām vai projekti ar failiem. Iestatījumos pārbaudi, ko tieši tās atceras.",
         ] },
         { kind: 'choice', q: "Saruna ilgst jau stundu, un tērzēšanas robots aizmirst sākumā norunāto. Ko tu dari?", options: ["Sāku jaunu tērzēšanu un ielīmēju īsu norunātā kopsavilkumu","Rakstu ar lielajiem burtiem, lai tas koncentrētos","Uzdodu to pašu jautājumu 5 reizes","Nolemju, ka MI neder"] },
@@ -50,7 +50,7 @@ export default {
       items: [
         { kind: 'teach', title: "Ko drīkst ielīmēt tērzēšanas robotā", body: [
           "Pirms ielīmē datus, pārbaudi uzņēmuma noteikumus un rīka iestatījumus (vai sarunas izmanto modeļu apmācībai un kam tām ir piekļuve).",
-          "Neielīmē paroles, karšu numurus, klientu personas datus vai uzņēmuma noslēpumus, ja uzņēmums to neatļauj.",
+          "Neielīmē paroles, maksājumu karšu numurus, klientu personas datus vai uzņēmuma noslēpumus, ja uzņēmums to neatļauj.",
           "Īstu vārdu un datu vietā vari izmantot nosacītus apzīmējumus („Klients A”, „Uzņēmums X”).",
         ] },
         { kind: 'sort', q: "Ko vari droši ielīmēt publiski pieejamā tērzēšanas robotā un ko ne?", buckets: ["Parasti var","Neielīmē"], items: [

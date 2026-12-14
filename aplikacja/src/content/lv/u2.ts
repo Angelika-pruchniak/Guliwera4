@@ -9,7 +9,7 @@ export default {
       title: "GMV, AOV un konversijas līmenis",
       items: [
         { kind: 'teach', title: "Skaitļi, kas jāzina katram veikalam", body: [
-          "GMV (gross merchandise value) ir platformā pārdoto preču kopējā vērtība pirms atgriezto preču un komisijas maksu atņemšanas. Tie nav platformas ieņēmumi!",
+          "GMV (gross merchandise value) ir platformā pārdoto preču kopējā vērtība pirms atgriezto preču un komisijas maksu atņemšanas. GMV nav platformas ieņēmumi!",
           "AOV (average order value) ir pasūtījuma vidējā vērtība.",
           "Konversijas līmenis (CR) ir to apmeklējumu procentuālā daļa, kas beidzas ar pirkumu.",
         ], formula: "AOV = ieņēmumi ÷ pasūtījumu skaits\nKonversijas līmenis = pasūtījumi ÷ apmeklējumi", example: "Tirdzniecības platformai (marketplace) ar GMV 10 milj. PLN un 10 % komisiju ieņēmumi ir aptuveni 1 milj. PLN." },
@@ -29,13 +29,13 @@ export default {
       title: "CAC un LTV",
       items: [
         { kind: 'teach', title: "Cik maksā klients un cik viņš ir vērts", body: [
-          "CAC (customer acquisition cost) ir klienta piesaistes izmaksas: mārketinga un pārdošanas izdevumi, dalīti ar jauno klientu skaitu.",
+          "CAC (customer acquisition cost) ir viena klienta piesaistes izmaksas: mārketinga un pārdošanas izdevumi, dalīti ar jauno klientu skaitu.",
           "LTV (lifetime value) ir klienta mūža vērtība: cik daudz maržas klients ienes visā sadarbības laikā.",
           "Veselīgam uzņēmumam LTV ir krietni lielāka par CAC. Kā aptuvenu orientieri bieži min attiecību 3:1.",
         ], formula: "CAC = piesaistes izmaksas ÷ jaunie klienti\nLTV ≈ ieņēmumi mēnesī × marža × mēnešu skaits" },
-        { kind: 'choice', q: "Tu iztērēji kampaņai 20 000 PLN, un jauno klientu skaits ir 400. Cik sanāk CAC?", options: ["50 PLN","400 PLN","20 PLN","8000 PLN"], explain: "20 000 ÷ 400 = 50 PLN." },
+        { kind: 'choice', q: "Tu iztērēji kampaņai 20 000 PLN un piesaistīji 400 jaunu klientu. Cik sanāk CAC?", options: ["50 PLN","400 PLN","20 PLN","8000 PLN"], explain: "20 000 ÷ 400 = 50 PLN." },
         { kind: 'choice', q: "Klients maksā 100 PLN mēnesī, marža ir 60 %, un klienti vidēji paliek 10 mēnešus. Cik sanāk LTV (rēķinot no maržas)?", options: ["600 PLN","1000 PLN","60 PLN","6000 PLN"], explain: "100 × 60 % × 10 = 600 PLN." },
-        { kind: 'tf', q: "LTV = 300 PLN, CAC = 500 PLN. Katrs jauns klients uzņēmumam nes peļņu.", explain: "Tu maksā 500 PLN par klientu, kurš ienesīs 300 PLN maržas, tātad uz katra klienta tu zaudē 200 PLN." }, // FAŁSZ
+        { kind: 'tf', q: "LTV = 300 PLN, CAC = 500 PLN. Katrs jauns klients uzņēmumam nes peļņu.", explain: "Tu maksā 500 PLN par klientu, kurš ienesīs 300 PLN maržas, tātad ar katru klientu tu zaudē 200 PLN." }, // FAŁSZ
         { kind: 'choice', q: "Kurš solis vistiešāk palielina LTV?", options: ["Klientu noturēšana ilgāku laiku","Lielāks reklāmas budžets","Jauns logotips","Vairāk iekšējo sanāksmju"] },
         { kind: 'match', q: "Savieno saīsinājumu ar aprakstu", pairs: [
           ["CAC","Klienta piesaistes izmaksas"],
@@ -51,7 +51,7 @@ export default {
         { kind: 'teach', title: "Abonementi un klientu aiziešana", body: [
           "MRR (monthly recurring revenue) ir regulārie ikmēneša ieņēmumi no abonementiem. ARR ir regulārie gada ieņēmumi: MRR × 12.",
           "Klientu aizplūšana (churn) ir to klientu (vai ieņēmumu) procentuālā daļa, kas noteiktā periodā aiziet.",
-          "Neliela ikmēneša aizplūšana ātri uzkrājas. Tā ir abonēšanas uzņēmumu klusā slepkava.",
+          "Neliela ikmēneša aizplūšana ātri uzkrājas. Tā ir klusā slepkava uzņēmumiem, kas pelna ar abonementiem.",
         ], formula: "ARR = MRR × 12\nAizplūšana = aizgājušie klienti ÷ klienti perioda sākumā" },
         { kind: 'choice', q: "MRR = 50 000 PLN. Cik sanāk ARR?", options: ["600 000 PLN","50 000 PLN","500 000 PLN","4167 PLN"] },
         { kind: 'choice', q: "Mēneša sākumā bija 1000 klientu, 30 no viņiem aizgāja. Kāda ir ikmēneša aizplūšana?", options: ["3 %","30 %","0,3 %","97 %"] },
