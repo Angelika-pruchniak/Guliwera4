@@ -4,6 +4,7 @@ import { ExerciseCard } from '../components/ExerciseCard'
 import { Wafel, Speech } from '../components/Wafel'
 import { Progress } from '../components/ui'
 import { fx } from '../fx'
+import { getLang, t } from '../i18n'
 
 export type SessionMode = 'lesson' | 'review' | 'test'
 export type SessionResult = {
@@ -65,7 +66,7 @@ export function Session({ title, items, mode, maxMistakes = 2, onExit, onDone }:
     st.maxCombo = Math.max(st.maxCombo, c)
     if (c === 3 || c === 5 || (c >= 8 && c % 4 === 0)) {
       setTimeout(() => fx('combo'), 380)
-      setToast(c >= 8 ? `${c} z rzędu! Jesteś w transie!` : `${c} z rzędu!`)
+      setToast(c >= 8 ? t('session.comboHot', { n: c }) : t('session.combo', { n: c }))
       setTimeout(() => setToast(null), 1600)
     }
   }
@@ -95,16 +96,16 @@ export function Session({ title, items, mode, maxMistakes = 2, onExit, onDone }:
   return (
     <div className="session">
       <header className="session-top">
-        <button className="icon-btn" aria-label="Zamknij" onClick={() => setConfirmExit(true)}>✕</button>
+        <button className="icon-btn" aria-label={t('common.close')} onClick={() => setConfirmExit(true)}>✕</button>
         <Progress value={progress} color={combo >= 3 ? 'var(--yellow)' : 'var(--coral)'} />
         {mode === 'lesson' ? (
           <span className="stat small">{Math.min(doneIds.length, total)}/{total}</span>
         ) : mode === 'test' ? (
-          <span className="stat small">{Math.max(0, maxMistakes - stats.current.mistakes + 1)} szans</span>
-        ) : <span className="stat small">Powtórka</span>}
+          <span className="stat small">{t('session.chances', { n: Math.max(0, maxMistakes - stats.current.mistakes + 1) })}</span>
+        ) : <span className="stat small">{t('review.title')}</span>}
       </header>
-      {combo >= 3 && <div className="combo-chip">🔥 {combo}</div>}
-      {toast && <div className="toast">{toast}</div>}
+      {combo >= 3 && <div className="combo-chip" aria-hidden>🔥 {combo}</div>}
+      {toast && <div className="toast" role="status">{toast}</div>}
 
       <div className="session-main" key={`${pos}-${item.id}`}>
         {item.kind === 'teach' ? (
@@ -116,12 +117,12 @@ export function Session({ title, items, mode, maxMistakes = 2, onExit, onDone }:
 
       {confirmExit && (
         <div className="modal-bg">
-          <div className="modal">
+          <div className="modal" role="dialog" aria-modal="true" aria-labelledby="exit-title">
             <Wafel mood="sad" size={90} />
-            <h3>Już uciekasz?</h3>
-            <p>Jeśli wyjdziesz teraz, tę lekcję zaczniesz od początku. Błędy nic nie kosztują: pytania wracają, aż je opanujesz.</p>
-            <button className="btn big" onClick={() => setConfirmExit(false)}>Zostaję!</button>
-            <button className="btn ghost" onClick={onExit}>Zakończ</button>
+            <h3 id="exit-title">{t('session.exitTitle')}</h3>
+            <p>{t('session.exitText')}</p>
+            <button className="btn big" autoFocus onClick={() => setConfirmExit(false)}>{t('session.stay')}</button>
+            <button className="btn ghost" onClick={onExit}>{t('session.quit')}</button>
           </div>
         </div>
       )}
@@ -133,18 +134,18 @@ function TeachView({ card, title, onNext }: { card: TeachCard; title: string; on
   return (
     <div className="exercise">
       <div className="ex-body">
-        <Speech mood="wave" text={`Najpierw krótka ściąga: ${malaLitera(title)}.`} size={72} />
+        <Speech mood="wave" text={t('teach.intro', { title: getLang() === 'pl' ? malaLitera(title) : title })} size={72} />
         <div className="teach">
           <h2>{card.title}</h2>
           {card.body.map((p, i) => <p key={i}>{p}</p>)}
           {card.formula && <pre className="formula">{card.formula}</pre>}
           {card.example && (
-            <div className="example"><span className="hand">Przykład z życia</span>{card.example}</div>
+            <div className="example"><span className="hand">{t('teach.example')}</span>{card.example}</div>
           )}
         </div>
       </div>
       <div className="footer">
-        <button className="btn big" onClick={() => { fx('tap'); onNext() }}>Rozumiem, dalej</button>
+        <button className="btn big" onClick={() => { fx('tap'); onNext() }}>{t('teach.next')}</button>
       </div>
     </div>
   )

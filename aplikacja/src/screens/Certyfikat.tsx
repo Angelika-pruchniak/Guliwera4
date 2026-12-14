@@ -1,25 +1,26 @@
 import { konto } from '../konto'
 import { useStore } from '../store'
 import { Wafel } from '../components/Wafel'
+import { fmtDate, t } from '../i18n'
 
 export function Certyfikat({ onClose }: { onClose: () => void }) {
   const s = useStore()
   const imie = s.name || konto?.imie || ''
-  const data = new Date().toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' })
+  const data = fmtDate(new Date())
   return (
     <div className="cert-wrap">
       <div className="cert">
         <Wafel mood="cheer" size={90} />
-        <p className="cert-nad">Certyfikat ukończenia</p>
+        <p className="cert-nad">{t('cert.over')}</p>
         <h1>Akademia Guliwera</h1>
-        <p>Potwierdzamy, że</p>
+        <p>{t('cert.confirm')}</p>
         <h2>{imie || '________________'}</h2>
-        <p>ukończył(a) wszystkie lekcje Akademii Guliwera: język finansów, metryki biznesu, ekonomia, sprawozdania finansowe, myślenie konsultingowe, strategia, prowadzenie zespołu oraz makroekonomia i inwestycje.</p>
+        <p>{t('cert.body')}</p>
         <p className="cert-data">{data} · Angelika Pruchniak-Gąszczyk, Guliwera 4 · guliwera4.pl</p>
       </div>
       <div className="row cert-akcje">
-        <button className="btn" onClick={() => window.print()}>Drukuj / zapisz PDF</button>
-        <button className="btn ghost" onClick={onClose}>Wróć</button>
+        <button className="btn" onClick={() => window.print()}>{t('cert.print')}</button>
+        <button className="btn ghost" onClick={onClose}>{t('common.back')}</button>
       </div>
     </div>
   )

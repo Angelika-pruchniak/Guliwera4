@@ -2,15 +2,18 @@ import { useState } from 'react'
 import { Wafel, Speech } from '../components/Wafel'
 import { fx } from '../fx'
 import { update } from '../store'
+import { LangSwitch } from '../components/LangSwitch'
+import { t, useLang } from '../i18n'
 
 const GOALS = [
-  { xp: 10, label: 'Na luzie', time: '5 min dziennie' },
-  { xp: 20, label: 'Regularnie', time: '10 min dziennie' },
-  { xp: 30, label: 'Na serio', time: '15 min dziennie' },
-  { xp: 50, label: 'Turbo', time: '25 min dziennie' },
-]
+  { xp: 10, label: 'goal.10', min: 5 },
+  { xp: 20, label: 'goal.20', min: 10 },
+  { xp: 30, label: 'goal.30', min: 15 },
+  { xp: 50, label: 'goal.50', min: 25 },
+] as const
 
 export function Onboarding({ onFinish }: { onFinish: (mode: 'zero' | 'test') => void }) {
+  useLang()
   const [step, setStep] = useState(0)
   const [name, setName] = useState('')
   const [goal, setGoal] = useState(20)
@@ -28,45 +31,46 @@ export function Onboarding({ onFinish }: { onFinish: (mode: 'zero' | 'test') => 
         <div className="ob-step center">
           <Wafel mood="wave" size={170} className="bounce" />
           <h1>Akademia Guliwera</h1>
-          <p className="lead">Język biznesu w 5 minut dziennie. EBITDA, CAPEX, macierz BCG, MECE i wszystko, o czym mówią na zarządzie.</p>
-          <button className="btn big" onClick={next}>Zaczynamy</button>
+          <p className="lead">{t('ob.lead')}</p>
+          <button className="btn big" onClick={next}>{t('ob.start')}</button>
+          <LangSwitch />
         </div>
       )}
       {step === 1 && (
         <div className="ob-step">
-          <Speech mood="happy" text="Cześć! Jestem Wafel, owczarek z Guliwera 4. Pilnuję, żeby nikt nie zgubił się w liczbach. Jak mam do Ciebie mówić?" />
-          <input className="input" placeholder="Twoje imię" value={name} autoFocus maxLength={30}
+          <Speech mood="happy" text={t('ob.hello')} />
+          <input className="input" placeholder={t('ob.namePh')} aria-label={t('ob.namePh')} value={name} autoFocus maxLength={30}
             onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && name.trim() && next()} />
-          <button className="btn big" disabled={!name.trim()} onClick={next}>Dalej</button>
+          <button className="btn big" disabled={!name.trim()} onClick={next}>{t('common.next')}</button>
         </div>
       )}
       {step === 2 && (
         <div className="ob-step">
-          <Speech mood="think" text={`Miło Cię poznać, ${name.trim()}! Ile czasu dziennie dajesz sobie na naukę?`} />
+          <Speech mood="think" text={t('ob.goalQ', { name: name.trim() })} />
           <div className="goal-list">
             {GOALS.map((g) => (
-              <button key={g.xp} className={`opt goal-opt ${goal === g.xp ? 'sel' : ''}`} onClick={() => { fx('tap'); setGoal(g.xp) }}>
-                <b>{g.label}</b><span>{g.time} · {g.xp} XP</span>
+              <button key={g.xp} className={`opt goal-opt ${goal === g.xp ? 'sel' : ''}`} aria-pressed={goal === g.xp} onClick={() => { fx('tap'); setGoal(g.xp) }}>
+                <b>{t(g.label)}</b><span>{t('goal.time', { n: g.min })} · {g.xp} XP</span>
               </button>
             ))}
           </div>
-          <button className="btn big" onClick={next}>Dalej</button>
+          <button className="btn big" onClick={next}>{t('common.next')}</button>
         </div>
       )}
       {step === 3 && (
         <div className="ob-step">
-          <Speech mood="happy" text="Ostatnie pytanie: od czego zaczynamy?" />
+          <Speech mood="happy" text={t('ob.lastQ')} />
           <button className="opt level-opt" onClick={() => end('zero')}>
-            <b>Zaczynam od zera</b>
-            <span>Pierwsza lekcja: przychód, koszt, zysk</span>
+            <b>{t('ob.zero')}</b>
+            <span>{t('ob.zeroSub')}</span>
           </button>
           <button className="opt level-opt" onClick={() => end('test')}>
-            <b>Coś już wiem: sprawdź mnie</b>
-            <span>Krótki test (ok. 3 min) dopasuje poziom</span>
+            <b>{t('ob.test')}</b>
+            <span>{t('ob.testSub')}</span>
           </button>
         </div>
       )}
-      <div className="dots">{[0, 1, 2, 3].map((i) => <span key={i} className={i === step ? 'on' : ''} />)}</div>
+      <div className="dots" aria-hidden>{[0, 1, 2, 3].map((i) => <span key={i} className={i === step ? 'on' : ''} />)}</div>
     </div>
   )
 }

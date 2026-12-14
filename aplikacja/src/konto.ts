@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import { pozycjaWSciezce } from './content'
 import { getState, mergeRemote, subscribe, toRemote, type Remote } from './store'
+import { t } from './i18n'
 
 // Konto na guliwera4.pl. Wtyczka WordPress wstrzykuje window.GK_AK do index.html,
 // gdy użytkownik jest zalogowany. Postęp do rabatu liczy serwer (nie da się go podbić w przeglądarce).
@@ -59,7 +60,7 @@ async function call(path: string, body?: unknown): Promise<StatusRabatu> {
     body: body === undefined ? undefined : JSON.stringify(body),
   })
   const data = await r.json().catch(() => ({}))
-  if (!r.ok) throw new Error((data as { message?: string }).message || `Błąd ${r.status}`)
+  if (!r.ok) throw new Error((data as { message?: string }).message || t('common.error', { n: r.status }))
   return data as StatusRabatu
 }
 
@@ -123,7 +124,7 @@ export async function wyslijKolejke() {
   } catch (e) {
     // Nieznana lekcja (400) wyrzucamy z kolejki, resztę ponowimy później.
     if (String(e).includes('Nieznana')) zapisz(kolejka().slice(1))
-    else set(status, 'Brak połączenia z guliwera4.pl. Postęp wyślemy później.')
+    else set(status, t('konto.offline'))
   } finally {
     trwa = false
   }

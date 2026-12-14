@@ -2,14 +2,15 @@ import { useMemo, useState } from 'react'
 import { shuffle, type Exercise } from '../content'
 import { fx } from '../fx'
 import { Wafel, oops, praise } from './Wafel'
+import { t, type Key } from '../i18n'
 
-const LABEL: Record<Exercise['kind'], string> = {
-  choice: 'Wybierz odpowiedź',
-  tf: 'Prawda czy fałsz?',
-  fill: 'Uzupełnij lukę',
-  match: 'Połącz w pary',
-  order: 'Ułóż we właściwej kolejności',
-  sort: 'Rozłóż do szuflad',
+const LABEL: Record<Exercise['kind'], Key> = {
+  choice: 'ex.choice',
+  tf: 'ex.tf',
+  fill: 'ex.fill',
+  match: 'ex.match',
+  order: 'ex.order',
+  sort: 'ex.sort',
 }
 
 type Props = {
@@ -45,7 +46,7 @@ export function ExerciseCard({ ex, onResult, onContinue, allowSkip }: Props) {
   return (
     <div className="exercise">
       <div className="ex-body">
-        <div className="ex-label">{LABEL[ex.kind]}</div>
+        <div className="ex-label">{t(LABEL[ex.kind])}</div>
         <h2 className="ex-q">{renderQ(ex)}</h2>
         {(ex.kind === 'choice' || ex.kind === 'fill') && <ChoiceView ex={ex} locked={locked} register={register} />}
         {ex.kind === 'tf' && <TFView answer={ex.answer} locked={locked} register={register} />}
@@ -54,30 +55,30 @@ export function ExerciseCard({ ex, onResult, onContinue, allowSkip }: Props) {
         {ex.kind === 'match' && <MatchView pairs={ex.pairs} done={() => reveal(true)} />}
       </div>
 
-      <div className={`footer ${phase === 'feedback' ? (correct ? 'ok' : 'bad') : ''}`}>
+      <div className={`footer ${phase === 'feedback' ? (correct ? 'ok' : 'bad') : ''}`} aria-live="polite">
         {phase === 'feedback' ? (
           <>
             <div className="fb">
               <Wafel mood={correct ? 'cheer' : 'sad'} size={56} />
               <div>
                 <div className="fb-title">{msg}</div>
-                {!correct && solution && <div className="fb-sol">Poprawnie: <b>{solution}</b></div>}
+                {!correct && solution && <div className="fb-sol">{t('ex.correct')} <b>{solution}</b></div>}
                 {ex.explain && <div className="fb-exp">{ex.explain}</div>}
               </div>
             </div>
             <button className={`btn big ${correct ? 'green' : 'red'}`} onClick={() => { fx('tap'); onContinue() }} autoFocus>
-              Dalej
+              {t('common.next')}
             </button>
           </>
         ) : ex.kind === 'match' ? (
-          <div className="hint">Dotknij pojęcia, a potem jego pary.</div>
+          <div className="hint">{t('ex.matchHint')}</div>
         ) : (
           <div className="row">
             {allowSkip && (
-              <button className="btn ghost" onClick={() => reveal(false)}>Nie wiem</button>
+              <button className="btn ghost" onClick={() => reveal(false)}>{t('ex.dontKnow')}</button>
             )}
             <button className="btn big" disabled={!ready} onClick={() => reveal(checker())}>
-              Sprawdź
+              {t('ex.check')}
             </button>
           </div>
         )}
@@ -89,14 +90,14 @@ export function ExerciseCard({ ex, onResult, onContinue, allowSkip }: Props) {
 function renderQ(ex: Exercise) {
   if (ex.kind !== 'fill') return ex.q
   const [a, b] = ex.q.split('___')
-  return <>{a}<span className="blank">____</span>{b}</>
+  return <>{a}<span className="blank" role="img" aria-label={t('ex.blank')}>____</span>{b}</>
 }
 
 function solutionText(ex: Exercise): string | null {
   switch (ex.kind) {
     case 'choice':
     case 'fill': return ex.options[0]
-    case 'tf': return ex.answer ? 'Prawda' : 'Fałsz'
+    case 'tf': return ex.answer ? t('ex.true') : t('ex.false')
     case 'order': return ex.tokens.join(' → ')
     case 'sort': return ex.items.map(([t, b]) => `${t}: ${ex.buckets[b]}`).join(' · ')
     default: return null
@@ -120,7 +121,7 @@ function ChoiceView({ ex, locked, register }: { ex: Exercise & { options: string
             disabled={locked}
             onClick={() => { fx('tap'); setSel(i); register(true, () => opts[i] === ex.options[0]) }}
           >
-            <span className="opt-key">{i + 1}</span>{o}
+            <span className="opt-key" aria-hidden>{i + 1}</span>{o}
           </button>
         )
       })}
@@ -137,7 +138,7 @@ function TFView({ answer, locked, register }: { answer: boolean; locked: boolean
         return (
           <button key={String(v)} className={`opt tf-btn ${cls}`} disabled={locked}
             onClick={() => { fx('tap'); setSel(v); register(true, () => v === answer) }}>
-            {v ? '✓ Prawda' : '✗ Fałsz'}
+            <span aria-hidden>{v ? '✓ ' : '✗ '}</span>{v ? t('ex.true') : t('ex.false')}
           </button>
         )
       })}
@@ -159,7 +160,7 @@ function OrderView({ tokens, locked, register }: { tokens: string[]; locked: boo
   return (
     <div className="order">
       <ol className="order-line">
-        {picked.length === 0 && <li className="placeholder">Dotykaj kafelków poniżej po kolei</li>}
+        {picked.length === 0 && <li className="placeholder">{t('ex.orderPh')}</li>}
         {picked.map((t, pos) => (
           <li key={t}>
             <button className={`chip ${locked ? (t === pos ? 'right' : 'wrong') : ''}`} disabled={locked}

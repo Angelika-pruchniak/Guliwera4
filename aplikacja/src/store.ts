@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { flatLessons, pozycjaWSciezce, sciezkaDzialu, units, type Sciezka } from './content'
+import { t, type Key } from './i18n'
 
 export const PRICE_FREEZE = 50
 const SRS_DAYS = [0, 1, 3, 7, 14, 30]
@@ -111,6 +112,7 @@ function touchStreak(s: State): boolean {
 }
 
 // ───── poziomy ─────
+// Nazwy w LEVELS to polskie źródło; na ekranie pokazujemy levelName(index) w wybranym języku.
 export const LEVELS: [number, string][] = [
   [0, 'Liliput'], [60, 'Praktykant'], [150, 'Asystent'], [300, 'Analityk'], [500, 'Koordynator'],
   [750, 'Kierownik'], [1050, 'Manager'], [1400, 'Dyrektor'], [1850, 'Strateg'],
@@ -139,6 +141,11 @@ export const BADGES: { id: string; name: string; desc: string; test: (s: State) 
   { id: 'prompt', name: 'Mówię do AI', desc: 'Ukończ dział „Promptowanie”', test: (s) => units.some((u, i) => u.id === 'ai2' && unitDone(s, i)) },
   { id: 'ai', name: 'Guliwer AI', desc: 'Ukończ wszystkie działy ścieżki AI', test: (s) => units.every((u, i) => u.sciezka !== 'ai' || unitDone(s, i)) },
 ]
+/** Nazwa poziomu (od 1) i odznaki w wybranym języku. */
+export const levelName = (index: number) => t(`level.${index}` as Key)
+export const badgeName = (id: string) => t(`badge.${id}.name` as Key)
+export const badgeDesc = (id: string) => t(`badge.${id}.desc` as Key)
+
 function unitDone(s: State, u: number) {
   return units[u].lessons.every((l) => s.done[l.id])
 }
@@ -183,7 +190,8 @@ export type Rewards = {
   coins: number
   streakUp: boolean
   streak: number
-  levelUp: string | null
+  /** Numer nowego poziomu (od 1), jeśli awans. */
+  levelUp: number | null
   badges: string[]
   goalReached: boolean
 }
@@ -210,7 +218,7 @@ function finish(s: State, xp: number, coins: number): Rewards {
   const lvl = levelOf(s.xp)
   return {
     xp, coins, streakUp, streak: s.streak,
-    levelUp: lvl.index > lvlBefore ? lvl.name : null,
+    levelUp: lvl.index > lvlBefore ? lvl.index : null,
     badges: grantBadges(s),
     goalReached: before < s.dailyGoal && before + xp >= s.dailyGoal,
   }

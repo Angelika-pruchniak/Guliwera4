@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useInstall } from '../install'
 import { Wafel } from './Wafel'
+import { t } from '../i18n'
 
 export function InstallCard() {
   const { installed, canPrompt, ios, prompt } = useInstall()
@@ -14,16 +15,16 @@ export function InstallCard() {
     <div className="install-card">
       <Wafel mood="wave" size={48} />
       <div className="install-text">
-        <b>Zainstaluj Akademię na telefonie</b>
+        <b>{t('install.title')}</b>
         {howto ? (
-          <span>W Safari dotknij <b>Udostępnij</b> (kwadrat ze strzałką), a potem <b>Do ekranu początkowego</b>.</span>
+          <span>{t('install.ios')}</span>
         ) : (
-          <span>Ikona Wafla na ekranie, działa też offline.</span>
+          <span>{t('install.sub')}</span>
         )}
       </div>
       <div className="install-btns">
-        <button className="btn small" onClick={() => (canPrompt ? prompt() : setHowto(true))}>Zainstaluj</button>
-        <button className="icon-btn" aria-label="Ukryj" onClick={hide}>✕</button>
+        <button className="btn small" onClick={() => (canPrompt ? prompt() : setHowto(true))}>{t('install.btn')}</button>
+        <button className="icon-btn" aria-label={t('common.hide')} onClick={hide}>✕</button>
       </div>
     </div>
   )

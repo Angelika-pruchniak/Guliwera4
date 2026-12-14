@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react'
 import { BIZNES_N, pick, quickExercises, units } from '../content'
 import { ExerciseCard } from '../components/ExerciseCard'
 import { Progress } from '../components/ui'
+import { t } from '../i18n'
 
 const PER_UNIT = 2
 
@@ -26,9 +27,9 @@ export function Placement({ onDone, onExit, maxUnit = BIZNES_N }: { onDone: (uni
   return (
     <div className="session">
       <header className="session-top">
-        <button className="icon-btn" aria-label="Zamknij" onClick={onExit}>✕</button>
+        <button className="icon-btn" aria-label={t('common.close')} onClick={onExit}>✕</button>
         <Progress value={(unit * PER_UNIT + step) / (ile * PER_UNIT)} color="var(--lilac)" />
-        <span className="stat small">Dział {unit + 1}/{ile}</span>
+        <span className="stat small">{t('placement.unit', { i: unit + 1, n: ile })}</span>
       </header>
       <div className="placement-unit">{units[unit].title}</div>
       <div className="session-main" key={`${unit}-${step}`}>

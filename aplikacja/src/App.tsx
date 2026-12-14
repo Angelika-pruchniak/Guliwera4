@@ -3,6 +3,7 @@ import { BIZNES_N, flatLessons, pick, quickExercises, units, type Item } from '.
 import { Wafel } from './components/Wafel'
 import { Coin, Confetti, Paw } from './components/ui'
 import { fx } from './fx'
+import { getLang, isDraft, t, useLang } from './i18n'
 import { DARMOWE_DZIALY, dzialZablokowany, jestPro, konto, useRabat, wyslijKolejke, zglosAktywnosc, zglosLekcje } from './konto'
 import { ProZakup } from './components/ProCard'
 import { Certyfikat } from './screens/Certyfikat'
@@ -31,6 +32,7 @@ type View =
 
 export default function App() {
   const s = useStore()
+  useLang() // zmiana języka odświeża cały interfejs
   const [tab, setTab] = useState<Tab>('path')
   const [view, setView] = useState<View>({ name: 'tabs' })
   const [proModal, setProModal] = useState(false)
@@ -53,7 +55,7 @@ export default function App() {
   const accuracy = (r: SessionResult) => (r.total ? (r.total - r.firstTryWrong.length) / r.total : 1)
 
   if (!s.onboarded && czekaNaKonto) {
-    return <div className="result"><Wafel mood="think" size={120} className="bounce" /><p className="lead">Wafel szuka Twojego postępu…</p></div>
+    return <div className="result"><Wafel mood="think" size={120} className="bounce" /><p className="lead">{t('app.loadingAccount')}</p></div>
   }
   if (!s.onboarded) {
     return <Onboarding onFinish={(m) => setView(m === 'test' ? { name: 'placement' } : { name: 'tabs' })} />
@@ -67,14 +69,14 @@ export default function App() {
           maxUnit={pro ? BIZNES_N : (rab?.darmoweDzialy ?? DARMOWE_DZIALY)}
           onDone={(u) => {
             const rewards = passTest(u, true)
-            const zaliczone = u === 1 ? 'Dział 1 masz zaliczony' : `Działy 1–${u} masz zaliczone`
+            const v = { u, next: u + 1, title: units[u].title }
             setView({
-              name: 'result', rewards, accuracy: null, seconds: null, heading: 'Poziom sprawdzony!',
+              name: 'result', rewards, accuracy: null, seconds: null, heading: t('placement.heading'),
               title: u === 0
-                ? 'Zaczynamy od podstaw: dział 1, „Język pieniędzy”. Wafel poprowadzi Cię krok po kroku.'
+                ? t('placement.fromZero', { title: units[0].title })
                 : dzialZablokowany(rab, u)
-                  ? `Brawo! ${zaliczone} – darmowa część Akademii nie ma przed Tobą tajemnic. Kolejny krok: dział ${u + 1}, „${units[u].title}” w Akademii Pro.`
-                  : `Twój start: dział ${u + 1}, „${units[u].title}”. ${zaliczone}, możesz ${u === 1 ? 'do niego' : 'do nich'} wracać.`,
+                  ? t(u === 1 ? 'placement.freeDoneOne' : 'placement.freeDoneMany', v)
+                  : t(u === 1 ? 'placement.startOne' : 'placement.startMany', v),
             })
           }}
         />
@@ -100,31 +102,31 @@ export default function App() {
     case 'review':
       return (
         <Session
-          title="Powtórka"
+          title={t('review.title')}
           items={view.items}
           mode="review"
           onExit={home}
           onDone={(r) => {
             const rewards = completeReview(r)
             zglosAktywnosc()
-            setView({ name: 'result', rewards, accuracy: accuracy(r), seconds: r.seconds, heading: 'Powtórka zrobiona!', title: 'Pamięć odświeżona. Wafel przybija piątkę łapą.' })
+            setView({ name: 'result', rewards, accuracy: accuracy(r), seconds: r.seconds, heading: t('review.heading'), title: t('review.text') })
           }}
         />
       )
     case 'test':
       return (
         <Session
-          title="Sprawdzian"
+          title={t('test.title')}
           items={view.items}
           mode="test"
           maxMistakes={2}
           onExit={home}
           onDone={(r) => {
             if (r.mistakes > 2) {
-              return setView({ name: 'info', mood: 'sad', title: 'Tym razem się nie udało', text: 'Spokojnie, przejdź kilka lekcji i spróbuj ponownie. Sprawdzian można powtarzać bez limitu.' })
+              return setView({ name: 'info', mood: 'sad', title: t('test.failTitle'), text: t('test.failText') })
             }
             const rewards = passTest(view.unit, false)
-            setView({ name: 'result', rewards, accuracy: accuracy(r), seconds: r.seconds, heading: 'Sprawdzian zdany!', title: `Przeskakujesz do działu „${units[view.unit].title}”.` })
+            setView({ name: 'result', rewards, accuracy: accuracy(r), seconds: r.seconds, heading: t('test.heading'), title: t('test.jump', { title: units[view.unit].title }) })
           }}
         />
       )
@@ -139,7 +141,7 @@ export default function App() {
           <Wafel mood={view.mood} size={140} className={view.mood === 'cheer' ? 'jump' : ''} />
           <h1>{view.title}</h1>
           <p className="lead">{view.text}</p>
-          <button className="btn big result-btn" onClick={home}>Dalej</button>
+          <button className="btn big result-btn" onClick={home}>{t('common.next')}</button>
         </div>
       )
   }
@@ -156,16 +158,16 @@ export default function App() {
   const chest = (u: number) => {
     const amount = openChest(u)
     fx('coin')
-    setView({ name: 'info', mood: 'cheer', title: `+${amount} monet!`, text: `Paczka od Wafla za etap „${units[u].title}” otwarta. Monety wydasz w sklepiku Wafla.` })
+    setView({ name: 'info', mood: 'cheer', title: t('chest.title', { n: amount }), text: t('chest.text', { title: units[u].title }) })
   }
 
   const streak = visibleStreak(s)
   return (
     <div className="app">
       <header className="topbar">
-        <span className="stat" title="Dni nauki z rzędu"><Paw off={!didToday(s)} /> {streak}</span>
-        <span className="brand">Akademia <i>Guliwera</i></span>
-        <span className="stat" title="Monety"><Coin /> {s.coins}</span>
+        <span className="stat" title={t('top.streak')} aria-label={`${t('top.streak')}: ${streak}`}><Paw off={!didToday(s)} /> {streak}</span>
+        <span className="brand">Akademia <i>Guliwera</i>{isDraft() && <span className="draft-tag brand-draft" title={t('lang.draft')}>{getLang() === 'lv' ? 'melnraksts' : 'draft'}</span>}</span>
+        <span className="stat" title={t('top.coins')} aria-label={`${t('top.coins')}: ${s.coins}`}><Coin /> {s.coins}</span>
       </header>
       <main className="content">
         {tab === 'path' && <Home onLesson={startLesson} onSkip={startSkip} onChest={chest} pro={pro} />}
@@ -173,8 +175,8 @@ export default function App() {
         {tab === 'profile' && <Profile onCert={() => setView({ name: 'cert' })} />}
       </main>
       <nav className="bottomnav">
-        {([['path', 'Ścieżka'], ['practice', 'Powtórki'], ['profile', 'Profil']] as const).map(([id, label]) => (
-          <button key={id} className={tab === id ? 'on' : ''} onClick={() => { fx('tap'); setTab(id) }}>
+        {([['path', t('nav.path')], ['practice', t('nav.practice')], ['profile', t('nav.profile')]] as const).map(([id, label]) => (
+          <button key={id} className={tab === id ? 'on' : ''} aria-current={tab === id ? 'page' : undefined} onClick={() => { fx('tap'); setTab(id) }}>
             <NavIcon id={id} />{label}
           </button>
         ))}
@@ -183,9 +185,9 @@ export default function App() {
         <div className="modal-bg" onClick={() => setProModal(false)}>
           <div className="modal" onClick={(e) => e.stopPropagation()}>
             <Wafel mood="think" size={90} />
-            <h3>Ten dział jest w Akademii Pro</h3>
+            <h3>{t('pro.modalTitle')}</h3>
             <ProZakup compact />
-            <button className="btn ghost" onClick={() => setProModal(false)}>Może później</button>
+            <button className="btn ghost" onClick={() => setProModal(false)}>{t('common.later')}</button>
           </div>
         </div>
       )}
@@ -194,7 +196,7 @@ export default function App() {
 }
 
 function NavIcon({ id }: { id: Tab }) {
-  const common = { width: 26, height: 26, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2.2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
+  const common = { width: 26, height: 26, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2.2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true }
   if (id === 'path') return <svg {...common}><circle cx="6" cy="18" r="2.5" /><circle cx="18" cy="6" r="2.5" /><path d="M8.5 18h5a3.5 3.5 0 0 0 0-7h-3a3.5 3.5 0 0 1 0-7h5" /></svg>
   if (id === 'practice') return <svg {...common}><path d="M20 11a8 8 0 0 0-14.5-4.5M4 4v4h4" /><path d="M4 13a8 8 0 0 0 14.5 4.5M20 20v-4h-4" /></svg>
   return <svg {...common}><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>

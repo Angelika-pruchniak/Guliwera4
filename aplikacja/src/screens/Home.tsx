@@ -4,6 +4,7 @@ import { InstallCard } from '../components/InstallCard'
 import { Wafel } from '../components/Wafel'
 import { Parcel, Paw, Progress } from '../components/ui'
 import { fx } from '../fx'
+import { t } from '../i18n'
 import { DARMOWE_DZIALY } from '../konto'
 import { chestReady, currentLesson, dayDiff, dayKey, lessonStatus, unitReached, useStore, ustawSciezke } from '../store'
 
@@ -56,18 +57,18 @@ export function Home({ onLesson, onSkip, onChest, pro = false }: Props) {
       <div className="goal-card">
         <Wafel mood={goalDone ? 'cheer' : missed ? 'wait' : idle} size={58} />
         <div className="goal-text">
-          <span className="hand">{goalDone ? 'Hau! Cel dnia zrobiony' : missed ? `Wafel czekał ${gap} dni` : 'Dzisiejszy spacer z Waflem'}</span>
-          <b>{todayXp}/{s.dailyGoal} XP · {doneCount}/{lekcjeSciezki.length} lekcji</b>
+          <span className="hand">{goalDone ? t('home.goalDone') : missed ? t('home.waited', { n: gap }) : t('home.walk')}</span>
+          <b>{todayXp}/{s.dailyGoal} XP · {t('home.lessonsCount', { done: doneCount, all: lekcjeSciezki.length })}</b>
           <Progress value={todayXp / s.dailyGoal} color="var(--coral)" />
         </div>
       </div>
 
-      <div className="sciezki" role="tablist" aria-label="Ścieżka nauki">
+      <div className="sciezki" role="tablist" aria-label={t('home.pathsLabel')}>
         {SCIEZKI.map((p) => (
           <button key={p.id} role="tab" aria-selected={sciezka === p.id} className={`sciezka-btn ${sciezka === p.id ? 'on' : ''}`}
             onClick={() => { fx('tap'); ustawSciezke(p.id) }}>
-            <b>{p.id === 'ai' ? '✨ ' : '📊 '}{p.nazwa}</b>
-            <span>{p.opis}</span>
+            <b><span aria-hidden>{p.id === 'ai' ? '✨ ' : '📊 '}</span>{t(`path.${p.id}.name`)}</b>
+            <span>{t(`path.${p.id}.desc`)}</span>
           </button>
         ))}
       </div>
@@ -84,16 +85,16 @@ export function Home({ onLesson, onSkip, onChest, pro = false }: Props) {
           <section key={u.id} className={`etap c-${u.color}`}>
             <header className="etap-head">
               <div className="etap-nr">
-                <span>{sciezka === 'ai' ? 'AI · etap' : 'Etap'}</span>
+                <span>{sciezka === 'ai' ? t('home.stageAi') : t('home.stage')}</span>
                 <b>{poz + 1}</b>
               </div>
               <div className="etap-txt">
                 <h2>{u.title}{!pro && poz >= DARMOWE_DZIALY && <span className="unit-pro">PRO</span>}</h2>
                 <div className="etap-sub">{u.subtitle}</div>
-                <div className="etap-licznik">{ukonczone}/{lessons.length} przystanków</div>
+                <div className="etap-licznik">{t('home.stops', { done: ukonczone, all: lessons.length })}</div>
               </div>
               {!reached && sciezka === 'biznes' && (
-                <button className="btn small light" onClick={() => { fx('tap'); onSkip(ui) }}>Przeskocz</button>
+                <button className="btn small light" onClick={() => { fx('tap'); onSkip(ui) }}>{t('home.skip')}</button>
               )}
             </header>
 
@@ -110,15 +111,15 @@ export function Home({ onLesson, onSkip, onChest, pro = false }: Props) {
                       {isCur ? <Wafel mood="wave" size={46} /> : st === 'done' ? <span className="slad-ok">✓</span> : st === 'locked' ? <span className="slad-lock" /> : <Paw size={20} />}
                     </div>
                     <button className="karta" disabled={st === 'locked'}
-                      aria-label={`Lekcja ${i + 1}: ${l.title}${st === 'locked' ? ' (zablokowana)' : ''}`}
+                      aria-label={t(st === 'locked' ? 'home.lessonAriaLocked' : 'home.lessonAria', { i: i + 1, title: l.title })}
                       onClick={() => { fx('tap'); onLesson(l.flatIndex) }}>
-                      <span className="karta-nr">Lekcja {i + 1}</span>
+                      <span className="karta-nr">{t('home.lessonNr', { i: i + 1 })}</span>
                       <span className="karta-tytul">{l.title}</span>
-                      <span className="karta-meta">{st === 'locked' ? 'Najpierw poprzedni przystanek' : `${zadan} zadań · ok. ${Math.max(3, Math.round(zadan * 0.7))} min`}</span>
-                      {isCur && <span className="karta-cta">{times > 0 ? 'Powtórz' : 'Ruszamy z Waflem'} →</span>}
+                      <span className="karta-meta">{st === 'locked' ? t('home.lockedMeta') : t('home.meta', { n: zadan, min: Math.max(3, Math.round(zadan * 0.7)) })}</span>
+                      {isCur && <span className="karta-cta">{times > 0 ? t('home.repeat') : t('home.go')} <span aria-hidden>→</span></span>}
                       {st === 'done' && !isCur && (
-                        <span className="pieczatka" aria-label={`Zaliczona ${times} raz${times > 1 ? 'y' : ''}`}>
-                          zaliczone{times > 1 ? ` ×${times}` : ''}
+                        <span className="pieczatka" aria-label={t('home.doneAria', { n: times })}>
+                          {t('home.stamp')}{times > 1 ? ` ×${times}` : ''}
                         </span>
                       )}
                     </button>
@@ -128,9 +129,9 @@ export function Home({ onLesson, onSkip, onChest, pro = false }: Props) {
               <li className={`przystanek paczka ${paczka ? 'gotowa' : otwarta ? 'otwarta' : ''}`}>
                 <div className="slad" aria-hidden><Parcel size={34} open={otwarta} /></div>
                 <button className="karta" disabled={!paczka} onClick={() => onChest(ui)}>
-                  <span className="karta-nr">Meta etapu</span>
-                  <span className="karta-tytul">Paczka od Wafla</span>
-                  <span className="karta-meta">{otwarta ? 'Otwarta. Smacznego!' : paczka ? 'Gotowa! Dotknij, żeby otworzyć' : 'Ukończ wszystkie przystanki etapu'}</span>
+                  <span className="karta-nr">{t('home.chestNr')}</span>
+                  <span className="karta-tytul">{t('home.chestTitle')}</span>
+                  <span className="karta-meta">{otwarta ? t('home.chestOpen') : paczka ? t('home.chestReady') : t('home.chestLocked')}</span>
                 </button>
               </li>
             </ol>
@@ -139,7 +140,7 @@ export function Home({ onLesson, onSkip, onChest, pro = false }: Props) {
       })}
       <div className="path-end">
         <Wafel mood="think" size={80} />
-        <p>{sciezka === 'ai' ? 'Kolejne etapy o AI w przygotowaniu. Wafel testuje nowe narzędzia!' : 'Kolejne etapy w przygotowaniu. Wafel już węszy za nowymi tematami!'}</p>
+        <p>{sciezka === 'ai' ? t('home.endAi') : t('home.endBiznes')}</p>
       </div>
     </div>
   )

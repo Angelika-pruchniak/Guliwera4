@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { konto, mnoznik, odbierzKupon, rabat, ustawZgode, useRabat, wyslijKolejke } from '../konto'
 import { Progress } from './ui'
+import { fmtDate, fmtNum, t } from '../i18n'
 
-const PROGI: [number, string][] = [[4, '×0,5'], [8, '×0,75'], [14, '×1']]
+const PROGI: [number, number][] = [[4, 0.5], [8, 0.75], [14, 1]]
 
 /** Rabat w sklepie guliwera4.pl za regularną naukę. */
 export function RabatCard() {
@@ -13,13 +14,13 @@ export function RabatCard() {
   if (!konto) {
     return (
       <div className="card rabat">
-        <h3>Rabat na materiały</h3>
-        <p className="muted small">Zaloguj się na guliwera4.pl, żeby za regularną naukę dostać do 30% rabatu na PDF-y Kierunek Zysk.</p>
-        <a className="btn small" href="/moje-konto/?akademia=1">Zaloguj się</a>
+        <h3>{t('rabat.title')}</h3>
+        <p className="muted small">{t('rabat.loginText')}</p>
+        <a className="btn small" href="/moje-konto/?akademia=1">{t('rabat.login')}</a>
       </div>
     )
   }
-  if (!s) return <div className="card rabat"><h3>Rabat na materiały</h3><p className="muted small">{blad ?? 'Wczytuję…'}</p></div>
+  if (!s) return <div className="card rabat"><h3>{t('rabat.title')}</h3><p className="muted small">{blad ?? t('common.loading')}</p></div>
 
   const nastepnyProg = PROGI.find(([d]) => s.aktywneDni < d)
   const dalej = rabat(s.lekcje + 1, s.wszystkie, s.aktywneDni)
@@ -27,42 +28,42 @@ export function RabatCard() {
 
   return (
     <div className="card rabat">
-      <h3>Rabat na materiały <span className="rabat-proc">{s.rabat}%</span></h3>
-      <p className="muted small">Rabat rośnie z każdą ukończoną lekcją, ale liczy się tylko przy regularnej nauce. Maksymalnie {s.rabatMax}% na PDF-y Kierunek Zysk.</p>
+      <h3>{t('rabat.title')} <span className="rabat-proc">{s.rabat}%</span></h3>
+      <p className="muted small">{t('rabat.desc', { max: s.rabatMax })}</p>
 
-      <div className="rabat-wiersz"><span>Ukończone lekcje</span><b>{s.lekcje} / {s.wszystkie}</b></div>
+      <div className="rabat-wiersz"><span>{t('rabat.lessons')}</span><b>{s.lekcje} / {s.wszystkie}</b></div>
       <Progress value={s.lekcje / Math.max(1, s.wszystkie)} color="var(--coral)" />
-      <div className="rabat-wiersz"><span>Aktywne dni (ostatnie {s.okno})</span><b>{s.aktywneDni} · mnożnik ×{String(mnoznik(s.aktywneDni)).replace('.', ',')}</b></div>
+      <div className="rabat-wiersz"><span>{t('rabat.days', { n: s.okno })}</span><b>{s.aktywneDni} · {t('rabat.mult', { m: fmtNum(mnoznik(s.aktywneDni)) })}</b></div>
       <Progress value={Math.min(1, s.aktywneDni / 14)} color="var(--lilac)" />
 
       <p className="small">
         {nastepnyProg
-          ? <>Jeszcze <b>{nastepnyProg[0] - s.aktywneDni}</b> aktywnych dni do mnożnika {nastepnyProg[1]}.</>
-          : <>Pełny mnożnik! Ucz się dalej, żeby go utrzymać.</>}
-        {s.lekcje < s.wszystkie && dalej > s.rabat && <> Kolejna lekcja: {dalej}%.</>}
-        {s.dzisLekcji >= s.limitDzienny && <> Dziś zaliczono już {s.limitDzienny} nowe lekcje do rabatu, kolejne policzymy jutro.</>}
+          ? t('rabat.toNext', { n: nastepnyProg[0] - s.aktywneDni, m: fmtNum(nastepnyProg[1]) })
+          : t('rabat.full')}
+        {s.lekcje < s.wszystkie && dalej > s.rabat && <> {t('rabat.nextLesson', { p: dalej })}</>}
+        {s.dzisLekcji >= s.limitDzienny && <> {t('rabat.dailyLimit', { n: s.limitDzienny })}</>}
       </p>
 
       {k && k.aktualny && (
         <div className="kupon">
-          <span className="muted small">Twój kupon −{k.procent}% (ważny do {k.wazneDo})</span>
+          <span className="muted small">{t('rabat.coupon', { p: k.procent, date: fmtDate(k.wazneDo) })}</span>
           <b className="kupon-kod">{k.kod}</b>
           <div className="row">
-            <button className="btn small ghost" onClick={() => { void navigator.clipboard?.writeText(k.kod); setKopiuj(true) }}>{kopiuj ? 'Skopiowano' : 'Kopiuj kod'}</button>
-            <a className="btn small" href={`${konto.koszyk}?gk_kupon=${encodeURIComponent(k.kod)}`}>Użyj w koszyku</a>
-            <a className="btn small ghost" href={konto.sklep}>Wybierz PDF</a>
+            <button className="btn small ghost" onClick={() => { void navigator.clipboard?.writeText(k.kod); setKopiuj(true) }}>{kopiuj ? t('rabat.copied') : t('rabat.copy')}</button>
+            <a className="btn small" href={`${konto.koszyk}?gk_kupon=${encodeURIComponent(k.kod)}`}>{t('rabat.useCart')}</a>
+            <a className="btn small ghost" href={konto.sklep}>{t('rabat.choosePdf')}</a>
           </div>
         </div>
       )}
       {s.moznaOdebrac && !(k && k.aktualny) && (
-        <button className="btn" onClick={() => void odbierzKupon()}>Odbierz kupon −{s.rabat}%</button>
+        <button className="btn" onClick={() => void odbierzKupon()}>{t('rabat.claim', { p: s.rabat })}</button>
       )}
       {!s.moznaOdebrac && s.rabat > 0 && s.nowyKuponOd && !(k && k.aktualny) && (
-        <p className="muted small">Kolejny kupon od {s.nowyKuponOd}.</p>
+        <p className="muted small">{t('rabat.nextCoupon', { date: fmtDate(s.nowyKuponOd) })}</p>
       )}
 
       <label className="toggle">
-        <span className="small">Chcę dostawać maile od Guliwera 4 (nowe lekcje, materiały, oferty)</span>
+        <span className="small">{t('rabat.consent')}</span>
         <input type="checkbox" checked={s.zgoda} onChange={(e) => void ustawZgode(e.target.checked)} />
       </label>
       {blad && <p className="muted small">{blad}</p>}

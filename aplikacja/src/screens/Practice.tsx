@@ -1,6 +1,7 @@
 import { exerciseById, flatLessons, isExercise, pick, type Exercise } from '../content'
 import { Wafel, Speech } from '../components/Wafel'
 import { currentLesson, dueReviewIds, useStore } from '../store'
+import { t } from '../i18n'
 
 export function practiceItems(s: ReturnType<typeof useStore>) {
   const due = dueReviewIds(s).map((id) => exerciseById.get(id)).filter((e): e is Exercise => !!e)
@@ -17,23 +18,21 @@ export function Practice({ onStart }: { onStart: () => void }) {
   const anyDone = Object.keys(s.done).length > 0
   return (
     <div className="page">
-      <h1 className="page-title">Powtórki</h1>
+      <h1 className="page-title">{t('practice.title')}</h1>
       {anyDone ? (
         <>
-          <Speech mood="think" text={due > 0
-            ? `Mam dla Ciebie ${due} ${due === 1 ? 'pytanie' : due < 5 ? 'pytania' : 'pytań'} do odświeżenia. Pamięć lubi powroty!`
-            : 'Wszystko świeże! Możesz zrobić trening z losowych pytań.'} />
+          <Speech mood="think" text={due > 0 ? t('practice.due', { n: due }) : t('practice.fresh')} />
           <div className="card">
-            <h3>Jak to działa?</h3>
-            <p>Pytania wracają po 1, 3, 7, 14 i 30 dniach. Te z błędem wracają szybciej. Za każdą powtórkę dostajesz XP i monety.</p>
+            <h3>{t('practice.howTitle')}</h3>
+            <p>{t('practice.how')}</p>
           </div>
-          <button className="btn big" onClick={onStart}>{due > 0 ? 'Zacznij powtórkę' : 'Trening losowy'}</button>
+          <button className="btn big" onClick={onStart}>{due > 0 ? t('practice.start') : t('practice.random')}</button>
         </>
       ) : (
         <div className="center">
           <Wafel mood="sleep" size={120} />
-          <p>Tu pojawią się powtórki po Twojej pierwszej lekcji. Na razie możesz potrenować pytania z najbliższej lekcji.</p>
-          <button className="btn big" onClick={onStart}>Trening na rozgrzewkę</button>
+          <p>{t('practice.empty')}</p>
+          <button className="btn big" onClick={onStart}>{t('practice.warmup')}</button>
         </div>
       )}
     </div>
