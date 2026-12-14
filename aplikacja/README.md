@@ -24,5 +24,19 @@ npm run build    # wersja produkcyjna w dist/ (statyczne pliki, dowolny hosting)
 - `src/components/Wafel.tsx`: maskotka (7 min: happy, cheer, sad = zmartwiony przy błędzie, think, wave, sleep = drzemka po 2 min bezczynności, wait = czeka po 45 s bezczynności lub 2+ dniach przerwy); grafiki `public/wafel/*.webp` z `brand/wafel-g4/pozy/`.
 - `src/screens/`: ekrany (powitanie, test poziomujący, ścieżka, lekcja, wynik, powtórki, profil).
 
+## Języki (PL, EN, LV)
+- Interfejs: `src/i18n/` (pl.ts – źródło, en.ts, lv.ts). Język z przeglądarki, przełącznik na powitaniu i w Profilu, rezerwa EN → PL.
+- Lekcje: polskie źródło w `kurs.ts`, `ai.ts`, `erasmus.ts`; tłumaczenia w `src/content/en/`, `src/content/lv/` (ten sam układ, test pilnuje zgodności).
+- Nazwa po angielsku: Guliwera Academy. Łotewski to szkic („melnraksts”) do weryfikacji: `tlumaczenia/lv-weryfikacja.csv` (`npm run arkusz`) i `tlumaczenia/LV-REVIEW-NOTES.md`.
+
+## Erasmus+ i otwarty dostęp
+- Ścieżka „Erasmus+ demo” (`erasmus.ts`): 3 lekcje prototypowe, zawsze bezpłatne (`otwarte: true`), poza rabatem i certyfikatem.
+- `npm run eksport`: lekcje otwarte do `eksport/` (Markdown + HTML do druku, CC BY-NC-SA 4.0). Płatne lekcje nie są eksportowane.
+- Informacja o finansowaniu UE: domyślnie wyłączona (`src/config.ts`); włączać dopiero po przyznaniu grantu: `VITE_FINANSOWANIE_UE=1`.
+
+## Dostępność
+WCAG 2.1 AA: kontrast (nigdy biały tekst na koralu; `--coral-text` dla koralowego tekstu), widoczny fokus, obsługa klawiaturą,
+etykiety dla czytników, `lang` dokumentu zgodny z językiem, offline po pierwszej wizycie (`public/sw.js`). Audyt: axe-core (devDependency).
+
 ## Typy ćwiczeń
 wybór (`c`), prawda/fałsz (`tf`), luka (`fill`), pary (`match`), kolejność (`order`), szuflady (`sort`).
