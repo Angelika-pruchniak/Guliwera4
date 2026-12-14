@@ -6,7 +6,7 @@ export default {
   subtitle: "How an AI chatbot works, where it gets things wrong, what to trust it with",
   lessons: {
     ai1l1: {
-      title: "What is an AI chatbot",
+      title: "What is an AI chatbot?",
       items: [
         { kind: 'teach', title: "A language model in 3 sentences", body: [
           "Chatbots such as Claude, ChatGPT and Gemini run on large language models (LLMs).",
@@ -15,7 +15,7 @@ export default {
         ], example: "Ask a chatbot to summarise an email: it will do it in a second. Ask it for today’s exact euro exchange rate without internet access: it may just guess." },
         { kind: 'choice', q: "What does a language model do when it answers?", options: ["It predicts the next words based on what it has learned","It looks up a ready-made answer in a database","It connects to a person who writes the answer","It copies the first page of Google results"] },
         { kind: 'tf', q: "If a chatbot answers in a confident tone, the answer is definitely true.", explain: "A confident tone doesn’t mean it’s true. Always check facts, numbers and sources." }, // FAŁSZ
-        { kind: 'fill', q: "A made-up answer from AI that sounds convincing is called a ___.", options: ["hallucination","illusion","compilation","update"], explain: "A hallucination is an answer that sounds believable but is untrue." },
+        { kind: 'fill', q: "A made-up answer from AI that sounds convincing is called ___.", options: ["a hallucination","an illusion","a compilation","an update"], explain: "A hallucination is an answer that sounds believable but is untrue." },
         { kind: 'sort', q: "What is an AI chatbot good for, and where do you need to be careful?", buckets: ["Good for this","Be careful, check"], items: [
           "Summarising a long text", // → Good for this
           "A first draft of an email", // → Good for this
@@ -31,7 +31,7 @@ export default {
       items: [
         { kind: 'teach', title: "The chatbot only remembers this conversation", body: [
           "The model sees what is in the current conversation: your messages, its own replies and any attached files. This is the context window.",
-          "A very long conversation can get “blurry”: earlier agreements get lost. Then it’s better to start a new chat and paste in a short summary.",
+          "A very long conversation can get “blurry”: things agreed earlier get lost. Then it’s better to start a new chat and paste in a short summary.",
           "Some apps have memory between conversations or projects with files. Check the settings to see exactly what is remembered.",
         ] },
         { kind: 'choice', q: "The conversation has been going on for an hour and the chatbot is forgetting what you agreed at the start. What do you do?", options: ["Start a new chat and paste in a short summary of what was agreed","Write in capital letters so it focuses","Ask the same question 5 times","Decide that AI is useless"] },

@@ -36,7 +36,7 @@ export default {
           "The growth-share matrix (popularised by Boston Consulting Group) sorts products along two axes: market growth rate and relative market share.",
           "Stars (fast growth, high share): invest.",
           "Cash cows (slow growth, high share): collect the cash.",
-          "Question marks (fast growth, low share): decide whether to invest or let go.",
+          "Question marks (fast growth, low share): decide whether to invest or let them go.",
           "Dogs (slow growth, low share): consider exiting.",
         ] },
         { kind: 'match', q: "Match the quadrant to its description", pairs: [

@@ -19,7 +19,7 @@ export default {
           ["Urgent, not important","Delegate it"],
           ["Neither urgent nor important","Drop it"],
         ] },
-        { kind: 'choice', q: "There is a breakdown at a key customer and the contract is at risk. What do you do?", options: ["Deal with it straight away","Schedule it for next week","Remove it from the list","Put it off until Friday"] },
+        { kind: 'choice', q: "A key customer has a serious technical failure and the contract is at risk. What do you do?", options: ["Deal with it straight away","Schedule it for next week","Remove it from the list","Put it off until Friday"] },
         { kind: 'choice', q: "Where does “prepare a one-year team development plan” go?", options: ["Important, not urgent: schedule it in the calendar","Urgent and important","To be dropped","To be handed to the intern"] },
         { kind: 'choice', q: "According to the impact/effort matrix, which idea should you do first?", options: ["High impact, low effort","Low impact, high effort","High impact, high effort","Low impact, low effort"] },
         { kind: 'tf', q: "Important but not urgent tasks are the easiest to neglect.", explain: "Nothing is on fire, so they lose out to emails. That is why you should reserve time for them." }, // PRAWDA
@@ -54,7 +54,7 @@ export default {
           "Feedback: describe the situation, the specific behaviour and its impact. Then ask for their view and agree on the next step together.",
           "Avoid judging the person (“you are careless”). Talk about facts.",
         ] },
-        { kind: 'choice', q: "Which feedback is the best?", options: ["At Tuesday’s meeting you interrupted the client three times and the client pulled back. How do you see it?","You are rude.","You always interrupt people.","That was poor, do better."] },
+        { kind: 'choice', q: "Which feedback is the best?", options: ["At Tuesday’s meeting you interrupted the client three times and the client withdrew. How do you see it?","You are rude.","You always interrupt people.","That was poor, do better."] },
         { kind: 'tf', q: "Delegating means handing over a task together with responsibility for the outcome and the authority needed." }, // PRAWDA
         { kind: 'order', q: "Put the feedback in the right order", tokens: ["Situation: yesterday’s presentation","Behaviour: slides with no conclusions","Impact: the board did not make a decision","Question: what will help next time?"] },
         { kind: 'choice', q: "What should you avoid when delegating?", options: ["Taking the task back at the first problem","Setting a deadline","Saying what outcome you expect","Agreeing on a checkpoint"] },

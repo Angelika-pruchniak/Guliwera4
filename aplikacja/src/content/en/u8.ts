@@ -42,7 +42,7 @@ export default {
           "NPV (net present value) is the sum of discounted future cash flows minus the initial investment. NPV > 0 means the investment creates value.",
         ], formula: "Value today = future amount ÷ (1 + r)ⁿ" },
         { kind: 'choice', q: "Would you rather have PLN 1,000 today or PLN 1,000 in a year?", options: ["Today, because I can invest it before it loses value","In a year, because there will be more of it","It makes no difference","In a year, because inflation increases the value of money"] },
-        { kind: 'choice', q: "How much is PLN 1,100 received in a year worth today, at a rate of 10%?", options: ["PLN 1,000","PLN 1,100","PLN 1,210","PLN 990"], explain: "1,100 ÷ 1.10 = PLN 1,000." },
+        { kind: 'choice', q: "How much is PLN 1,100 received in a year’s time worth today, at a rate of 10%?", options: ["PLN 1,000","PLN 1,100","PLN 1,210","PLN 990"], explain: "1,100 ÷ 1.10 = PLN 1,000." },
         { kind: 'tf', q: "A project with a negative NPV (at the right discount rate) destroys value." }, // PRAWDA
         { kind: 'choice', q: "When the discount rate is higher, the present value of future cash flows is…", options: ["lower","higher","the same","always zero"] },
         { kind: 'fill', q: "We invest if NPV is ___ zero.", options: ["greater than","less than","equal to","independent of"] },

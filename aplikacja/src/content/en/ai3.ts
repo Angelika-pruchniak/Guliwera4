@@ -8,7 +8,7 @@ export default {
     ai3l1: {
       title: "Emails, notes, meetings",
       items: [
-        { kind: 'teach', title: "Save hours, not thinking", body: [
+        { kind: 'teach', title: "Cut the hours, not the thinking", body: [
           "AI is great at first drafts: emails, meeting notes, agendas, job descriptions.",
           "You add what AI doesn’t know: relationships, history, decisions and your company’s tone.",
           "The 80/20 rule: AI does 80% of the work in a few seconds, and you polish the most important 20%.",
@@ -33,7 +33,7 @@ export default {
           "Always check the numbers on a small sample: AI can make mistakes in calculations.",
         ], example: "Prompt: “Column B is revenue, C is cost. Write a formula for D that shows the margin in %, and explain it in one sentence.”" },
         { kind: 'choice', q: "AI gives you a conclusion: “sales grew by 40%”. What do you do?", options: ["Check the calculation against the source data","Paste it into the board report without checking","Round it up to 50% because it sounds better","Ask AI if it’s sure – that’s enough"] },
-        { kind: 'tf', q: "Before pasting a table into a chat, it’s worth removing personal and confidential data." }, // PRAWDA
+        { kind: 'tf', q: "Before pasting a table into a chatbot, it’s worth removing personal and confidential data." }, // PRAWDA
         { kind: 'choice', q: "The best question to ask about a table of sales results is…", options: ["“What 3 trends do you see and what might have caused them? Mark what is a hypothesis.”","“Is it OK?”","“Change the numbers so they look better.”","“Do something with this.”"] },
         { kind: 'fill', q: "You first check AI’s calculations on a small ___.", options: ["sample","font","graphic","page"], explain: "Work out 2–3 rows by hand and compare them with AI’s result." },
       ],
@@ -46,7 +46,7 @@ export default {
           "Ask AI for sources, then open them yourself: sometimes the source doesn’t exist or says something different.",
           "Important documents (contracts, offers, crisis statements) are always read by a person.",
         ] },
-        { kind: 'sort', q: "What must you check, and what is it enough just to read?", buckets: ["Check the source","Just read it"], items: [
+        { kind: 'sort', q: "What do you need to check against a source, and what is it enough simply to read?", buckets: ["Check the source","Just read it"], items: [
           "A quote from a law", // → Check the source
           "An amount from a report", // → Check the source
           "The date a regulation comes into force", // → Check the source

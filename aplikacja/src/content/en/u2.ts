@@ -29,11 +29,11 @@ export default {
       title: "CAC and LTV",
       items: [
         { kind: 'teach', title: "What a customer costs and what they are worth", body: [
-          "CAC (customer acquisition cost) is the cost of winning one customer: marketing and sales spending divided by the number of new customers.",
+          "CAC (customer acquisition cost) is the cost of acquiring one customer: marketing and sales spending divided by the number of new customers.",
           "LTV (lifetime value) is a customer’s value over time: how much margin they bring in during the whole relationship.",
           "A healthy business has an LTV clearly higher than its CAC. A ratio of 3:1 is often quoted as a rough guide.",
         ], formula: "CAC = acquisition costs ÷ new customers\nLTV ≈ monthly revenue × margin × number of months" },
-        { kind: 'choice', q: "You spent PLN 20,000 on a campaign and gained 400 customers. What is your CAC?", options: ["PLN 50","PLN 400","PLN 20","PLN 8,000"], explain: "20,000 ÷ 400 = PLN 50." },
+        { kind: 'choice', q: "You spent PLN 20,000 on a campaign and won 400 new customers. What is your CAC?", options: ["PLN 50","PLN 400","PLN 20","PLN 8,000"], explain: "20,000 ÷ 400 = PLN 50." },
         { kind: 'choice', q: "A customer pays PLN 100 a month, the margin is 60%, and customers stay for 10 months on average. What is the LTV (based on margin)?", options: ["PLN 600","PLN 1,000","PLN 60","PLN 6,000"], explain: "100 × 60% × 10 = PLN 600." },
         { kind: 'tf', q: "LTV = PLN 300, CAC = PLN 500. Every new customer makes money for the company.", explain: "You pay PLN 500 for a customer who will bring in PLN 300 of margin, so you lose PLN 200 on each one." }, // FAŁSZ
         { kind: 'choice', q: "Which move most directly increases LTV?", options: ["Keeping customers for longer","A bigger advertising budget","A new logo","More internal meetings"] },

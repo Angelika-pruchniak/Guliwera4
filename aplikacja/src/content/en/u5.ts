@@ -42,7 +42,7 @@ export default {
           "Your boss reads the first sentence, so make it the answer.",
           "The Pareto principle (80/20): often about 20% of causes produce about 80% of effects. It is an observation, not a law of nature.",
         ] },
-        { kind: 'order', q: "Put the email to the board in pyramid order", tokens: ["I recommend entering the Czech market in Q3","Demand: three large customers are already asking","Cost: the investment pays back in 14 months","Attachment: detailed calculations"] },
+        { kind: 'order', q: "Put the email to the board in pyramid order", tokens: ["I recommend entering the Czech market in Q3","Demand: three large customers are already asking","Cost: the investment pays for itself in 14 months","Attachment: detailed calculations"] },
         { kind: 'choice', q: "How should you start a summary for a busy boss?", options: ["With the conclusion or recommendation","With the history of the project","With a list of meetings","With thank-yous"] },
         { kind: 'choice', q: "Analysis: 15% of customers bring in 78% of revenue. What is a sensible first step?", options: ["Understand this group and take special care of it","Drop the other 85% of customers from tomorrow","Ignore the data","Lower prices for everyone"] },
         { kind: 'tf', q: "The 80/20 rule says that exactly 20% of causes always produce 80% of effects.", explain: "It is a rule of thumb. The split can be 70/30 or 90/10. The key point: effects are distributed unevenly." }, // FAŁSZ

@@ -14,7 +14,7 @@ export default {
           "Start with the simplest version. Add features one at a time and check each one.",
         ], example: "Prompt: “Make a margin calculator page for a small café. Fields: price of a coffee, cost of ingredients, coffees sold per day. Result: margin in PLN and %, monthly profit. Colours: cream and coral. In English.”" },
         { kind: 'order', q: "Put the steps for building a simple app with AI in order", tokens: ["Description: who it’s for and why","List of features","First version","Testing with examples","Fixes","Sharing"] },
-        { kind: 'choice', q: "Which description will give a better first version of the app?", options: ["“A holiday calculator for a team of 10: I enter people’s holiday dates and see who is in each week and whether at least 6 people are left in the team.”","“Make a holiday app.”","“Something like Excel, but better.”","“An app that does everything.”"] },
+        { kind: 'choice', q: "Which description will give a better first version of the app?", options: ["“A holiday calculator for a team of 10: I enter people’s holiday dates and see who is working in a given week and whether at least 6 people are left in the team.”","“Make a holiday app.”","“Something like Excel, but better.”","“An app that does everything.”"] },
         { kind: 'tf', q: "It’s better to build the simplest version first and then add features." }, // PRAWDA
         { kind: 'fill', q: "In Claude, interactive pages and apps created in the chat are called ___.", options: ["artifacts","spreadsheets","macros","plug-ins"], explain: "An artifact is a preview of a page or app next to the conversation, which you can improve and share." },
       ],
@@ -43,7 +43,7 @@ export default {
       items: [
         { kind: 'teach', title: "From the chat to people", body: [
           "You can share a simple page with a link (for example by publishing an artifact), upload it as an HTML file to your company website, or give it to your team as an internal tool.",
-          "Before you share it, check that it contains no confidential data and that the tool doesn’t promise more than it does.",
+          "Before you share it, check that it contains no confidential data and that the tool doesn’t promise more than it delivers.",
           "Forms that collect personal data need consent and a GDPR privacy notice. Your legal team or hosting company can help with this.",
         ] },
         { kind: 'choice', q: "You’ve used AI to build a sign-up form for a webinar that collects email addresses. What is missing before you publish it?", options: ["Consent and information about data processing (GDPR)","More colours","An animation on the button","Nothing, it’s ready to publish"] },
@@ -54,7 +54,7 @@ export default {
           ["Training new employees","Quiz"],
           ["An overview of the week’s tasks","Board (kanban)"],
         ] },
-        { kind: 'choice', q: "Your calculator page is going out to customers. What do you check at the end?", options: ["That it works on a phone, contains no confidential data and doesn’t promise more than it does","That it has as many animations as possible","That it’s in a foreign language","Nothing, AI has surely done it right"] },
+        { kind: 'choice', q: "Your calculator page is going out to customers. What do you check at the end?", options: ["That it works on a phone, contains no confidential data and doesn’t promise more than it delivers","That it has as many animations as possible","That it’s in a foreign language","Nothing, AI has surely done it right"] },
       ],
     },
   },

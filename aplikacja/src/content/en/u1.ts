@@ -18,12 +18,12 @@ export default {
         { kind: 'tf', q: "Revenue and profit are the same thing.", explain: "Revenue is the money coming in from sales. Profit is only what remains after you subtract costs." }, // FAŁSZ
         { kind: 'match', q: "Match each term to its description", pairs: [
           ["Revenue","Money coming in from sales"],
-          ["Cost","What you spend to keep running"],
+          ["Cost","What you spend to keep the business running"],
           ["Profit","Revenue minus costs"],
           ["Margin","Profit as a % of revenue"],
         ] },
         { kind: 'fill', q: "Money a company earns from sales, before any costs are subtracted, is called ___.", options: ["revenue","profit","cost","margin"], explain: "Revenue is the money from sales (sometimes simply called “sales”). Profit is what is left after costs." },
-        { kind: 'choice', q: "Gross margin is the profit left after subtracting from revenue…", options: ["the cost of making the products sold","all costs and taxes","taxes only","the management’s salaries"], explain: "Gross margin = (revenue − cost of goods sold, or COGS) ÷ revenue. Other costs are subtracted further down the income statement." },
+        { kind: 'choice', q: "Gross margin is the profit left after subtracting from revenue…", options: ["the cost of making the products sold","all costs and taxes","taxes only","management salaries"], explain: "Gross margin = (revenue − cost of goods sold, or COGS) ÷ revenue. Other costs are subtracted further down the income statement." },
       ],
     },
     u1l2: {

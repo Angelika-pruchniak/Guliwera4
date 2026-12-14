@@ -11,7 +11,7 @@ export default {
         { kind: 'teach', title: "A snapshot of the company on one day", body: [
           "The balance sheet shows the state of the company on a specific day.",
           "Assets: what the company has (machines, inventory, accounts receivable, cash).",
-          "Equity and liabilities: where it came from (the owners’ equity and liabilities, e.g. loans, unpaid invoices).",
+          "Equity and liabilities: how it is financed (the owners’ equity and liabilities, e.g. loans, unpaid invoices).",
         ], formula: "Assets = Equity + Liabilities\nEquity = assets − liabilities" },
         { kind: 'choice', q: "Assets are PLN 1m and liabilities are PLN 600k. What is the equity?", options: ["PLN 400k","PLN 1.6m","PLN 600k","PLN 1m"] },
         { kind: 'sort', q: "Assets, or equity and liabilities?", buckets: ["Assets","Equity and liabilities"], items: [
@@ -22,7 +22,7 @@ export default {
           "Money owed by customers", // → Assets
           "Unpaid supplier invoices", // → Equity and liabilities
         ] },
-        { kind: 'tf', q: "The balance sheet shows the company’s result for the whole year.", explain: "The balance sheet shows the position on a given day. The result for a period is shown in the income statement." }, // FAŁSZ
+        { kind: 'tf', q: "The balance sheet shows how the company performed over the whole year.", explain: "The balance sheet shows the position on a given day. Performance over a period is shown in the income statement." }, // FAŁSZ
         { kind: 'fill', q: "Money that customers owe us is called ___.", options: ["accounts receivable","liabilities","provisions","costs"] },
         { kind: 'choice', q: "Net working capital is…", options: ["current assets minus current liabilities","all of the company’s cash","share capital","net profit minus tax"] },
       ],
@@ -65,7 +65,7 @@ export default {
         ] },
         { kind: 'choice', q: "Operating cash flow is PLN 500k and CAPEX is PLN 200k. What is the free cash flow?", options: ["PLN 300k","PLN 700k","PLN 200k","PLN 500k"] },
         { kind: 'choice', q: "Your customers pay you after 60 days, but you pay your suppliers after 14. What does this do to your cash?", options: ["It ties it up, because you are lending to your customers","Nothing","It gives you extra cash","It lowers your taxes"] },
-        { kind: 'fill', q: "A company’s ability to pay its current liabilities is called ___.", options: ["liquidity","profitability","elasticity","amortisation"] },
+        { kind: 'fill', q: "A company’s ability to pay its current liabilities is called ___.", options: ["liquidity","profitability","elasticity","depreciation"] },
       ],
     },
   },

@@ -29,7 +29,7 @@ export default {
           "An example in the prompt (one or several) teaches the AI your style faster than a long description.",
           "You can ask the AI to ask you questions first: “Before you write, ask me the 3 questions you need answered.”",
         ] },
-        { kind: 'choice', q: "The AI wrote an email, but it’s too formal. What do you do?", options: ["Write: “Rewrite it warmer and shorter, as if to a colleague.”","Delete the conversation and give up","Copy it without any changes","Send the same prompt again, word for word"] },
+        { kind: 'choice', q: "The AI wrote an email, but it’s too formal. What do you do?", options: ["Write: “Rewrite it to be warmer and shorter, as if you were writing to a colleague.”","Delete the conversation and give up","Copy it without any changes","Send the same prompt again, word for word"] },
         { kind: 'tf', q: "Giving an example of the result you expect usually helps the AI match your style." }, // PRAWDA
         { kind: 'choice', q: "How can you get the AI to ask about missing information?", options: ["Write: “Before you start, ask me the questions you need answered.”","It can’t be done","Write the prompt in a different language","Add lots of exclamation marks"] },
         { kind: 'order', q: "Put the steps of working with AI on an important text in order", tokens: ["Prompt with context","First draft","Edits in 2–3 rounds","Fact-checking","Publishing"] },
@@ -40,7 +40,7 @@ export default {
       items: [
         { kind: 'teach', title: "Ready-made templates", body: [
           "Summary: “Summarise this in 5 bullet points for the board. At the end: 1 risk and 1 decision to be made.”",
-          "Feedback: “Help me prepare a conversation with an employee who is late with reports. Use the SBI model, a calm tone, 3 open questions.”",
+          "Feedback: “Help me prepare a conversation with an employee who keeps handing in reports late. Use the SBI model, a calm tone, 3 open questions.”",
           "Decision: “Compare option A and option B in a table: cost, time, risk, impact on the customer. At the end, give a recommendation with reasons.”",
         ] },
         { kind: 'match', q: "Match the task with a good answer format", pairs: [

@@ -19,9 +19,9 @@ export default {
         { kind: 'choice', q: "An example of a substitute for coffee is…", options: ["tea","sugar","a cup","a coffee machine"], explain: "A substitute replaces a product. Sugar and a coffee machine are complements, i.e. goods bought together with coffee." },
         { kind: 'sort', q: "Substitutes or complements?", buckets: ["Substitutes","Complements"], items: [
           "Butter and margarine", // → Substitutes
-          "A printer and ink", // → Complements
+          "Printer and ink", // → Complements
           "Train and bus", // → Substitutes
-          "A car and fuel", // → Complements
+          "Car and fuel", // → Complements
         ] },
       ],
     },
@@ -34,7 +34,7 @@ export default {
           "Opportunity cost is the value of the best option you give up when you choose another one.",
         ] },
         { kind: 'choice', q: "Which product usually has the least elastic demand?", options: ["Insulin","Cinema tickets","Branded chocolate bars","Holidays abroad"] },
-        { kind: 'choice', q: "You raise the price by 10% and sales fall by 30%. Demand is…", options: ["elastic","inelastic","completely fixed","equal to zero"], explain: "The quantity fell by more (30%) than the price rose (10%), so demand is elastic." },
+        { kind: 'choice', q: "You raise the price by 10% and sales fall by 30%. Demand is…", options: ["elastic","inelastic","completely rigid","equal to zero"], explain: "The quantity fell by more (30%) than the price rose (10%), so demand is elastic." },
         { kind: 'tf', q: "When demand is inelastic, a price rise usually increases revenue.", explain: "You sell only slightly less, but at a higher price, so revenue goes up." }, // PRAWDA
         { kind: 'choice', q: "Instead of taking a PLN 800 job, you spend Saturday on a course. What is the opportunity cost of the course?", options: ["The PLN 800 you could have earned from the job","Nothing, because it’s Saturday","Only the coffee during the break","Your neighbour’s travel costs"] },
         { kind: 'fill', q: "The value of the best option you give up is called the ___ cost.", options: ["opportunity","fixed","marginal","sunk"] },
