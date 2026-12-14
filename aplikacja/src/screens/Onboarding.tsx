@@ -30,7 +30,7 @@ export function Onboarding({ onFinish }: { onFinish: (mode: 'zero' | 'test') => 
       {step === 0 && (
         <div className="ob-step center">
           <Wafel mood="wave" size={170} className="bounce" />
-          <h1>Akademia Guliwera</h1>
+          <h1>{t('app.title')}</h1>
           <p className="lead">{t('ob.lead')}</p>
           <button className="btn big" onClick={next}>{t('ob.start')}</button>
           <LangSwitch />

@@ -6,6 +6,7 @@ import { fx } from './fx'
 import { getLang, isDraft, t, useLang } from './i18n'
 import { DARMOWE_DZIALY, dzialZablokowany, jestPro, konto, useRabat, wyslijKolejke, zglosAktywnosc, zglosLekcje } from './konto'
 import { ProZakup } from './components/ProCard'
+import { Brand } from './components/LangSwitch'
 import { Certyfikat } from './screens/Certyfikat'
 import { Home } from './screens/Home'
 import { Onboarding } from './screens/Onboarding'
@@ -166,7 +167,7 @@ export default function App() {
     <div className="app">
       <header className="topbar">
         <span className="stat" title={t('top.streak')} aria-label={`${t('top.streak')}: ${streak}`}><Paw off={!didToday(s)} /> {streak}</span>
-        <span className="brand">Akademia <i>Guliwera</i>{isDraft() && <span className="draft-tag brand-draft" title={t('lang.draft')}>{getLang() === 'lv' ? 'melnraksts' : 'draft'}</span>}</span>
+        <span className="brand"><Brand />{isDraft() && <span className="draft-tag brand-draft" title={t('lang.draft')}>{getLang() === 'lv' ? 'melnraksts' : 'draft'}</span>}</span>
         <span className="stat" title={t('top.coins')} aria-label={`${t('top.coins')}: ${s.coins}`}><Coin /> {s.coins}</span>
       </header>
       <main className="content">

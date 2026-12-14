@@ -24,3 +24,8 @@ export function LangSwitch({ compact = false }: { compact?: boolean }) {
 export function DraftNote() {
   return <p className="draft-note" role="note"><span className="draft-tag">{getLang() === 'lv' ? 'melnraksts' : 'draft'}</span> {t('lang.draft')}</p>
 }
+
+/** Nazwa aplikacji: po angielsku „Guliwera Academy”, w PL i LV „Akademia Guliwera”. */
+export function Brand() {
+  return getLang() === 'en' ? <><i>Guliwera</i> Academy</> : <>Akademia <i>Guliwera</i></>
+}

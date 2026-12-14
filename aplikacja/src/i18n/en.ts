@@ -2,7 +2,7 @@ import type { Entry, Key } from './pl'
 
 // Interface texts: English. Plural forms: one, other.
 export const en: Record<Key, Entry> = {
-  'app.title': 'Akademia Guliwera',
+  'app.title': 'Guliwera Academy',
   'app.loadingAccount': 'Wafel is fetching your progress…',
   'common.next': 'Next',
   'common.close': 'Close',
@@ -24,8 +24,8 @@ export const en: Record<Key, Entry> = {
 
   'placement.heading': 'Level checked!',
   'placement.fromZero': 'Let’s start with the basics: unit 1, “{title}”. Wafel will guide you step by step.',
-  'placement.freeDoneOne': 'Well done! You have passed unit 1 – the free part of the Academy holds no secrets for you. Next step: unit {next}, “{title}”, in Akademia Pro.',
-  'placement.freeDoneMany': 'Well done! You have passed units 1–{u} – the free part of the Academy holds no secrets for you. Next step: unit {next}, “{title}”, in Akademia Pro.',
+  'placement.freeDoneOne': 'Well done! You have passed unit 1 – the free part of the Academy holds no secrets for you. Next step: unit {next}, “{title}”, in Guliwera Academy Pro.',
+  'placement.freeDoneMany': 'Well done! You have passed units 1–{u} – the free part of the Academy holds no secrets for you. Next step: unit {next}, “{title}”, in Guliwera Academy Pro.',
   'placement.startOne': 'Your starting point: unit {next}, “{title}”. You have passed unit 1 and can go back to it at any time.',
   'placement.startMany': 'Your starting point: unit {next}, “{title}”. You have passed units 1–{u} and can go back to them at any time.',
   'placement.unit': 'Unit {i}/{n}',
@@ -40,7 +40,7 @@ export const en: Record<Key, Entry> = {
   'test.jump': 'You jump ahead to the unit “{title}”.',
   'chest.title': { one: '+{n} coin!', other: '+{n} coins!' },
   'chest.text': 'You opened Wafel’s parcel for the stage “{title}”. Spend your coins in Wafel’s shop.',
-  'pro.modalTitle': 'This unit is part of Akademia Pro',
+  'pro.modalTitle': 'This unit is part of Guliwera Academy Pro',
 
   'ob.lead': 'The language of business in 5 minutes a day. EBITDA, CAPEX, the BCG matrix, MECE and everything they talk about in the boardroom.',
   'ob.start': 'Let’s start',
@@ -161,7 +161,7 @@ export const en: Record<Key, Entry> = {
   'settings.resetYes': 'Yes, delete my progress',
   'settings.logout': 'Log out',
   'about.title': 'About the app',
-  'about.p1': 'Akademia Guliwera is a set of original lessons by Guliwera 4 (“strategy, digital products and good humour”). The units cover typical subjects of economics and management studies: micro- and macroeconomics, the basics of finance, accounting and strategic management. The AI path teaches how to work with a chatbot, write prompts, build simple websites and apps, and delegate tasks to AI agents.',
+  'about.p1': 'Guliwera Academy is a set of original lessons by Guliwera 4 (“strategy, digital products and good humour”). The units cover typical subjects of economics and management studies: micro- and macroeconomics, the basics of finance, accounting and strategic management. The AI path teaches how to work with a chatbot, write prompts, build simple websites and apps, and delegate tasks to AI agents.',
   'about.p2': 'Model names (e.g. the BCG matrix, the 7S model, Porter’s five forces) refer to widely known concepts. The app is not affiliated with Boston Consulting Group, McKinsey & Company or any university. The content is educational and is not financial advice. Your progress is saved in your guliwera4.pl account, so when you log in on another phone or computer, you continue from the same place.',
 
   'level.1': 'Lilliputian',
@@ -204,7 +204,7 @@ export const en: Record<Key, Entry> = {
 
   'cert.over': 'Certificate of completion',
   'cert.confirm': 'This is to certify that',
-  'cert.body': 'has completed all lessons of Akademia Guliwera: the language of finance, business metrics, economics, financial statements, consulting thinking, strategy, team leadership, and macroeconomics and investing.',
+  'cert.body': 'has completed all lessons of Guliwera Academy: the language of finance, business metrics, economics, financial statements, consulting thinking, strategy, team leadership, and macroeconomics and investing.',
   'cert.print': 'Print / save as PDF',
 
   'install.title': 'Install the Academy on your phone',
@@ -212,12 +212,12 @@ export const en: Record<Key, Entry> = {
   'install.sub': 'Wafel’s icon on your screen – works offline too.',
   'install.btn': 'Install',
 
-  'pro.title': 'Akademia Pro',
+  'pro.title': 'Guliwera Academy Pro',
   'pro.active': 'active',
   'pro.benefit1': 'all units of both paths, Business and AI (from unit 3 on), plus new lessons added during the year',
   'pro.benefit2': 'review questions from all units',
-  'pro.benefit3': 'Akademia Guliwera certificate of completion',
-  'pro.freeInfo': 'In each path, units 1–{n} are free. Akademia Pro gives you:',
+  'pro.benefit3': 'a Guliwera Academy certificate of completion',
+  'pro.freeInfo': 'In each path, units 1–{n} are free. Guliwera Academy Pro gives you:',
   'pro.buy': 'Buy 12-month access – {price}',
   'pro.login': 'Log in to buy Pro',
   'pro.oneoff': 'One-off payment, no subscription. Access is activated automatically once the order is paid.',

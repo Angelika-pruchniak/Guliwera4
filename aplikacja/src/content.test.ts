@@ -41,3 +41,47 @@ describe('treść kursu', () => {
     units.forEach((_, i) => expect(quickExercises(i).length).toBeGreaterThanOrEqual(4))
   })
 })
+
+import { unitsPl, unitsIn } from './content'
+import { zgodne, type ContentTr } from './content/tlumaczenia'
+import { en } from './content/en'
+
+describe('tłumaczenia treści', () => {
+  const sprawdz = (name: string, dict: ContentTr, wymagane: string[]) => {
+    it(`${name}: tłumaczenie pasuje do polskiego źródła`, () => {
+      for (const u of unitsPl) {
+        const uTr = dict[u.id]
+        if (!wymagane.includes(u.id) && !uTr) continue
+        expect(uTr, `${name} ${u.id}`).toBeTruthy()
+        expect(Object.keys(uTr.lessons).sort(), `${name} ${u.id} lekcje`).toEqual(u.lessons.map((l) => l.id).sort())
+        for (const l of u.lessons) {
+          const lTr = uTr.lessons[l.id]
+          expect(lTr.items.length, `${name} ${l.id} liczba pozycji`).toBe(l.items.length)
+          l.items.forEach((it, i) => {
+            const tr = lTr.items[i]
+            expect(zgodne(it, tr), `${name} ${it.id} (${it.kind}) niezgodne z PL`).toBe(true)
+            if (it.kind !== 'teach') expect(!!(tr as { explain?: string }).explain, `${name} ${it.id} wyjaśnienie`).toBe(!!it.explain)
+          })
+        }
+      }
+    })
+  }
+  sprawdz('en', en, unitsPl.map((u) => u.id))
+
+  for (const lang of ['en'] as const) {
+    it(`${lang}: ćwiczenia po tłumaczeniu są poprawnie zbudowane i bez polskich znaków`, () => {
+      const items = unitsIn(lang).flatMap((u) => [u.title, u.subtitle, ...u.lessons.flatMap((l) => [l.title, ...l.items.map((x) => JSON.stringify(x))])])
+      for (const s of items) expect(s, s).not.toMatch(/[ąćęłńśźżĄĆĘŁŃŚŹŻ]|\bzł\b/)
+      for (const e of unitsIn(lang).flatMap((u) => u.lessons.flatMap((l) => l.items)).filter(isExercise)) {
+        if (e.kind === 'choice' || e.kind === 'fill') expect(new Set(e.options).size, e.id).toBe(e.options.length)
+        if (e.kind === 'fill') expect(e.q.split('___').length, e.id).toBe(2)
+        if (e.kind === 'match') {
+          expect(new Set(e.pairs.map((p) => p[0])).size, e.id).toBe(e.pairs.length)
+          expect(new Set(e.pairs.map((p) => p[1])).size, e.id).toBe(e.pairs.length)
+        }
+        if (e.kind === 'order') expect(new Set(e.tokens).size, e.id).toBe(e.tokens.length)
+        if (e.kind === 'sort') expect(new Set(e.items.map((x) => x[0])).size, e.id).toBe(e.items.length)
+      }
+    })
+  }
+})

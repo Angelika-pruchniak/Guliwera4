@@ -12,7 +12,7 @@ export function Certyfikat({ onClose }: { onClose: () => void }) {
       <div className="cert">
         <Wafel mood="cheer" size={90} />
         <p className="cert-nad">{t('cert.over')}</p>
-        <h1>Akademia Guliwera</h1>
+        <h1>{t('app.title')}</h1>
         <p>{t('cert.confirm')}</p>
         <h2>{imie || '________________'}</h2>
         <p>{t('cert.body')}</p>

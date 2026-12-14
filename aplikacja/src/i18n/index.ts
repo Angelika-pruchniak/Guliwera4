@@ -56,6 +56,8 @@ export function setLang(l: Lang) {
   applyDocument()
   listeners.forEach((f) => f())
 }
+/** Powiadomienie o zmianie języka poza Reactem (np. przebudowa treści lekcji). */
+export function onLangChange(f: () => void) { listeners.add(f); return () => { listeners.delete(f) } }
 export function useLang(): Lang {
   return useSyncExternalStore((f) => { listeners.add(f); return () => listeners.delete(f) }, () => lang, () => lang)
 }
