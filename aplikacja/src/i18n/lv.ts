@@ -173,6 +173,8 @@ export const lv: Record<Key, Entry> = {
   'about.p1': 'Akademia Guliwera ir Guliwera 4 autoru nodarbības („stratēģija, digitālie produkti un labs humors”). Nodaļas atbilst tipiskiem ekonomikas un vadības studiju priekšmetiem: mikroekonomikai un makroekonomikai, finanšu pamatiem, grāmatvedībai un stratēģiskajai vadībai. MI ceļš māca strādāt ar tērzēšanas robotu, rakstīt uzvednes, veidot vienkāršas vietnes un lietotnes un uzticēt uzdevumus MI aģentiem.',
   'about.p2': 'Modeļu nosaukumi (piem., BCG matrica, 7S modelis, Portera piecu spēku modelis) apzīmē vispārzināmus jēdzienus. Lietotne nav saistīta ar Boston Consulting Group, McKinsey & Company vai kādu augstskolu. Saturs ir izglītojošs un nav finanšu konsultācija. Mācību progress tiek saglabāts tavā guliwera4.pl kontā, tāpēc, pieslēdzoties citā tālrunī vai datorā, turpini no tās pašas vietas.',
 
+  'eu.cofunded': "Līdzfinansē Eiropas Savienība",
+  'eu.disclaimer': "Finansē Eiropas Savienība. Paustie viedokļi un uzskati ir tikai autora(-u) viedokļi un uzskati, un tie ne vienmēr atspoguļo Eiropas Savienības vai Izglītības sistēmas attīstības fonda (FRSE, Polija) viedokli. Ne Eiropas Savienība, ne finansējuma piešķīrēja iestāde nevar būt atbildīga par tiem.",
   'level.1': 'Liliputs',
   'level.2': 'Praktikants',
   'level.3': 'Asistents',

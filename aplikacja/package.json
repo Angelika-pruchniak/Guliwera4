@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "eksport": "vite-node scripts/eksport-lekcji.ts",
+    "arkusz": "vite-node scripts/arkusz-tlumaczen.ts"
   },
   "dependencies": {
     "react": "18.3.1",

@@ -19,7 +19,6 @@ Source language is Polish; English is a reviewed translation and can be used as 
 
 ## Open questions
 Business u1
-- u1l1 item 7: question says "Bruto peļņas marža … ir peļņa, kas paliek…" (mirrors PL/EN: margin described as profit). Would "Bruto peļņa" read better here?
 - u1l2 teach: "ieguldījumu izmaksu grāmatvediskā sadalīšana pa gadiem" – natural enough?
 - u1l3: "Kurā atvilktnē?" (sorting exercise), "jāiesaldē nauda" (tie up cash).
 Business u2

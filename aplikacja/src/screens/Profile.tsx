@@ -7,6 +7,7 @@ import { Coin, Paw, Progress, Snow, Star } from '../components/ui'
 import { fx } from '../fx'
 import { LangSwitch } from '../components/LangSwitch'
 import { fmtDate, fmtNum, t } from '../i18n'
+import { FINANSOWANIE_UE } from '../config'
 import {
   BADGES, badgeDesc, badgeName, buyFreeze, levelName, dayKey, levelOf, PRICE_FREEZE,
   resetAll, update, useStore, visibleStreak,
@@ -117,6 +118,12 @@ export function Profile({ onCert }: { onCert: () => void }) {
         <h3>{t('about.title')}</h3>
         <p>{t('about.p1')}</p>
         <p className="muted small">{t('about.p2')}</p>
+        {FINANSOWANIE_UE && (
+          <div className="eu-info">
+            <b>{t('eu.cofunded')}</b>
+            <p className="muted small">{t('eu.disclaimer')}</p>
+          </div>
+        )}
         <p className="muted small">guliwera4.pl</p>
       </div>
     </div>

@@ -170,6 +170,8 @@ export const en: Record<Key, Entry> = {
   'about.p1': 'Guliwera Academy is a set of original lessons by Guliwera 4 (“strategy, digital products and good humour”). The units cover typical subjects of economics and management studies: micro- and macroeconomics, the basics of finance, accounting and strategic management. The AI path teaches how to work with a chatbot, write prompts, build simple websites and apps, and delegate tasks to AI agents.',
   'about.p2': 'Model names (e.g. the BCG matrix, the 7S model, Porter’s five forces) refer to widely known concepts. The app is not affiliated with Boston Consulting Group, McKinsey & Company or any university. The content is educational and is not financial advice. Your progress is saved in your guliwera4.pl account, so when you log in on another phone or computer, you continue from the same place.',
 
+  'eu.cofunded': "Co-funded by the European Union",
+  'eu.disclaimer': "Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the Foundation for the Development of the Education System (FRSE). Neither the European Union nor the granting authority can be held responsible for them.",
   'level.1': 'Lilliputian',
   'level.2': 'Intern',
   'level.3': 'Assistant',

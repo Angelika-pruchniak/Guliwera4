@@ -39,7 +39,7 @@ const raw: RawUnit[] = [
             ['Marża', 'Zysk jako % przychodu'],
           ]),
           fill('„Revenue” po polsku to ___.', ['przychód', 'zysk', 'koszt', 'marża'], 'Revenue = przychód (czasem „sprzedaż”). Profit = zysk.'),
-          c('Marża brutto (gross margin) to zysk po odjęciu od przychodu…', ['kosztu wytworzenia sprzedanych produktów', 'wszystkich kosztów i podatków', 'tylko podatku', 'wynagrodzeń zarządu'], 'Marża brutto = (przychód − koszt sprzedanych towarów, tzw. COGS) ÷ przychód. Pozostałe koszty odejmuje się niżej w rachunku.'),
+          c('Marża brutto (gross margin) pokazuje, jaka część przychodu zostaje po odjęciu…', ['kosztu wytworzenia sprzedanych produktów', 'wszystkich kosztów i podatków', 'tylko podatku', 'wynagrodzeń zarządu'], 'Marża brutto = (przychód − koszt sprzedanych towarów, tzw. COGS) ÷ przychód. Pozostałe koszty odejmuje się niżej w rachunku.'),
         ],
       },
       {

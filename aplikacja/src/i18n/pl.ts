@@ -176,6 +176,8 @@ export const pl = {
   'about.p1': 'Akademia Guliwera to autorskie lekcje Guliwera 4 („strategia, produkty cyfrowe i dobry humor”). Zakres działów odpowiada typowym przedmiotom studiów ekonomicznych i menedżerskich: mikro- i makroekonomii, podstawom finansów, rachunkowości oraz zarządzaniu strategicznemu. Ścieżka AI uczy pracy z czatem, promptowania, budowania prostych stron i aplikacji oraz zlecania zadań agentom AI.',
   'about.p2': 'Nazwy modeli (np. macierz BCG, model 7S, 5 sił Portera) opisują ogólnie znane koncepcje. Aplikacja nie jest powiązana z Boston Consulting Group, McKinsey & Company ani żadną uczelnią. Treści mają charakter edukacyjny i nie są poradą finansową. Postęp nauki zapisuje się na Twoim koncie guliwera4.pl, więc po zalogowaniu na innym telefonie czy komputerze kontynuujesz od tego samego miejsca.',
 
+  'eu.cofunded': "Współfinansowane przez Unię Europejską",
+  'eu.disclaimer': "Sfinansowane ze środków UE. Wyrażone poglądy i opinie są jedynie opiniami autora lub autorów i niekoniecznie odzwierciedlają poglądy i opinie Unii Europejskiej lub Fundacji Rozwoju Systemu Edukacji (FRSE). Unia Europejska ani FRSE nie ponoszą za nie odpowiedzialności.",
   'level.1': 'Liliput',
   'level.2': 'Praktykant',
   'level.3': 'Asystent',

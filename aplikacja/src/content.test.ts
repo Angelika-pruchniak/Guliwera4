@@ -87,3 +87,15 @@ describe('tłumaczenia treści', () => {
     })
   }
 })
+
+import { FINANSOWANIE_UE } from './config'
+
+describe('otwarty dostęp', () => {
+  it('otwarte (CC BY-NC-SA, bez paywalla) są tylko lekcje prototypu Erasmus+, nie płatne działy', () => {
+    expect(unitsPl.filter((u) => u.otwarte).map((u) => u.id)).toEqual(['eplus1'])
+    for (const u of unitsPl) if (u.sciezka === 'biznes' || u.sciezka === 'ai' || !u.sciezka) expect(u.otwarte, u.id).toBeFalsy()
+  })
+  it('informacja o finansowaniu UE jest domyślnie wyłączona', () => {
+    expect(FINANSOWANIE_UE).toBe(false)
+  })
+})

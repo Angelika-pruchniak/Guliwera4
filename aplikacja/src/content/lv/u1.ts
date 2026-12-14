@@ -23,7 +23,7 @@ export default {
           ["Marža","Peļņa kā % no ieņēmumiem"],
         ] },
         { kind: 'fill', q: "Naudu, ko uzņēmums iegūst no pārdošanas pirms izmaksu atņemšanas, sauc par ___.", options: ["ieņēmumiem","peļņu","izmaksām","maržu"], explain: "Ieņēmumi ir nauda no pārdošanas (finanšu pārskatos to bieži sauc par „neto apgrozījumu”). Peļņa ir tas, kas paliek pēc izmaksām." },
-        { kind: 'choice', q: "Bruto peļņas marža (angliski gross margin) ir peļņa, kas paliek, kad no ieņēmumiem atņem…", options: ["pārdotās produkcijas ražošanas izmaksas","visas izmaksas un nodokļus","tikai nodokļus","valdes atalgojumu"], explain: "Bruto peļņas marža = (ieņēmumi − pārdotās produkcijas ražošanas izmaksas, angliski COGS) ÷ ieņēmumi. Pārējās izmaksas atņem tālāk peļņas vai zaudējumu aprēķinā." },
+        { kind: 'choice', q: "Bruto peļņas marža (angliski gross margin) parāda, kāda ieņēmumu daļa paliek, kad no tiem atņem…", options: ["pārdotās produkcijas ražošanas izmaksas","visas izmaksas un nodokļus","tikai nodokļus","valdes atalgojumu"], explain: "Bruto peļņas marža = (ieņēmumi − pārdotās produkcijas ražošanas izmaksas, angliski COGS) ÷ ieņēmumi. Pārējās izmaksas atņem tālāk peļņas vai zaudējumu aprēķinā." },
       ],
     },
     u1l2: {
