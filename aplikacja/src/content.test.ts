@@ -45,6 +45,7 @@ describe('treść kursu', () => {
 import { unitsPl, unitsIn } from './content'
 import { zgodne, type ContentTr } from './content/tlumaczenia'
 import { en } from './content/en'
+import { lv } from './content/lv'
 
 describe('tłumaczenia treści', () => {
   const sprawdz = (name: string, dict: ContentTr, wymagane: string[]) => {
@@ -67,8 +68,9 @@ describe('tłumaczenia treści', () => {
     })
   }
   sprawdz('en', en, unitsPl.map((u) => u.id))
+  sprawdz('lv', lv, ['u1', 'u2', 'ai1', 'ai2'])
 
-  for (const lang of ['en'] as const) {
+  for (const lang of ['en', 'lv'] as const) {
     it(`${lang}: ćwiczenia po tłumaczeniu są poprawnie zbudowane i bez polskich znaków`, () => {
       const items = unitsIn(lang).flatMap((u) => [u.title, u.subtitle, ...u.lessons.flatMap((l) => [l.title, ...l.items.map((x) => JSON.stringify(x))])])
       for (const s of items) expect(s, s).not.toMatch(/[ąćęłńśźżĄĆĘŁŃŚŹŻ]|\bzł\b/)

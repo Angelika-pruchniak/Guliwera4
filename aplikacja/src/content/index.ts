@@ -3,6 +3,7 @@ import { units as biznesUnits } from './kurs'
 import { isExercise, type Exercise, type Lesson, type Sciezka, type Unit } from './types'
 import { przetlumacz, type ContentTr } from './tlumaczenia'
 import { en } from './en'
+import { lv } from './lv'
 import { getLang, onLangChange, type Lang } from '../i18n'
 
 export * from './types'
@@ -16,7 +17,7 @@ export function unitsIn(lang: Lang): Unit[] {
   if (lang === 'en') return przetlumacz(unitsPl, en)
   return przetlumacz(unitsPl, TRESC[lang], en)
 }
-const TRESC: Partial<Record<Lang, ContentTr>> = { en }
+const TRESC: Partial<Record<Lang, ContentTr>> = { en, lv }
 
 /**
  * Działy w bieżącym języku. To „żywe” eksporty (let): po zmianie języka przebudowujemy je,
