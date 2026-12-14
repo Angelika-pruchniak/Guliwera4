@@ -37,7 +37,7 @@ export function ProCard({ onCert }: { onCert: () => void }) {
   const wszystkie = flatLessons.every((l) => dzialOtwarty(l.unitIndex) || st.done[l.id])
   return (
     <div className="card pro-card">
-      <h3>{t('pro.title')} {s?.pro && <span className="pro-badge">{t('pro.active')}</span>}</h3>
+      <h2>{t('pro.title')} {s?.pro && <span className="pro-badge">{t('pro.active')}</span>}</h2>
       {s?.pro ? (
         <>
           <p className="small">{t('pro.full', { date: s.proDo ? fmtDate(s.proDo) : '' })}</p>

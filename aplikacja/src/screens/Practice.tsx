@@ -23,7 +23,7 @@ export function Practice({ onStart }: { onStart: () => void }) {
         <>
           <Speech mood="think" text={due > 0 ? t('practice.due', { n: due }) : t('practice.fresh')} />
           <div className="card">
-            <h3>{t('practice.howTitle')}</h3>
+            <h2>{t('practice.howTitle')}</h2>
             <p>{t('practice.how')}</p>
           </div>
           <button className="btn big" onClick={onStart}>{due > 0 ? t('practice.start') : t('practice.random')}</button>

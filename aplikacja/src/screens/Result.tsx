@@ -29,7 +29,7 @@ export function Result({ rewards, accuracy, seconds, title, heading, onContinue 
   const next = () => (i + 1 < panels.length ? setI(i + 1) : onContinue())
 
   return (
-    <div className="result">
+    <main className="result">
       <Confetti key={p} />
       {p === 'main' && (
         <>
@@ -78,6 +78,6 @@ export function Result({ rewards, accuracy, seconds, title, heading, onContinue 
         </>
       )}
       <button className="btn big result-btn" onClick={() => { fx('tap'); next() }}>{t('common.next')}</button>
-    </div>
+    </main>
   )
 }

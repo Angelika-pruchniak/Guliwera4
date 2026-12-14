@@ -53,6 +53,7 @@ export function Home({ onLesson, onSkip, onChest, pro = false }: Props) {
 
   return (
     <div className="home">
+      <h1 className="sr-only">{t('app.title')}: {t(`path.${sciezka}.name`)}</h1>
       <InstallCard />
       <div className="goal-card">
         <Wafel mood={goalDone ? 'cheer' : missed ? 'wait' : idle} size={58} />

@@ -26,7 +26,8 @@ export function Onboarding({ onFinish }: { onFinish: (mode: 'zero' | 'test') => 
   }
 
   return (
-    <div className="onboarding">
+    <main className="onboarding">
+      {step > 0 && <h1 className="sr-only">{t('app.title')}</h1>}
       {step === 0 && (
         <div className="ob-step center">
           <Wafel mood="wave" size={170} className="bounce" />
@@ -71,6 +72,6 @@ export function Onboarding({ onFinish }: { onFinish: (mode: 'zero' | 'test') => 
         </div>
       )}
       <div className="dots" aria-hidden>{[0, 1, 2, 3].map((i) => <span key={i} className={i === step ? 'on' : ''} />)}</div>
-    </div>
+    </main>
   )
 }

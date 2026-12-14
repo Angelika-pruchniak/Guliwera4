@@ -56,7 +56,7 @@ export default function App() {
   const accuracy = (r: SessionResult) => (r.total ? (r.total - r.firstTryWrong.length) / r.total : 1)
 
   if (!s.onboarded && czekaNaKonto) {
-    return <div className="result"><Wafel mood="think" size={120} className="bounce" /><p className="lead">{t('app.loadingAccount')}</p></div>
+    return <main className="result" aria-busy="true"><Wafel mood="think" size={120} className="bounce" /><p className="lead" role="status">{t('app.loadingAccount')}</p></main>
   }
   if (!s.onboarded) {
     return <Onboarding onFinish={(m) => setView(m === 'test' ? { name: 'placement' } : { name: 'tabs' })} />
@@ -137,13 +137,13 @@ export default function App() {
       return <Result {...view} onContinue={home} />
     case 'info':
       return (
-        <div className="result">
+        <main className="result">
           {view.mood === 'cheer' && <Confetti />}
           <Wafel mood={view.mood} size={140} className={view.mood === 'cheer' ? 'jump' : ''} />
           <h1>{view.title}</h1>
           <p className="lead">{view.text}</p>
           <button className="btn big result-btn" onClick={home}>{t('common.next')}</button>
-        </div>
+        </main>
       )
   }
 
@@ -183,12 +183,12 @@ export default function App() {
         ))}
       </nav>
       {proModal && (
-        <div className="modal-bg" onClick={() => setProModal(false)}>
-          <div className="modal" onClick={(e) => e.stopPropagation()}>
+        <div className="modal-bg" onClick={() => setProModal(false)} onKeyDown={(e) => e.key === 'Escape' && setProModal(false)}>
+          <div className="modal" role="dialog" aria-modal="true" aria-labelledby="pro-title" onClick={(e) => e.stopPropagation()}>
             <Wafel mood="think" size={90} />
-            <h3>{t('pro.modalTitle')}</h3>
+            <h3 id="pro-title">{t('pro.modalTitle')}</h3>
             <ProZakup compact />
-            <button className="btn ghost" onClick={() => setProModal(false)}>{t('common.later')}</button>
+            <button className="btn ghost" autoFocus onClick={() => setProModal(false)}>{t('common.later')}</button>
           </div>
         </div>
       )}

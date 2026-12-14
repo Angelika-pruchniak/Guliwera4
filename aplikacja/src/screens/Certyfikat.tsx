@@ -8,7 +8,7 @@ export function Certyfikat({ onClose }: { onClose: () => void }) {
   const imie = s.name || konto?.imie || ''
   const data = fmtDate(new Date())
   return (
-    <div className="cert-wrap">
+    <main className="cert-wrap">
       <div className="cert">
         <Wafel mood="cheer" size={90} />
         <p className="cert-nad">{t('cert.over')}</p>
@@ -22,6 +22,6 @@ export function Certyfikat({ onClose }: { onClose: () => void }) {
         <button className="btn" onClick={() => window.print()}>{t('cert.print')}</button>
         <button className="btn ghost" onClick={onClose}>{t('common.back')}</button>
       </div>
-    </div>
+    </main>
   )
 }

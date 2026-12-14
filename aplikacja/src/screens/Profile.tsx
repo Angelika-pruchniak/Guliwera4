@@ -48,7 +48,7 @@ export function Profile({ onCert }: { onCert: () => void }) {
       <RabatCard />
 
       <div className="card">
-        <h3>{t('profile.week')}</h3>
+        <h2>{t('profile.week')}</h2>
         <div className="bars" role="img" aria-label={week.map((w) => `${w.label}: ${w.xp} XP`).join(', ')}>
           {week.map((w, i) => (
             <div key={i} className="bar-col">
@@ -61,7 +61,7 @@ export function Profile({ onCert }: { onCert: () => void }) {
       </div>
 
       <div className="card">
-        <h3>{t('shop.title')} <span className="coins"><Coin size={18} /> {s.coins}</span></h3>
+        <h2>{t('shop.title')} <span className="coins"><Coin size={18} /> {s.coins}</span></h2>
         <div className="shop-row">
           <Snow size={30} />
           <div><b>{t('shop.freeze')}</b><div className="muted small">{t('shop.freezeDesc', { n: s.freezes })}</div></div>
@@ -71,7 +71,7 @@ export function Profile({ onCert }: { onCert: () => void }) {
       </div>
 
       <div className="card">
-        <h3>{t('profile.badges')}</h3>
+        <h2>{t('profile.badges')}</h2>
         <div className="badge-grid">
           {BADGES.map((b) => {
             const on = s.badges.includes(b.id)
@@ -86,7 +86,7 @@ export function Profile({ onCert }: { onCert: () => void }) {
       </div>
 
       <div className="card">
-        <h3>{t('settings.title')}</h3>
+        <h2>{t('settings.title')}</h2>
         <div className="toggle"><span>{t('lang.label')}</span></div>
         <LangSwitch compact />
         <label className="toggle">
@@ -115,7 +115,7 @@ export function Profile({ onCert }: { onCert: () => void }) {
       </div>
 
       <div className="card about">
-        <h3>{t('about.title')}</h3>
+        <h2>{t('about.title')}</h2>
         <p>{t('about.p1')}</p>
         <p className="muted small">{t('about.p2')}</p>
         {FINANSOWANIE_UE && (

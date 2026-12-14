@@ -14,13 +14,13 @@ export function RabatCard() {
   if (!konto) {
     return (
       <div className="card rabat">
-        <h3>{t('rabat.title')}</h3>
+        <h2>{t('rabat.title')}</h2>
         <p className="muted small">{t('rabat.loginText')}</p>
         <a className="btn small" href="/moje-konto/?akademia=1">{t('rabat.login')}</a>
       </div>
     )
   }
-  if (!s) return <div className="card rabat"><h3>{t('rabat.title')}</h3><p className="muted small">{blad ?? t('common.loading')}</p></div>
+  if (!s) return <div className="card rabat"><h2>{t('rabat.title')}</h2><p className="muted small">{blad ?? t('common.loading')}</p></div>
 
   const nastepnyProg = PROGI.find(([d]) => s.aktywneDni < d)
   const dalej = rabat(s.lekcje + 1, s.wszystkie, s.aktywneDni)
@@ -28,7 +28,7 @@ export function RabatCard() {
 
   return (
     <div className="card rabat">
-      <h3>{t('rabat.title')} <span className="rabat-proc">{s.rabat}%</span></h3>
+      <h2>{t('rabat.title')} <span className="rabat-proc">{s.rabat}%</span></h2>
       <p className="muted small">{t('rabat.desc', { max: s.rabatMax })}</p>
 
       <div className="rabat-wiersz"><span>{t('rabat.lessons')}</span><b>{s.lekcje} / {s.wszystkie}</b></div>

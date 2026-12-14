@@ -25,7 +25,8 @@ export function Placement({ onDone, onExit, maxUnit = BIZNES_N }: { onDone: (uni
   }
 
   return (
-    <div className="session">
+    <main className="session">
+      <h1 className="sr-only">{units[unit].title}</h1>
       <header className="session-top">
         <button className="icon-btn" aria-label={t('common.close')} onClick={onExit}>✕</button>
         <Progress value={(unit * PER_UNIT + step) / (ile * PER_UNIT)} color="var(--lilac)" />
@@ -35,6 +36,6 @@ export function Placement({ onDone, onExit, maxUnit = BIZNES_N }: { onDone: (uni
       <div className="session-main" key={`${unit}-${step}`}>
         <ExerciseCard ex={ex} allowSkip onResult={(r) => { ok.current = r }} onContinue={next} />
       </div>
-    </div>
+    </main>
   )
 }

@@ -94,7 +94,8 @@ export function Session({ title, items, mode, maxMistakes = 2, onExit, onDone }:
 
   const progress = doneIds.length / total
   return (
-    <div className="session">
+    <main className="session">
+      <h1 className="sr-only">{title}</h1>
       <header className="session-top">
         <button className="icon-btn" aria-label={t('common.close')} onClick={() => setConfirmExit(true)}>✕</button>
         <Progress value={progress} color={combo >= 3 ? 'var(--yellow)' : 'var(--coral)'} />
@@ -116,7 +117,7 @@ export function Session({ title, items, mode, maxMistakes = 2, onExit, onDone }:
       </div>
 
       {confirmExit && (
-        <div className="modal-bg">
+        <div className="modal-bg" onKeyDown={(e) => e.key === 'Escape' && setConfirmExit(false)}>
           <div className="modal" role="dialog" aria-modal="true" aria-labelledby="exit-title">
             <Wafel mood="sad" size={90} />
             <h3 id="exit-title">{t('session.exitTitle')}</h3>
@@ -126,7 +127,7 @@ export function Session({ title, items, mode, maxMistakes = 2, onExit, onDone }:
           </div>
         </div>
       )}
-    </div>
+    </main>
   )
 }
 
